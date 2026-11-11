@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-94</title>
+<title>TIME TABLE MK-95</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -1032,7 +1032,7 @@
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-94</div>
+    <div class="auth-logo">MK-95</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1047,7 +1047,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-94 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-95 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1367,7 +1367,8 @@ function getShiftInfo(dateKey) {
   const rec = appData[dateKey];
   if (!rec || !rec.shift) return null;
   if (rec.shift === 'custom') return { label: rec.customLabel || 'カスタム', start: rec.customStart, end: rec.customEnd, type: 'work' };
-  if (rec.shift === 'compound') {
+  // workItemsが1件以上あれば（旧データでshiftがCODE文字列のまま残っている場合も含め）常にこちらで判定する
+  if (rec.shift === 'compound' || (rec.workItems && rec.workItems.length > 0)) {
     const tasks  = rec.taskContents  || [];
     const modes  = rec.compoundKobanModes || {};
     const kobans = rec.compoundKobans || [];
@@ -1773,8 +1774,8 @@ function renderCalCell(year, month, day, dateKey, other, todayKey) {
       // 休日系：1行だけ
       const hCls = info.type === 'holiday' ? 'holiday' : info.type === 'paid' ? 'paid' : info.type === 'plan' ? 'plan' : 'off';
       inner += `<div class="cal-shift ${hCls}">${info.label}</div>`;
-    } else if (rec.shift === 'compound') {
-      // 複合業務：新旧データ構造両対応
+    } else if (rec.shift === 'compound' || (rec.workItems && rec.workItems.length > 0)) {
+      // 複合業務：新旧データ構造両対応（workItemsが1件でもこちらで判定）
       const workItems = rec.workItems || [];
       if (workItems.length > 0) {
         // 新データ構造（workItems）
@@ -1905,8 +1906,8 @@ function renderDay() {
   // 休日クリアボタンは業務列の統一クリヤーボタンに一本化（廃止）
   const holidayClearHtml = '';
 
-  // CODE直接入力
-  const currentCode = rec.shift && rec.shift !== '501交番' && rec.shift !== '502交番' && rec.shift !== '503交番' && rec.shift !== '504交番' && rec.shift !== 'compound' ? rec.shift : null;
+  // CODE直接入力（workItemsがある場合は下の「登録済み業務」一覧で表示するためここでは使わない）
+  const currentCode = (!rec.workItems || rec.workItems.length === 0) && rec.shift && rec.shift !== '501交番' && rec.shift !== '502交番' && rec.shift !== '503交番' && rec.shift !== '504交番' && rec.shift !== 'compound' ? rec.shift : null;
   const codeNum = currentCode ? parseInt(currentCode) : null;
   const codeDisplay = codeNum ? String(codeNum).padStart(3,'0') : '';
   const currentShiftInfo = codeNum ? getShiftInfo(key) : null;
@@ -1931,6 +1932,8 @@ function renderDay() {
     const d = new Date(key); const dow = d.getDay();
     const shu = dow===6?'土曜':dow===0?'日祝':'平日';
     const wmt = workModeTypeNow;
+    const isEditingWM = window._workModeEditIdx !== null && window._workModeEditIdx !== undefined;
+    const cancelBtnHtml = `<button onclick="cancelWorkMode('${key}')" style="font-size:12px;font-weight:700;background:none;border:none;color:#999;cursor:pointer;touch-action:manipulation;margin-left:auto;">✕ キャンセル</button>`;
     if (wmt === 'all') {
       const codeVal2 = window._workModeCode || '';
       const tbl4 = getEffectiveShiftTable(key);
@@ -1938,7 +1941,10 @@ function renderDay() {
       const timeStr4 = s4 ? s4.start + ' 〜 ' + s4.end : '';
       compoundPanelHtml = `
         <div style="background:#fff;border:1.5px solid #c5eaf5;border-radius:14px;padding:14px 16px;margin-top:10px;">
-          <div style="font-size:12px;font-weight:800;color:#0878a0;margin-bottom:12px;">📋 CODE番号を入力</div>
+          <div style="display:flex;align-items:center;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:#0878a0;">📋 ${isEditingWM?'CODE番号を編集':'CODE番号を入力'}</div>
+            ${cancelBtnHtml}
+          </div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
             <input type="text" maxlength="3" placeholder="000" id="workModeCodeInp"
               value="${codeVal2}"
@@ -1949,13 +1955,14 @@ function renderDay() {
               <div id="workModeTimeDisp" style="font-size:16px;font-weight:800;color:#0878a0;font-family:var(--mono);">${timeStr4}</div>
             </div>
           </div>
-          <button onclick="confirmWorkModeAll('${key}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:#4ab8d8;color:#fff;cursor:pointer;touch-action:manipulation;">✅ 確定</button>
+          <button onclick="confirmWorkModeAll('${key}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:#4ab8d8;color:#fff;cursor:pointer;touch-action:manipulation;">${isEditingWM?'✅ 更新':'✅ 確定'}</button>
         </div>`;
     } else if (wmt === 'part') {
       const codeVal2 = window._workModeCode || '';
       const editingTrips = window._workModeTrips || [];
       const kobanNum4 = codeVal2.length===3 ? parseInt(codeVal2,10) : null;
       let tripListHtml4 = '';
+      let calcStart4 = '', calcEnd4 = '';
       if (kobanNum4) {
         const {routes: r4} = getEffectiveRoutes(dbType, shu, kobanNum4);
         tripListHtml4 = r4.map(r => {
@@ -1967,10 +1974,22 @@ function renderDay() {
             <div style="font-size:11px;color:#555;flex:1;"><div>${r.dep_place} → ${r.arr_place}</div><div style="color:#4ab8d8;font-weight:700;">${r.dep_time} → ${r.arr_time}</div></div>
           </div>`;
         }).join('');
+        const selRoutes4 = r4.filter(r => editingTrips.includes(r.no));
+        if (selRoutes4.length) {
+          const dep4 = selRoutes4.map(r=>r.dep_time).sort();
+          const arr4 = selRoutes4.map(r=>r.arr_time).sort();
+          calcStart4 = dep4[0];
+          calcEnd4 = arr4[arr4.length-1];
+        }
       }
+      const partStartVal = window._workModePartStart || calcStart4 || '';
+      const partEndVal   = window._workModePartEnd   || calcEnd4   || '';
       compoundPanelHtml = `
         <div style="background:#fff;border:1.5px solid #f5a623;border-radius:14px;padding:14px 16px;margin-top:10px;">
-          <div style="font-size:12px;font-weight:800;color:#e07a00;margin-bottom:12px;">📋 CODE番号を入力してTRIPを選択</div>
+          <div style="display:flex;align-items:center;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:#e07a00;">📋 ${isEditingWM?'交番一部を編集':'CODE番号を入力してTRIPを選択'}</div>
+            ${cancelBtnHtml}
+          </div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
             <input type="text" maxlength="3" placeholder="000" id="workModeCodeInp"
               value="${codeVal2}"
@@ -1978,7 +1997,22 @@ function renderDay() {
               onchange="onWorkModeCodeInput('${key}',this.value)">
           </div>
           ${tripListHtml4 ? `<div style="border:1.5px solid #c5eaf5;border-radius:10px;overflow:hidden;margin-bottom:10px;">${tripListHtml4}</div>` : ''}
-          <button onclick="confirmWorkModePart('${key}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:#f5a623;color:#fff;cursor:pointer;touch-action:manipulation;">✅ 確定</button>
+          <div style="border-top:1px solid #f0e0c5;padding-top:10px;margin-top:4px;">
+            <div style="font-size:11px;font-weight:800;color:#888;margin-bottom:8px;">出退社時刻（手入力・修正可）</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:700;color:#555;min-width:34px;">開始</span>
+              <input type="time" value="${partStartVal}" id="workModePartStartInp"
+                style="font-size:16px;font-weight:700;padding:7px 10px;border-radius:8px;border:1.5px solid #f5a623;width:140px;font-family:var(--mono);"
+                onchange="window._workModePartStart=this.value">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <span style="font-size:13px;font-weight:700;color:#555;min-width:34px;">終了</span>
+              <input type="time" value="${partEndVal}" id="workModePartEndInp"
+                style="font-size:16px;font-weight:700;padding:7px 10px;border-radius:8px;border:1.5px solid #f5a623;width:140px;font-family:var(--mono);"
+                onchange="window._workModePartEnd=this.value">
+            </div>
+          </div>
+          <button onclick="confirmWorkModePart('${key}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:#f5a623;color:#fff;cursor:pointer;touch-action:manipulation;">${isEditingWM?'✅ 更新':'✅ 確定'}</button>
         </div>`;
     } else if (['training','garage','other'].includes(wmt)) {
       const labelMap = { training:'業務習得', garage:'車庫整理', other:'その他' };
@@ -1989,7 +2023,10 @@ function renderDay() {
       const wEnd   = window._workModeEnd   || '';
       compoundPanelHtml = `
         <div style="background:#fff;border:1.5px solid ${wColor};border-radius:14px;padding:14px 16px;margin-top:10px;">
-          <div style="font-size:12px;font-weight:800;color:${wColor};margin-bottom:12px;">📚 ${wLabel} — 時刻を入力</div>
+          <div style="display:flex;align-items:center;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:${wColor};">📚 ${wLabel} — ${isEditingWM?'時刻を編集':'時刻を入力'}</div>
+            ${cancelBtnHtml}
+          </div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <span style="font-size:13px;font-weight:700;color:#555;min-width:34px;">開始</span>
             <input type="time" value="${wStart}" id="workModeStartInp"
@@ -2002,7 +2039,7 @@ function renderDay() {
               style="font-size:16px;font-weight:700;padding:7px 10px;border-radius:8px;border:1.5px solid ${wColor};width:140px;font-family:var(--mono);"
               onchange="window._workModeEnd=this.value">
           </div>
-          <button onclick="confirmWorkModeTask('${key}','${wmt}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:${wColor};color:#fff;cursor:pointer;touch-action:manipulation;">✅ 確定</button>
+          <button onclick="confirmWorkModeTask('${key}','${wmt}')" style="width:100%;font-size:16px;font-weight:700;padding:11px;border-radius:10px;border:none;background:${wColor};color:#fff;cursor:pointer;touch-action:manipulation;">${isEditingWM?'✅ 更新':'✅ 確定'}</button>
         </div>`;
     }
   }
@@ -2109,7 +2146,7 @@ function renderDay() {
     const dbType = isNew ? 'new' : 'cur';
     const d3 = new Date(key); const dow3 = d3.getDay();
     const shu3 = dow3===6?'土曜':dow3===0?'日祝':'平日';
-    if (rec.shift === 'compound') {
+    if (rec.shift === 'compound' || (rec.workItems && rec.workItems.length > 0)) {
       const workItems = rec.workItems || [];
       const kobans = rec.compoundKobans || [];
       let blocksHtml = '';
@@ -3313,6 +3350,24 @@ function openWorkMode(dateKey, modeType) {
   window._workModeStart = '';
   window._workModeEnd = '';
   window._workModeName = '';
+  window._workModePartStart = '';
+  window._workModePartEnd = '';
+  window._workModeEditIdx = null;
+  render();
+}
+
+// 業務入力パネルを閉じる（キャンセル）
+function cancelWorkMode(dateKey) {
+  window._workModeOpen = null;
+  window._workModeType = null;
+  window._workModeCode = '';
+  window._workModeTrips = [];
+  window._workModeStart = '';
+  window._workModeEnd = '';
+  window._workModeName = '';
+  window._workModePartStart = '';
+  window._workModePartEnd = '';
+  window._workModeEditIdx = null;
   render();
 }
 
@@ -3331,6 +3386,8 @@ function onWorkModeCodeInput(dateKey, val) {
   if (window._workModeType === 'part') {
     window._workModeCode = v;
     window._workModeTrips = [];
+    window._workModePartStart = '';
+    window._workModePartEnd = '';
     render();
   }
 }
@@ -3344,7 +3401,7 @@ function toggleWorkModeTrip(tripNo) {
   render();
 }
 
-// 交番通り確定
+// 交番通り確定（新規登録／編集更新どちらも対応）
 function confirmWorkModeAll(dateKey) {
   const inp = document.getElementById('workModeCodeInp');
   const code = inp ? String(inp.value).padStart(3,'0') : window._workModeCode;
@@ -3354,20 +3411,26 @@ function confirmWorkModeAll(dateKey) {
   if (!s) { alert('CODE ' + code + ' は存在しません'); return; }
   if (!appData[dateKey]) appData[dateKey] = { life: {} };
   if (!appData[dateKey].workItems) appData[dateKey].workItems = [];
-  // 既存チェック
-  if (appData[dateKey].workItems.find(i => i.type==='all' && i.code===code)) {
+  const editIdx = window._workModeEditIdx;
+  const isEditing = editIdx !== null && editIdx !== undefined && appData[dateKey].workItems[editIdx];
+  // 既存チェック（編集中の自分自身は除外）
+  const dupIdx = appData[dateKey].workItems.findIndex((i, idx) => i.type==='all' && i.code===code && idx !== editIdx);
+  if (dupIdx !== -1) {
     alert('CODE ' + code + ' はすでに登録されています'); return;
   }
-  appData[dateKey].workItems.push({
-    type: 'all', code, label: code + '交番通り',
-    startTime: s.start, endTime: s.end
-  });
-  // shiftも更新（互換性）
-  appData[dateKey].shift = appData[dateKey].workItems.length >= 2 ? 'compound' : code + '交番';
+  const newItem = { type: 'all', code, label: code + '交番通り', startTime: s.start, endTime: s.end };
+  if (isEditing) {
+    appData[dateKey].workItems[editIdx] = newItem;
+  } else {
+    appData[dateKey].workItems.push(newItem);
+  }
+  // shiftも更新（互換性：workItemsが1件以上あれば常にcompound扱い）
+  appData[dateKey].shift = 'compound';
   saveData(appData);
   window._workModeOpen = null;
   window._workModeType = null;
   window._workModeCode = '';
+  window._workModeEditIdx = null;
   render();
 }
 
@@ -3386,24 +3449,42 @@ function confirmWorkModePart(dateKey) {
   const tripRoutes = trips.map(no => routes.find(r=>r.no===no)).filter(Boolean);
   const depTimes = tripRoutes.map(r=>r.dep_time).sort();
   const arrTimes = tripRoutes.map(r=>r.arr_time).sort();
-  const startTime = depTimes[0] || '';
-  const endTime   = arrTimes[arrTimes.length-1] || '';
+  const calcStart = depTimes[0] || '';
+  const calcEnd   = arrTimes[arrTimes.length-1] || '';
+  // 出退社時刻は手入力欄の値を優先（空欄ならTRIPからの自動計算値を使用）
+  const startInp = document.getElementById('workModePartStartInp');
+  const endInp   = document.getElementById('workModePartEndInp');
+  const startTime = (startInp && startInp.value) || window._workModePartStart || calcStart;
+  const endTime   = (endInp   && endInp.value)   || window._workModePartEnd   || calcEnd;
+  if (!startTime || !endTime) { alert('出退社時刻を入力してください'); return; }
   if (!appData[dateKey]) appData[dateKey] = { life: {} };
   if (!appData[dateKey].workItems) appData[dateKey].workItems = [];
-  appData[dateKey].workItems.push({
-    type: 'part', code, label: code + '交番一部',
-    startTime, endTime, trips
-  });
-  appData[dateKey].shift = appData[dateKey].workItems.length >= 2 ? 'compound' : code + '交番';
+  const editIdx = window._workModeEditIdx;
+  const isEditing = editIdx !== null && editIdx !== undefined && appData[dateKey].workItems[editIdx];
+  // 既存チェック（編集中の自分自身は除外）
+  const dupIdx = appData[dateKey].workItems.findIndex((i, idx) => i.type==='part' && i.code===code && idx !== editIdx);
+  if (dupIdx !== -1) {
+    alert('CODE ' + code + ' はすでに登録されています'); return;
+  }
+  const newItem = { type: 'part', code, label: code + '交番一部', startTime, endTime, trips };
+  if (isEditing) {
+    appData[dateKey].workItems[editIdx] = newItem;
+  } else {
+    appData[dateKey].workItems.push(newItem);
+  }
+  appData[dateKey].shift = 'compound';
   saveData(appData);
   window._workModeOpen = null;
   window._workModeType = null;
   window._workModeCode = '';
   window._workModeTrips = [];
+  window._workModePartStart = '';
+  window._workModePartEnd = '';
+  window._workModeEditIdx = null;
   render();
 }
 
-// 業務習得・車庫整理・その他 確定
+// 業務習得・車庫整理・その他 確定（新規登録／編集更新どちらも対応）
 function confirmWorkModeTask(dateKey, taskType) {
   const startInp = document.getElementById('workModeStartInp');
   const endInp   = document.getElementById('workModeEndInp');
@@ -3416,14 +3497,22 @@ function confirmWorkModeTask(dateKey, taskType) {
   const label = labelMap[taskType];
   if (!appData[dateKey]) appData[dateKey] = { life: {} };
   if (!appData[dateKey].workItems) appData[dateKey].workItems = [];
-  appData[dateKey].workItems.push({ type: taskType, label, startTime, endTime });
-  if (appData[dateKey].workItems.length >= 2) appData[dateKey].shift = 'compound';
+  const editIdx = window._workModeEditIdx;
+  const isEditing = editIdx !== null && editIdx !== undefined && appData[dateKey].workItems[editIdx];
+  const newItem = { type: taskType, label, startTime, endTime };
+  if (isEditing) {
+    appData[dateKey].workItems[editIdx] = newItem;
+  } else {
+    appData[dateKey].workItems.push(newItem);
+  }
+  appData[dateKey].shift = 'compound';
   saveData(appData);
   window._workModeOpen = null;
   window._workModeType = null;
   window._workModeStart = '';
   window._workModeEnd = '';
   window._workModeName = '';
+  window._workModeEditIdx = null;
   render();
 }
 
@@ -3431,13 +3520,18 @@ function confirmWorkModeTask(dateKey, taskType) {
 function deleteWorkItem(dateKey, idx) {
   if (!appData[dateKey]?.workItems) return;
   appData[dateKey].workItems.splice(idx, 1);
-  if (appData[dateKey].workItems.length === 0) {
-    appData[dateKey].shift = null;
-  } else if (appData[dateKey].workItems.length === 1) {
-    const item = appData[dateKey].workItems[0];
-    appData[dateKey].shift = item.type==='all'||item.type==='part' ? item.code+'交番' : 'compound';
-  }
+  // workItemsが1件以上残っていれば常にcompound扱い（1件だけでも正しく表示されるようにする）
+  appData[dateKey].shift = appData[dateKey].workItems.length > 0 ? 'compound' : null;
   saveData(appData);
+  // 編集中のパネルが削除対象と重なる場合は編集状態を整理（インデックスのズレ防止）
+  if (window._workModeOpen === dateKey && window._workModeEditIdx !== null && window._workModeEditIdx !== undefined) {
+    if (window._workModeEditIdx === idx) {
+      cancelWorkMode(dateKey);
+      return;
+    } else if (window._workModeEditIdx > idx) {
+      window._workModeEditIdx -= 1;
+    }
+  }
   render();
 }
 
@@ -3454,13 +3548,21 @@ function saveMultiWorkTime(dateKey) {
   render();
 }
 
-// 業務項目編集（簡易：削除して再入力）
+// 業務項目編集（選択内容・時刻を保持したまま編集画面を開く）
 function editWorkItem(dateKey, idx) {
   const item = appData[dateKey]?.workItems?.[idx];
   if (!item) return;
-  if (confirm('この業務を削除して再入力しますか？ ' + (item.label||item.code||''))) {
-    deleteWorkItem(dateKey, idx);
-  }
+  window._workModeOpen = dateKey;
+  window._workModeEditIdx = idx;
+  window._workModeType = item.type;
+  window._workModeCode = (item.type === 'all' || item.type === 'part') ? (item.code || '') : '';
+  window._workModeTrips = item.type === 'part' ? [...(item.trips || [])] : [];
+  window._workModePartStart = item.type === 'part' ? (item.startTime || '') : '';
+  window._workModePartEnd   = item.type === 'part' ? (item.endTime   || '') : '';
+  window._workModeStart = (item.type==='training'||item.type==='garage'||item.type==='other') ? (item.startTime||'') : '';
+  window._workModeEnd   = (item.type==='training'||item.type==='garage'||item.type==='other') ? (item.endTime  ||'') : '';
+  window._workModeName  = item.type === 'other' ? (item.label || '') : '';
+  render();
 }
 
 // CODE入力プレビュー（新フロー）
@@ -3802,7 +3904,7 @@ function printList(startDateKey) {
   </style>
   </head><body>
   <div class="header">
-    <div class="header-title">MK-94 TIME TABLE</div>
+    <div class="header-title">MK-95 TIME TABLE</div>
     <div class="header-range">${title}</div>
   </div>
   ${rows}
@@ -3868,7 +3970,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-94<br>
+        <b>現バージョン：</b>MK-95<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -3998,6 +4100,7 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-95：</b>「交番一部」を単独で登録した日に、選択していないTRIPや交番表全体の時刻が表示されてしまう不具合を修正（workItemsが1件でも正しく判定されるよう修正）。「交番一部」の入力パネルに出退社時刻の手入力欄を追加（選択TRIPから自動入力・修正可）。鉛筆マーク（✏️）での編集を「削除して再入力」から、登録済みの内容を保持したまま修正できる本来の編集画面に変更（交番通り・交番一部・業務習得・車庫整理・その他すべて対応）。各入力パネルに「✕ キャンセル」ボタンを追加<br>
         <b>MK-94：</b>月グリッド表示の勤務時間を開始・終了の2段表示に変更し文字を拡大（11px/スマホ10px→14px）。月グリッドの7列を同じ幅に固定（休日名などは折り返して表示）。タブ文字の折り返しを防止。スマホ幅ではヘッダーの「TIME TABLE」副題を非表示にしロゴ・タブを縮小。ジャービスルールをIRODORIと共通の文面に統一（🔍実装前の見直し等を追加）。仕様書の大見出しをJ A R V I Sに変更、タブ構成の「入力」の記述を現状に合わせて修正<br>
         <b>MK-93：</b>普段使用する「日」タブのシフト情報展開パネルに「勤務希望（ワン／ツー）」欄を追加。同パネルの「✕クリア」「業務クリア」を廃止し、「業務」ボタン列に統一の「クリヤー」ボタンを追加（休日・業務の選択を一括解除）。業務入力操作後の画面更新処理を修正し、常に現在表示中のタブ（月／日／統計／仕様書）が正しく再表示されるよう修正（従来は使われていない「入力」画面に切り替わってしまう不具合があった）<br>
         <b>MK-92：</b>入力画面（現在は未使用）「業務」ボタン列に「クリヤー」ボタンを追加。「勤務希望」欄の「なし」ボタンを「クリヤー」に変更<br>
