@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-98</title>
+<title>TIME TABLE MK-100</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -58,38 +58,92 @@
 
   /* ══════════════ TAB BAR ══════════════ */
   .tab-bar {
-    display: flex; gap: 2px;
-    background: var(--surface2);
-    border-radius: 10px; padding: 3px;
-    border: 1px solid var(--border);
+    display: flex; gap: 4px;
+    background: transparent;
+    border-radius: 0; padding: 0;
+    border: none;
   }
   .tab {
     font-family: var(--sans); font-size: 16px; font-weight: 700;
-    padding: 9px 18px; border-radius: 7px; cursor: pointer;
-    border: none; background: transparent; color: var(--muted);
+    padding: 9px 16px; border-radius: 7px; cursor: pointer;
+    border: none; background: #E6F1FB; color: #185FA5;
     transition: all .16s ease; letter-spacing: 0.3px;
     white-space: nowrap;
   }
-  .tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(14,168,216,.35); }
-  .tab:hover:not(.active) { color: var(--text); background: var(--border); }
+  .tab.active { background: #185FA5; color: #fff; box-shadow: 0 2px 8px rgba(24,95,165,.35); }
+  .tab:hover:not(.active) { color: #042C53; background: #CFE6FA; }
 
   /* ══════════════ NAV ROW ══════════════ */
   .nav-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 8px 12px 6px; padding: 8px 10px;
+    background: #CFE6FA; border-radius: 10px;
   }
-  .nav-title { font-size: 19px; font-weight: 700; color: var(--text); }
+  .nav-title { flex: 1; text-align: center; font-size: 19px; font-weight: 700; color: #042C53; }
   .nav-btns { display: flex; gap: 6px; }
   .nav-btn {
-    height: 44px; border-radius: 8px;
-    border: 1px solid var(--border2);
-    background: var(--surface); color: var(--text); cursor: pointer; font-size: 20px;
+    height: 44px; min-width: 52px; border-radius: 8px;
+    border: 1px solid #378ADD;
+    background: #ffffff; color: #185FA5; cursor: pointer; font-size: 18px;
     display: flex; align-items: center; justify-content: center;
     transition: all .14s; user-select: none; padding: 0 14px;
-    box-shadow: var(--card-shadow);
   }
-  .nav-btn:hover { border-color: var(--accent); color: var(--accent); background: #e0f7fd; }
+  .nav-btn:hover { background: #E6F1FB; }
   .today-btn { font-size: 14px; font-family: var(--sans); font-weight: 700; letter-spacing: 0.4px; }
+
+  /* ══════════════ 時間軸（MK-99） ══════════════ */
+  .tl-wrap { --lw: calc((100% - 56px) / 2); margin: 0 12px 10px; }
+  .tl-head { position: relative; height: 26px; font-size: 15px; font-weight: 700; color: #185FA5; }
+  .tl-head .tl-hl { position: absolute; left: 40px; width: var(--lw); text-align: center; }
+  .tl-head .tl-hrr { position: absolute; left: calc(40px + var(--lw) + 10px); }
+  .tl-scroll { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    background: #F5FAFE; border: 1px solid #85B7EB; border-radius: 10px; }
+  .tl-inner { position: relative; font-size: 12px; line-height: 1.25; color: #1a1a1a; }
+  @media (min-width: 700px) { .tl-inner { font-size: 14px; } }
+  .tl-day { position: absolute; left: 0; right: 0; height: 960px; }
+  .tl-grid { position: absolute; left: 36px; right: 0; border-top: 0.5px solid #B5D4F4; z-index: 0; }
+  .tl-hr { position: absolute; left: 0; width: 34px; text-align: right; color: #185FA5; font-size: 10px; }
+  .tl-dateline { position: absolute; left: 36px; right: 0; top: 0; border-top: 1.5px solid #0C447C; z-index: 0; }
+  .tl-datechip { position: absolute; right: 4px; top: 2px; color: #fff; border-radius: 4px; padding: 1px 6px; font-weight: 500; font-size: 11px; z-index: 4; }
+  .tl-lane { position: absolute; left: 40px; top: 0; width: var(--lw); height: 0; }
+  .tl-item { position: absolute; left: 0; width: 100%; box-sizing: border-box; border-radius: 6px; padding: 4px 6px; overflow: hidden; z-index: 1; }
+  .tl-sleep { background: #FFF8D6; border: 0.5px solid #E0C040; color: #5A4A00; }
+  .tl-gap   { background: #DDF3E4; border: 0.5px solid #4DB87A; color: #0B4A2A; }
+  .tl-gap.tl-warn { border: 2px solid #E24B4A; color: #A32D2D; font-weight: 700; }
+  .tl-wbox { display: inline-block; border: 2px solid #E24B4A; border-radius: 5px; padding: 0 6px; color: #A32D2D; font-weight: 700; }
+  .tl-work  { background: #E6F1FB; border: 0.5px solid #378ADD; color: #042C53; display: flex; flex-direction: column; }
+  .tl-work .tl-wn { font-weight: 700; }
+  .tl-work > div, .tl-sleep > div { max-width: 58%; }
+  .tl-bot { margin-top: auto; }
+  .tl-mk { padding: 2px 6px; }
+  .tl-prep-bar { left: 58%; width: 12px; padding: 0; background: #EEF8D0; border: 0.5px solid #9CC83A; border-radius: 4px; z-index: 2; }
+  .tl-prep-lbl { left: calc(58% + 18px); width: auto; padding: 0; overflow: visible; color: #2F4A05; white-space: nowrap; z-index: 3; }
+  .tl-tap { cursor: pointer; padding: 1px 0; touch-action: manipulation; }
+  .tl-right { position: absolute; left: calc(40px + var(--lw) + 10px); right: 6px; top: 26px; line-height: 1.35; z-index: 1; }
+  .tl-sub { color: #4F7396; margin-top: 8px; }
+  .tl-kb { display: inline-block; background: #EEEDFE; color: #26215C; border-radius: 4px; padding: 1px 6px; font-weight: 700; margin: 5px 0 2px; }
+  .tl-trip { margin-top: 5px; }
+  .tl-rt { background: #E6F1FB; color: #042C53; border-radius: 4px; padding: 0 6px; font-weight: 700; font-family: var(--mono); }
+  .tl-pl { color: #4F7396; }
+  .tl-oth { background: #FAEEDA; color: #412402; border-radius: 6px; padding: 3px 6px; margin-top: 6px; }
+  .tl-hol { font-weight: 700; }
+  .tl-now { position: absolute; left: 36px; right: 0; height: 0; border-top: 1.5px solid #E24B4A; z-index: 6; pointer-events: none; }
+  .tl-nowchip { position: absolute; left: 2px; top: 2px; background: #E24B4A; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; }
+  @media (max-width: 700px) {
+    .tl-wrap { --lw: calc((100% - 56px) / 2); }
+    .tl-prep-bar { left: auto; right: 0; }
+    .tl-prep-lbl { left: auto; right: 16px; text-align: right; font-size: 11px; }
+  }
+  .tl-modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000; display: none; align-items: center; justify-content: center; }
+  .tl-card { background: #fff; border-radius: 14px; padding: 16px; width: min(92vw, 360px); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .tl-ct { font-size: 18px; font-weight: 700; color: #042C53; }
+  .tl-cs { font-size: 13px; color: #5E5E5E; margin: 4px 0 10px; line-height: 1.5; }
+  .tl-time { width: 100%; font-size: 30px; font-family: var(--mono); text-align: center; padding: 10px; border: 1.5px solid #378ADD; border-radius: 10px; }
+  .tl-err { color: #A32D2D; font-size: 13px; min-height: 18px; margin-top: 4px; }
+  .tl-b { width: 100%; min-height: 48px; padding: 8px 6px; border-radius: 10px; font-size: 16px; font-weight: 700; border: 1px solid #378ADD; background: #fff; color: #185FA5; margin-top: 8px; cursor: pointer; touch-action: manipulation; }
+  .tl-b.pri { background: #185FA5; color: #fff; border: none; }
+  .tl-b.del { color: #A32D2D; border-color: #A32D2D; }
+  .tl-b small { display: block; font-size: 11px; font-weight: 400; color: #5E5E5E; }
 
   /* ══════════════ MONTH VIEW ══════════════ */
   .month-grid { padding: 0 14px 20px; }
@@ -1032,7 +1086,7 @@
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-98</div>
+    <div class="auth-logo">MK-100</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1047,15 +1101,16 @@
 
 
 <div class="header">
-  <div class="logo">MK-98 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-100 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
   </div>
   <div class="tab-bar">
     <button class="tab active" onclick="switchView('month')">月</button>
-    <button class="tab" onclick="switchView('day')">日</button>
-    <button class="tab" onclick="switchView('stats')">📊</button>
+    <button class="tab" onclick="switchView('day')">勤務</button>
+    <button class="tab" onclick="switchView('timeline')">時間軸</button>
+    <button class="tab" onclick="switchView('stats')">統計</button>
     <button class="tab" onclick="switchView('spec')">仕様書</button>
   </div>
 </div>
@@ -1063,11 +1118,11 @@
 
 
 <div class="nav-row">
+  <button class="nav-btn" onclick="navPrev()">◀</button>
   <div class="nav-title" id="navTitle"></div>
   <div class="nav-btns">
     <button class="nav-btn today-btn" onclick="goToday()">今日</button>
-    <button class="nav-btn" onclick="navPrev()">‹</button>
-    <button class="nav-btn" onclick="navNext()">›</button>
+    <button class="nav-btn" onclick="navNext()">▶</button>
   </div>
 </div>
 
@@ -1457,14 +1512,39 @@ function getSleepHours(dateKey) {
   if (sleep === null || wake === null) return null;
   return diffMin(sleep, wake);
 }
+// 睡眠間時間：前日の勤務終了 → 当日の就寝（MK-99で基準日を修正）
+function sleepStartAbs(life) {
+  // 当日0:00を基準にした就寝時刻（分）。前夜の就寝は負の値になる
+  const sl = parseTime(life && life.sleep);
+  if (sl === null) return null;
+  const wk = parseTime(life.wake);
+  return ((wk !== null) ? (sl > wk) : (sl >= 1080)) ? sl - 1440 : sl;
+}
+function getSleepGapMin(dateKey) {
+  const rec = appData[dateKey];
+  if (!rec || !rec.life) return null;
+  const st = sleepStartAbs(rec.life);
+  if (st === null) return null;
+  const p = dateKey.split('-').map(Number);
+  const prevKey = fmtDate(new Date(p[0], p[1]-1, p[2]-1));
+  const pi = getShiftInfo(prevKey);
+  if (!pi || !pi.start || !pi.end) return null;
+  const ps = parseTime(pi.start), pe = parseTime(pi.end);
+  if (ps === null || pe === null) return null;
+  const prevEndAbs = (pe < ps ? pe + 1440 : pe) - 1440;   // 当日0:00基準
+  const gap = st - prevEndAbs;
+  return gap >= 0 ? gap : null;
+}
 function switchView(v) {
   view = v;
   document.querySelectorAll('.tab').forEach((t, i) => {
-    t.classList.toggle('active', ['month','day','stats','spec'][i] === v);
+    t.classList.toggle('active', ['month','day','timeline','stats','spec'][i] === v);
   });
+  if (v !== 'timeline') window._tlHasPos = false;
   render();
 }
 function navPrev(opts) {
+  if (view === 'timeline') { tlJumpDay(-1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()-7);
   else if (view === 'month') cursor.setMonth(cursor.getMonth()-1);
   else if (view === 'stats') {
@@ -1475,6 +1555,7 @@ function navPrev(opts) {
   if (opts && opts.slide) renderWithSlide('right'); else render();
 }
 function navNext(opts) {
+  if (view === 'timeline') { tlJumpDay(1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()+7);
   else if (view === 'month') cursor.setMonth(cursor.getMonth()+1);
   else if (view === 'stats') {
@@ -1532,6 +1613,7 @@ function initSwipeNav() {
   c.addEventListener('pointercancel', () => { tracking = false; swiping = false; c.style.transform = 'translateX(0)'; });
 }
 function goToday() {
+  if (view === 'timeline') { tlGoToday(); return; }
   cursor = new Date(today.getFullYear(), today.getMonth(), 1);
   selectedDate = fmtDate(today);
   weekStart = getWeekStart(today);
@@ -1556,6 +1638,11 @@ function updateNavTitle() {
   } else if (view === 'day') {
     const d = new Date(selectedDate);
     el.textContent = `${d.getMonth()+1}月${d.getDate()}日（${DOW[d.getDay()]}）`;
+  } else if (view === 'timeline') {
+    const tk = window._tlTitleKey || fmtDate(today);
+    const p = tk.split('-').map(Number);
+    const d = new Date(p[0], p[1]-1, p[2]);
+    el.textContent = `${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）`;
   } else if (view === 'stats') {
     if (statsPeriod === 'month') {
       el.textContent = `${statsCursor.getFullYear()}年${statsCursor.getMonth()+1}月 — 統計`;
@@ -1570,10 +1657,385 @@ function updateNavTitle() {
   }
 }
 
+// ══════════════════════════════════════════
+// 時間軸（MK-99）
+// ══════════════════════════════════════════
+const TL_PX_MIN = 40 / 60; // 1分=0.667px（1時間=40px）
+const TL_DAY_H  = 960;     // 1日=960px
+const TL_SPAN   = 3650;    // 今日の前後それぞれ約10年ぶん（実質、制限なしでスクロール）
+const TL_ITEMS = { sleep:'就寝時間', wake:'起床時間', ready:'準備開始時間', commute:'出社時間', arrive:'会社到着時間' };
+// 逆算の所要時間（固定・分）
+const TL_DEF = { a2c: 45, c2r: 40, r2w: 10, sleep: 450 };
+const TL_FLOW = [
+  { id:'commute', n:'②', label:'出社時間',     back: TL_DEF.a2c,   from:'会社到着時間' },
+  { id:'ready',   n:'③', label:'準備開始時間', back: TL_DEF.c2r,   from:'出社時間' },
+  { id:'wake',    n:'④', label:'起床時間',     back: TL_DEF.r2w,   from:'準備開始時間' },
+  { id:'sleep',   n:'⑤', label:'就寝時間',     back: TL_DEF.sleep, from:'起床時間' }
+];
+let _tlBase = null;
+let _tlLayers = {};
+let _tlRaf = 0;
+let _tlTimer = null;
+
+function dkAdd(key, n) {
+  const p = key.split('-').map(Number);
+  return fmtDate(new Date(p[0], p[1]-1, p[2]+n));
+}
+function tlKeyToDate(key) { const p = key.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function tlIdxOfKey(key) { return Math.round((tlKeyToDate(key) - _tlBase) / 86400000); }
+function tlKeyOfIdx(i) { return fmtDate(new Date(_tlBase.getFullYear(), _tlBase.getMonth(), _tlBase.getDate() + i)); }
+function tlDayLabel(key) { const d = tlKeyToDate(key); return `${d.getMonth()+1}/${d.getDate()}(${DOW[d.getDay()]})`; }
+function tlHM(m) {      // 分 → H:MM（時刻）
+  if (m === null || m === undefined || isNaN(m)) return '';
+  m = ((m % 1440) + 1440) % 1440;
+  return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+}
+function tlHMdur(m) { return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`; }   // 長さ
+function tlHHMM(m) { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; }
+function tlWorkAbs(info) {
+  if (!info || !info.start || !info.end) return null;
+  const ws = parseTime(info.start), we0 = parseTime(info.end);
+  if (ws === null || we0 === null) return null;
+  return { ws, we: we0 < ws ? we0 + 1440 : we0 };
+}
+
+// 担当ダイヤ（交番名の見出し＋路線番号つき・2行表示）
+function tlTripHtml(key) {
+  const rec = appData[key] || {};
+  const info = getShiftInfo(key);
+  if (!info || info.type !== 'work') return '';
+  const cfg = loadNewKobanConfig();
+  const dbType = (cfg && cfg.effectiveDate && key >= cfg.effectiveDate) ? 'new' : 'cur';
+  const dow = tlKeyToDate(key).getDay();
+  const shu = dow === 6 ? '土曜' : dow === 0 ? '日祝' : '平日';
+  const tripRow = r => `<div class="tl-trip"><span class="tl-rt">${r.no}</span> ${r.dep_time} › ${r.arr_time}<br><span class="tl-pl">${r.dep_place} → ${r.arr_place}</span></div>`;
+  const koban = (num, isAll, tripNos) => {
+    const n = parseInt(num, 10);
+    if (isNaN(n)) return '';
+    const res = getEffectiveRoutes(dbType, shu, n);
+    const routes = res && res.routes;
+    if (!routes || !routes.length) return '';
+    let list = routes;
+    if (!isAll) list = (tripNos || []).map(no => routes.find(r => String(r.no) === String(no))).filter(Boolean);
+    if (!list.length) return '';
+    return `<div class="tl-kb">${String(n).padStart(3,'0')}交番（${isAll ? '交番通り' : '交番の一部'}）</div>` + list.map(tripRow).join('');
+  };
+  let html = '';
+  const wi = rec.workItems || [];
+  if (rec.shift === 'compound' || wi.length > 0) {
+    if (wi.length > 0) {
+      [...wi].sort((a,b) => (a.startTime||'99:99').localeCompare(b.startTime||'99:99')).forEach(item => {
+        if (item.type === 'all') html += koban(item.code, true);
+        else if (item.type === 'part') html += koban(item.code, false, item.trips);
+        else html += `<div class="tl-oth">${item.label || item.type || ''}<br><span class="tl-pl">${item.startTime || ''}${item.endTime ? ' 〜 ' + item.endTime : ''}</span></div>`;
+      });
+    } else {
+      const modes = rec.compoundKobanModes || {}, pd = rec.compoundPartialData || {};
+      (rec.compoundKobans || []).forEach(n => {
+        html += koban(n, modes[n] !== 'part', (pd[n] && pd[n].tripNos) || []);
+      });
+    }
+  } else if (rec.shift && !String(rec.shift).startsWith('5') && rec.shift !== 'custom') {
+    html += koban(rec.shift, true);
+  }
+  return html ? `<div class="tl-sub">担当ダイヤ</div>${html}` : '';
+}
+
+// 1日ぶんの表示を作る
+function tlBuildDay(i) {
+  const key = tlKeyOfIdx(i);
+  const rec = appData[key] || {};
+  const life = rec.life || {};
+  const calc = rec.calc || {};
+  const info = getShiftInfo(key);
+  const dow = tlKeyToDate(key).getDay();
+  const P = m => (m * TL_PX_MIN).toFixed(1);
+  let h = '';
+  for (let hr = 0; hr < 24; hr += 2) {
+    if (hr > 0) h += `<div class="tl-grid" style="top:${hr*40}px"></div>`;
+    h += `<div class="tl-hr" style="top:${hr === 0 ? 2 : hr*40-7}px">${hr}:00</div>`;
+  }
+  const chipBg = dow === 0 ? '#A32D2D' : dow === 6 ? '#378ADD' : '#0C447C';
+  h += `<div class="tl-dateline"></div><div class="tl-datechip" style="background:${chipBg}">${tlDayLabel(key)}</div>`;
+
+  // ── 左：生活・勤務 ──
+  let L = '';
+  const s0 = sleepStartAbs(life);
+  const w0 = parseTime(life.wake);
+  if (s0 !== null && w0 !== null && w0 > s0) {
+    L += `<div class="tl-item tl-sleep" style="top:${P(s0)}px;height:${Math.max(24, (w0 - s0) * TL_PX_MIN).toFixed(1)}px">
+      <div>睡眠時間 <b>${tlHMdur(w0 - s0)}</b></div>
+      <div class="tl-tap" onclick="tlEdit(event,'${key}','sleep')">就寝時間 <b>${tlHM(s0)}</b></div>
+      <div class="tl-tap tl-bot" onclick="tlEdit(event,'${key}','wake')">起床時間 <b>${tlHM(w0)}</b></div></div>`;
+  } else {
+    if (s0 !== null) L += `<div class="tl-item tl-sleep tl-mk" style="top:${P(s0)}px;height:22px"><div class="tl-tap" onclick="tlEdit(event,'${key}','sleep')" style="max-width:none">就寝時間 <b>${tlHM(s0)}</b></div></div>`;
+    if (w0 !== null) L += `<div class="tl-item tl-sleep tl-mk" style="top:${(w0 * TL_PX_MIN - 22).toFixed(1)}px;height:22px"><div class="tl-tap" onclick="tlEdit(event,'${key}','wake')" style="max-width:none">起床時間 <b>${tlHM(w0)}</b></div></div>`;
+  }
+  const bl = [];
+  const rd = parseTime(life.ready), cm = parseTime(life.commute), ar = parseTime(calc.arriveTime);
+  if (rd !== null) bl.push({ id:'ready', m: rd, t:'準備開始時間' });
+  if (cm !== null) bl.push({ id:'commute', m: cm, t:'出社時間' });
+  if (ar !== null) bl.push({ id:'arrive', m: ar, t:'会社到着時間' });
+  if (bl.length) {
+    bl.sort((a,b) => a.m - b.m);
+    const mn = bl[0].m, mx = bl[bl.length-1].m;
+    L += `<div class="tl-item tl-prep-bar" style="top:${P(mn)}px;height:${Math.max(14, (mx - mn) * TL_PX_MIN).toFixed(1)}px"></div>`;
+    L += `<div class="tl-item tl-prep-lbl" style="top:${(mn * TL_PX_MIN - 6).toFixed(1)}px">` +
+      bl.map(b => `<div class="tl-tap" onclick="tlEdit(event,'${key}','${b.id}')">${b.t} <b>${tlHM(b.m)}</b></div>`).join('') + `</div>`;
+  }
+  const wa = tlWorkAbs(info);
+  if (wa) {
+    const nm = /^\d{3}$/.test(info.label) ? info.label + '交番' : info.label;
+    L += `<div class="tl-item tl-work" style="top:${P(wa.ws)}px;height:${Math.max(30, (wa.we - wa.ws) * TL_PX_MIN).toFixed(1)}px">
+      <div class="tl-wn">${nm}</div><div>勤務開始時間 <b>${tlHM(wa.ws)}</b></div><div class="tl-bot">勤務終了時間 <b>${tlHM(wa.we)}</b></div></div>`;
+  }
+  const gap = getSleepGapMin(key);
+  if (gap !== null && s0 !== null) {
+    L += `<div class="tl-item tl-gap${gap < 60 ? ' tl-warn' : ''}" style="top:${P(s0 - gap)}px;height:${Math.max(20, gap * TL_PX_MIN).toFixed(1)}px"><span>睡眠間時間 <b>${tlHMdur(gap)}</b></span></div>`;
+  }
+
+  // ── 右：勤務状況 ──
+  let R = '';
+  if (info && info.type === 'work') {
+    const iv = getIntervalHours(key);
+    if (info.start) R += `<div>勤務開始時間　<b>${tlHM(parseTime(info.start))}</b></div>`;
+    if (info.end)   R += `<div>勤務終了時間　<b>${tlHM(parseTime(info.end))}</b></div>`;
+    if (wa)         R += `<div>勤務時間　<b>${tlHMdur(wa.we - wa.ws)}</b></div>`;
+    if (iv !== null) R += `<div>勤務間時間　<b${iv < 600 ? ' class="tl-wbox"' : ''}>${tlHMdur(iv)}</b></div>`;
+    R += tlTripHtml(key);
+  } else if (info && info.label) {
+    R += `<div class="tl-hol">${info.label}</div>`;
+  }
+
+  return `<div class="tl-day" data-i="${i}" style="top:${i * TL_DAY_H}px">${h}<div class="tl-lane">${L}</div><div class="tl-right">${R}</div></div>`;
+}
+
+function renderTimeline() {
+  const c = document.getElementById('viewContainer');
+  const t0 = new Date();
+  _tlBase = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - TL_SPAN);
+  _tlLayers = {};
+  c.innerHTML = `<div class="tl-wrap">
+    <div class="tl-head"><div class="tl-hl">生活・勤務</div><div class="tl-hrr">勤務状況</div></div>
+    <div id="tlScroll" class="tl-scroll">
+      <div id="tlInner" class="tl-inner" style="height:${(TL_SPAN * 2 + 1) * TL_DAY_H}px">
+        <div id="tlProbe" style="position:absolute;left:40px;width:var(--lw);height:0"></div>
+        <div id="tlNow" class="tl-now"><span class="tl-nowchip">現在</span></div>
+      </div>
+    </div></div>`;
+  const sc = document.getElementById('tlScroll');
+  tlFit();
+  sc.addEventListener('scroll', tlOnScroll, { passive: true });
+  document.getElementById('tlInner').addEventListener('click', tlOnTap);
+  if (!window._tlResizeBound) { window.addEventListener('resize', tlFit); window._tlResizeBound = true; }
+  const nowMin = t0.getHours() * 60 + t0.getMinutes();
+  let top;
+  if (window._tlFocusKey) top = tlIdxOfKey(window._tlFocusKey) * TL_DAY_H - 24;
+  else if (window._tlHasPos) top = window._tlScrollTop || 0;
+  else top = TL_SPAN * TL_DAY_H + nowMin * TL_PX_MIN - sc.clientHeight * 0.33;
+  window._tlFocusKey = null;
+  sc.scrollTop = top;
+  window._tlTitleKey = null;
+  tlSync();
+  tlUpdateNow();
+  if (_tlTimer) clearInterval(_tlTimer);
+  _tlTimer = setInterval(() => { if (view === 'timeline') tlUpdateNow(); }, 30000);
+}
+function tlFit() {
+  const sc = document.getElementById('tlScroll');
+  if (!sc) return;
+  const r = sc.getBoundingClientRect();
+  sc.style.height = Math.max(240, window.innerHeight - r.top - 12) + 'px';
+}
+function tlUpdateNow() {
+  const el = document.getElementById('tlNow');
+  if (!el) return;
+  const n = new Date();
+  const idx = tlIdxOfKey(fmtDate(n));
+  el.style.top = (idx * TL_DAY_H + (n.getHours() * 60 + n.getMinutes()) * TL_PX_MIN) + 'px';
+}
+function tlOnScroll() {
+  if (_tlRaf) return;
+  _tlRaf = requestAnimationFrame(() => { _tlRaf = 0; tlSync(); });
+}
+function tlSync() {
+  const sc = document.getElementById('tlScroll');
+  const inner = document.getElementById('tlInner');
+  if (!sc || !inner) return;
+  const st = sc.scrollTop, ch = sc.clientHeight;
+  window._tlHasPos = true;
+  window._tlScrollTop = st;
+  const maxI = TL_SPAN * 2;
+  const i0 = Math.max(0, Math.floor(st / TL_DAY_H) - 3);
+  const i1 = Math.min(maxI, Math.floor((st + ch) / TL_DAY_H) + 3);
+  let add = '';
+  for (let i = i0; i <= i1; i++) {
+    if (!_tlLayers[i]) { add += tlBuildDay(i); _tlLayers[i] = 1; }
+  }
+  if (add) inner.insertAdjacentHTML('beforeend', add);
+  Object.keys(_tlLayers).forEach(k => {
+    const n = +k;
+    if (n < i0 - 6 || n > i1 + 6) {
+      const el = inner.querySelector('.tl-day[data-i="' + n + '"]');
+      if (el) el.remove();
+      delete _tlLayers[n];
+    }
+  });
+  const ti = Math.min(maxI, Math.max(0, Math.floor((st + ch * 0.25) / TL_DAY_H)));
+  const tk = tlKeyOfIdx(ti);
+  if (window._tlTitleKey !== tk) { window._tlTitleKey = tk; updateNavTitle(); }
+}
+function tlRefresh() {
+  const inner = document.getElementById('tlInner');
+  if (!inner) return;
+  inner.querySelectorAll('.tl-day').forEach(e => e.remove());
+  _tlLayers = {};
+  tlSync();
+}
+function tlJumpDay(dir) {
+  const sc = document.getElementById('tlScroll');
+  if (!sc) return;
+  const cur = tlIdxOfKey(window._tlTitleKey || fmtDate(today));
+  sc.scrollTo({ top: (cur + dir) * TL_DAY_H - 24, behavior: 'smooth' });
+}
+function tlGoToday() {
+  const sc = document.getElementById('tlScroll');
+  if (!sc) return;
+  const n = new Date();
+  sc.scrollTo({ top: tlIdxOfKey(fmtDate(n)) * TL_DAY_H + (n.getHours() * 60 + n.getMinutes()) * TL_PX_MIN - sc.clientHeight * 0.33, behavior: 'smooth' });
+}
+function openTimelineAt(key) {
+  window._tlFocusKey = key;
+  window._tlHasPos = false;
+  switchView('timeline');
+}
+
+// ── タップ操作 ──
+function tlOnTap(e) {
+  if (e.target.closest('.tl-item') || e.target.closest('.tl-right')) return;
+  const inner = document.getElementById('tlInner');
+  const probe = document.getElementById('tlProbe');
+  if (!inner || !probe) return;
+  const rect = inner.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  if (x < 36 || x > 40 + probe.offsetWidth) return;
+  const idx = Math.floor(y / TL_DAY_H);
+  let min = Math.round(((y - idx * TL_DAY_H) / TL_PX_MIN) / 5) * 5;
+  let key = tlKeyOfIdx(idx);
+  if (min >= 1440) { min -= 1440; key = dkAdd(key, 1); }
+  tlOpenPicker(key, min);
+}
+function tlGetVal(key, id) {
+  const rec = appData[key] || {};
+  return id === 'arrive' ? ((rec.calc || {}).arriveTime || '') : ((rec.life || {})[id] || '');
+}
+function tlSetVal(key, id, v) {
+  if (!appData[key]) appData[key] = { life: {} };
+  if (!appData[key].life) appData[key].life = {};
+  if (id === 'arrive') {
+    if (!appData[key].calc) appData[key].calc = {};
+    if (v) appData[key].calc.arriveTime = v; else delete appData[key].calc.arriveTime;
+  } else {
+    if (v) appData[key].life[id] = v; else delete appData[key].life[id];
+  }
+  saveData(appData);
+}
+// 就寝時間だけは「起きる日」の記録に入れる（18:00以降にタップ→翌日の記録）
+function tlStoreKey(key, min, id) { return (id === 'sleep' && min >= 1080) ? dkAdd(key, 1) : key; }
+
+function tlModal(html, closable) {
+  let m = document.getElementById('tlModal');
+  if (!m) { m = document.createElement('div'); m.id = 'tlModal'; m.className = 'tl-modal'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="tl-card" onclick="event.stopPropagation()">${html}</div>`;
+  m.onclick = closable ? () => tlClose() : null;
+  m.style.display = 'flex';
+}
+function tlClose() {
+  const m = document.getElementById('tlModal');
+  if (m) m.style.display = 'none';
+  window._tlFlow = null; window._tlDlg = null;
+}
+function tlOpenPicker(key, min) {
+  const order = ['sleep', 'wake', 'ready', 'commute', 'arrive'];
+  const btns = order.map(id => {
+    const sk = tlStoreKey(key, min, id);
+    const cur = tlGetVal(sk, id);
+    const sub = id === 'arrive' ? '続けて出社時間→準備開始時間→起床時間→就寝時間を逆算入力'
+      : (id === 'sleep' && sk !== key ? `${tlDayLabel(sk)}の記録に保存されます` : (cur ? `入力済み ${tlHM(parseTime(cur))}（上書き）` : ''));
+    return `<button class="tl-b" onclick="tlPick('${key}',${min},'${id}')">${TL_ITEMS[id]}${sub ? `<small>${sub}</small>` : ''}</button>`;
+  }).join('');
+  tlModal(`<div class="tl-ct">${tlDayLabel(key)} ${tlHM(min)} の位置に入力</div><div class="tl-cs">入力する項目を選んでください</div>${btns}<button class="tl-b" onclick="tlClose()">キャンセル</button>`, true);
+}
+function tlPick(key, min, id) {
+  const sk = tlStoreKey(key, min, id);
+  tlInputDlg(sk, id, tlHHMM(min), { mode: 'new', title: TL_ITEMS[id] + 'を入力', sub: tlDayLabel(sk) + ' の記録' });
+}
+function tlEdit(ev, key, id) {
+  if (ev) ev.stopPropagation();
+  tlInputDlg(key, id, tlGetVal(key, id), { mode: 'edit', title: TL_ITEMS[id] + 'を編集', sub: tlDayLabel(key) + ' の記録' + (id === 'sleep' ? '（就寝時間は起きる日の記録です）' : '') });
+}
+function tlInputDlg(key, id, val, o) {
+  window._tlDlg = { key, id, mode: o.mode };
+  let btns;
+  if (o.mode === 'flow') {
+    btns = `<button class="tl-b pri" onclick="tlSubmit()">${o.last ? '確定して完了' : '確定して次へ'}</button><button class="tl-b" onclick="tlClose()">後で</button>`;
+  } else if (o.mode === 'edit') {
+    btns = `<button class="tl-b pri" onclick="tlSubmit()">確定</button><button class="tl-b del" onclick="tlDelete()">削除</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`;
+  } else {
+    btns = `<button class="tl-b pri" onclick="tlSubmit()">${id === 'arrive' ? '確定して逆算入力へ' : '確定'}</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`;
+  }
+  tlModal(`<div class="tl-ct">${o.title}</div><div class="tl-cs">${o.sub || ''}</div><input type="time" id="tlTime" class="tl-time" value="${val || ''}"><div class="tl-err" id="tlErr"></div>${btns}`, o.mode !== 'flow');
+}
+function tlSubmit() {
+  const D = window._tlDlg;
+  const inp = document.getElementById('tlTime');
+  if (!D || !inp) return;
+  if (!inp.value) { document.getElementById('tlErr').textContent = '時刻を入れてください'; return; }
+  tlSetVal(D.key, D.id, inp.value);
+  tlRefresh();
+  if (D.mode === 'flow') tlFlowNext(parseTime(inp.value));
+  else if (D.mode === 'new' && D.id === 'arrive') tlFlowStart(D.key, parseTime(inp.value));
+  else tlClose();
+}
+function tlDelete() {
+  const D = window._tlDlg;
+  if (!D) return;
+  tlSetVal(D.key, D.id, '');
+  tlRefresh();
+  tlClose();
+}
+// ── 逆算の連続入力（会社到着 → 出社 → 準備開始 → 起床 → 就寝） ──
+function tlFlowStart(key, arriveMin) {
+  window._tlFlow = { key, step: 0, prev: arriveMin };
+  tlFlowShow();
+}
+function tlFlowShow() {
+  const F = window._tlFlow;
+  if (!F) return;
+  const st = TL_FLOW[F.step];
+  const cand = ((F.prev - st.back) % 1440 + 1440) % 1440;
+  const h = Math.floor(st.back / 60), mi = st.back % 60;
+  const backTxt = h ? `${h}時間${mi ? mi + '分' : ''}` : `${mi}分`;
+  tlInputDlg(F.key, st.id, tlHHMM(cand), {
+    mode: 'flow', last: F.step === TL_FLOW.length - 1,
+    title: `${st.n} ${st.label}`,
+    sub: `${st.from}（${tlHM(F.prev)}）の${backTxt}前の候補です。直して確定できます。`
+  });
+}
+function tlFlowNext(confirmedMin) {
+  const F = window._tlFlow;
+  if (!F) return;
+  F.prev = confirmedMin;
+  F.step++;
+  if (F.step >= TL_FLOW.length) { tlClose(); return; }
+  tlFlowShow();
+}
+
 function render() {
   updateNavTitle();
   if (view === 'month')      renderMonth();
   else if (view === 'day')   renderDay();
+  else if (view === 'timeline') renderTimeline();
   else if (view === 'stats') renderStats();
   else if (view === 'spec')  renderSpec();
   else                       renderDay();
@@ -1774,10 +2236,7 @@ function getWeekDayMetrics(dateKey) {
   const workMin = (info && info.start && info.end) ? diffMin(parseTime(info.start), parseTime(info.end)) : null;
   const ivMin = getIntervalHours(dateKey);
   const sleepMin = getSleepHours(dateKey);
-  let postWorkMin = null;
-  if (info && info.end && life.sleep) {
-    postWorkMin = diffMin(parseTime(info.end), parseTime(life.sleep));
-  }
+  const postWorkMin = getSleepGapMin(dateKey);   // MK-99: 前日の勤務終了 → 当日の就寝
   return {
     label: info ? info.label : '-',
     start: (info && info.start) ? info.start : null,
@@ -1798,19 +2257,42 @@ function renderMonthWeek(c, toggleBtn) {
   }
   const metrics = days.map(d => getWeekDayMetrics(d.key));
 
+  // ── MK-100：未入力判定・きつさ判定 ──
+  const NI = '__NI__';   // 未入力
+  const isWork = key => { const i = getShiftInfo(key); return !!(i && i.type === 'work'); };
+  const prevKey = key => dkAdd(key, -1);
+  const prevWorkOf = key => isWork(prevKey(key));
+  const niLife = (key, v) => v ? v : (isWork(key) ? NI : '-');
+  const kitsusa = (key, m) => {
+    if (!isWork(key)) return '-';
+    if (m.ivMin !== null) return m.ivMin >= 660 ? 'ok' : m.ivMin >= 600 ? 'warn' : 'bad';
+    const pi = getShiftInfo(prevKey(key));
+    if (pi && pi.type !== 'work') return 'ok';   // 前日が休み：勤務間は十分
+    return 'unk';
+  };
+  const kBadge = t => {
+    const b = 'display:inline-block;min-width:1.5em;border-radius:5px;font-weight:700;padding:0 4px;';
+    if (t === 'ok')   return `<span style="${b}background:#DDF3E4;color:#0B4A2A;">◎</span>`;
+    if (t === 'warn') return `<span style="${b}background:#FFF1CC;color:#7A4A00;">△</span>`;
+    if (t === 'bad')  return `<span style="${b}background:#FCEBEB;color:#A32D2D;box-shadow:inset 0 0 0 2px #E24B4A;">✕</span>`;
+    if (t === 'unk')  return `<span style="${b}background:#EEF3F8;color:#4F7396;">？</span>`;
+    return '<span style="color:#7A96B0;">—</span>';
+  };
+
   const rows = [
-    { label: 'シフト情報',     get: m => m.label || '-',          danger: () => false, bg:'#EEEDFE', fg:'#26215C' },
-    { label: '勤務開始時間',   get: m => m.start || '-',           danger: () => false, bg:'#E1F5EE', fg:'#04342C' },
-    { label: '勤務終了時間',   get: m => m.end || '-',             danger: () => false, bg:'#E1F5EE', fg:'#04342C' },
-    { label: '勤務時間',       get: m => fmtMin(m.workMin),        danger: () => false, bg:'#E1F5EE', fg:'#04342C' },
-    { label: '勤務間時間',     get: m => fmtMin(m.ivMin),          danger: m => m.ivMin !== null && m.ivMin < 600, bg:'#FBEAF0', fg:'#4B1528' },
-    { label: '睡眠間時間',     get: m => fmtMin(m.postWorkMin),    danger: m => m.postWorkMin !== null && m.postWorkMin < 60, bg:'#FBEAF0', fg:'#4B1528' },
-    { label: '睡眠時間',       get: m => fmtMin(m.sleepMin),       danger: () => false, bg:'#ffffff', fg:'#1a1a1a' },
-    { label: '就寝時間',       get: m => m.sleepTime || '-',       danger: () => false, bg:'#FAEEDA', fg:'#412402' },
-    { label: '起床時間',       get: m => m.wakeTime || '-',        danger: () => false, bg:'#FAEEDA', fg:'#412402' },
-    { label: '準備開始時間',   get: m => m.readyTime || '-',       danger: () => false, bg:'#E6F1FB', fg:'#042C53' },
-    { label: '出社時間',       get: m => m.commuteTime || '-',     danger: () => false, bg:'#E6F1FB', fg:'#042C53' },
-    { label: '会社到着',       get: m => m.arriveTime || '-',      danger: () => false, bg:'#ffffff', fg:'#1a1a1a' },
+    { label: 'きつさ',         kind: 'k', bg:'#ffffff', fg:'#1a1a1a' },
+    { label: 'シフト情報',     get: (m,k) => m.label || '-',          danger: () => false, bg:'#EEEDFE', fg:'#26215C' },
+    { label: '勤務開始時間',   get: (m,k) => m.start || '-',           danger: () => false, bg:'#E6F1FB', fg:'#042C53' },
+    { label: '勤務終了時間',   get: (m,k) => m.end || '-',             danger: () => false, bg:'#E6F1FB', fg:'#042C53' },
+    { label: '勤務時間',       get: (m,k) => m.workMin !== null ? fmtMin(m.workMin) : '-', danger: () => false, bg:'#E6F1FB', fg:'#042C53' },
+    { label: '勤務間時間',     get: (m,k) => m.ivMin !== null ? fmtMin(m.ivMin) : (isWork(k) && prevWorkOf(k) ? NI : '-'), danger: m => m.ivMin !== null && m.ivMin < 600, bg:'#DDF3E4', fg:'#0B4A2A' },
+    { label: '睡眠間時間',     get: (m,k) => m.postWorkMin !== null ? fmtMin(m.postWorkMin) : (prevWorkOf(k) && !m.sleepTime ? NI : '-'), danger: m => m.postWorkMin !== null && m.postWorkMin < 60, bg:'#DDF3E4', fg:'#0B4A2A' },
+    { label: '睡眠時間',       get: (m,k) => m.sleepMin !== null ? fmtMin(m.sleepMin) : niLife(k, ''), danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
+    { label: '就寝時間',       get: (m,k) => niLife(k, m.sleepTime),   danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
+    { label: '起床時間',       get: (m,k) => niLife(k, m.wakeTime),    danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
+    { label: '準備開始時間',   get: (m,k) => niLife(k, m.readyTime),   danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
+    { label: '出社時間',       get: (m,k) => niLife(k, m.commuteTime), danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
+    { label: '会社到着時間',   get: (m,k) => niLife(k, m.arriveTime),  danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
   ];
 
   let html = toggleBtn;
@@ -1829,12 +2311,22 @@ function renderMonthWeek(c, toggleBtn) {
     html += `<td style="padding:7px 8px;font-weight:700;position:sticky;left:0;background:${row.bg};color:${row.fg};">${row.label}</td>`;
     days.forEach((d, i) => {
       const m = metrics[i];
+      if (row.kind === 'k') {
+        html += `<td style="padding:7px 10px;text-align:center;">${kBadge(kitsusa(d.key, m))}</td>`;
+        return;
+      }
       const isDanger = row.danger(m);
-      html += `<td style="padding:7px 10px;text-align:center;color:${isDanger ? 'var(--red)' : row.fg};${isDanger ? 'font-weight:700;' : ''}">${row.get(m)}</td>`;
+      const v = row.get(m, d.key);
+      let inner;
+      if (v === NI) inner = '<span style="color:#7A96B0;font-size:0.75em;">未入力</span>';
+      else if (isDanger) inner = `<span style="display:inline-block;border:2px solid #E24B4A;border-radius:5px;padding:0 6px;color:#A32D2D;font-weight:700;">${v}</span>`;
+      else inner = v;
+      html += `<td style="padding:7px 10px;text-align:center;color:${row.fg};">${inner}</td>`;
     });
     html += '</tr>';
   });
   html += '</table></div>';
+  html += `<div style="padding:0 14px 6px;font-size:12px;color:var(--muted);line-height:1.8;">きつさ（勤務間時間で判定）：◎ 11時間以上　△ 10時間以上11時間未満　✕ 10時間未満　？ 入力がなく判定できない　— 対象外（休みなど）</div>`;
   html += `<div style="padding:0 14px 14px;font-size:11px;color:var(--muted);">※左右にスワイプすると前後の週に移動します</div>`;
 
   c.innerHTML = html;
@@ -2132,96 +2624,25 @@ function renderDay() {
     }
   }
 
-  // ── 逆算値 ──
-  const calc = rec.calc || {};
-  const DEF_ARRIVE_TO_COMMUTE = calc.arriveToCommute !== undefined ? calc.arriveToCommute : 90;
-  const DEF_COMMUTE_TO_READY  = calc.commuteToReady  !== undefined ? calc.commuteToReady  : 90;
-  const DEF_READY_TO_WAKE     = calc.readyToWake     !== undefined ? calc.readyToWake     : 240;
-  const DEF_SLEEP_H           = calc.sleepH          !== undefined ? calc.sleepH          : 6;
-  const DEF_SLEEP_M           = calc.sleepM          !== undefined ? calc.sleepM          : 30;
-  const DEF_ARRIVE            = calc.arriveTime      !== undefined ? calc.arriveTime      : '';
-
-  let arriveOpts = '<option value="">--</option>';
-  for (let h = 0; h < 24; h++) {
-    for (let m = 0; m < 60; m += 5) {
-      const v = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-      arriveOpts += `<option value="${v}"${DEF_ARRIVE===v?' selected':''}>${v}</option>`;
-    }
-  }
-  function minOpts(cur) {
-    let o = '';
-    for (let i = 0; i <= 300; i += 5) o += `<option value="${i}"${cur===i?' selected':''}>${i}</option>`;
-    return o;
-  }
-  let sleepHOpts = '';
-  for (let i = 1; i <= 12; i++) sleepHOpts += `<option value="${i}"${DEF_SLEEP_H===i?' selected':''}>${i}</option>`;
-  let sleepMOpts = '';
-  for (let i = 0; i < 60; i += 5) sleepMOpts += `<option value="${i}"${DEF_SLEEP_M===i?' selected':''}>${i}</option>`;
-
-  const leftRows = [
-    { id:'life_sleep',   field:'sleep',   label:'💤 就寝',    val: life.sleep   || '' },
-    { id:'life_wake',    field:'wake',    label:'☀️ 起床',    val: life.wake    || '' },
-    { id:'life_ready',   field:'ready',   label:'🚿 準備開始時間', val: life.ready   || '' },
-    { id:'life_commute', field:'commute', label:'🚃 出社',    val: life.commute || '' },
-    { id:'calc_arrive',  field:null,      label:'🏢 会社到着', val: DEF_ARRIVE,  isSelect: true },
-  ];
-  const leftHtml = leftRows.map(r => `
-    <div class="lc-row">
-      <div class="lc-label">${r.label}</div>
-      ${r.isSelect
-        ? `<select class="lc-inp" id="${r.id}" onchange="onCalcChange('${key}')">
-             ${arriveOpts}
-           </select>`
-        : `<input type="time" value="${r.val}" class="lc-inp" id="${r.id}"
-             onchange="onLifeChange('${key}','${r.field}',this.value)"
-             onfocus="this.style.borderColor='#7ab830'"
-             onblur="this.style.borderColor='#b8e08a'">`
-      }
-    </div>`).join('');
-
-  const rightHtml = `
-    <div class="lc-calc-row">
-      <div class="lc-calc-label">睡眠時間</div>
-      <div class="lc-calc-inner">
-        <select class="lc-calc-sel lc-calc-sel-s" id="calc_sh" onchange="onCalcChange('${key}')">${sleepHOpts}</select>
-        <span class="lc-calc-unit">時間</span>
-        <select class="lc-calc-sel lc-calc-sel-s" id="calc_sm" onchange="onCalcChange('${key}')">${sleepMOpts}</select>
-        <span class="lc-calc-unit">分</span>
+  // ── 生活時間（見るだけ）MK-99：入力は「時間軸」タブで行う ──
+  const _gapMin = getSleepGapMin(key);
+  const _hm = v => v ? tlHM(parseTime(v)) : '—';
+  const _chip = (label, val, bg, fg, danger) => `<div style="background:${bg};border:2px solid ${danger ? '#E24B4A' : 'transparent'};border-radius:6px;padding:4px 2px;color:${danger ? '#A32D2D' : fg};text-align:center;"><div style="font-size:11px;">${label}</div><div style="font-size:16px;font-weight:700;font-family:var(--mono);">${val}</div></div>`;
+  const lifeSummaryHtml = `
+    <div class="section-label">生活時間（見るだけ）</div>
+    <div class="day-card"><div class="day-card-body" style="padding:10px 12px;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><span style="font-size:14px;color:#185FA5;font-weight:700;cursor:pointer;padding:4px 2px;" onclick="openTimelineAt('${key}')">時間軸で入力 ›</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        ${_chip('就寝時間', _hm(life.sleep), '#FFF8D6', '#5A4A00')}
+        ${_chip('起床時間', _hm(life.wake), '#FFF8D6', '#5A4A00')}
+        ${_chip('準備開始時間', _hm(life.ready), '#EEF8D0', '#2F4A05')}
+        ${_chip('出社時間', _hm(life.commute), '#EEF8D0', '#2F4A05')}
+        ${_chip('会社到着時間', _hm((rec.calc || {}).arriveTime), '#EEF8D0', '#2F4A05')}
+        ${_chip('睡眠間時間', _gapMin === null ? '—' : tlHMdur(_gapMin), '#DDF3E4', '#0B4A2A', _gapMin !== null && _gapMin < 60)}
+        ${_chip('勤務間時間', intervalMin === null ? '—' : tlHMdur(intervalMin), '#DDF3E4', '#0B4A2A', intervalMin !== null && intervalMin < 600)}
       </div>
-    </div>
-    <div class="lc-calc-row">
-      <div class="lc-calc-label">起床 → 準備開始時間</div>
-      <div class="lc-calc-inner">
-        <select class="lc-calc-sel lc-calc-sel-wide" id="calc_r2w" onchange="onCalcChange('${key}')">${minOpts(DEF_READY_TO_WAKE)}</select>
-        <span class="lc-calc-unit">分</span>
-      </div>
-    </div>
-    <div class="lc-calc-row">
-      <div class="lc-calc-label">準備開始時間 → 出社</div>
-      <div class="lc-calc-inner">
-        <select class="lc-calc-sel lc-calc-sel-wide" id="calc_c2r" onchange="onCalcChange('${key}')">${minOpts(DEF_COMMUTE_TO_READY)}</select>
-        <span class="lc-calc-unit">分</span>
-      </div>
-    </div>
-    <div class="lc-calc-row">
-      <div class="lc-calc-label">出社 → 会社到着</div>
-      <div class="lc-calc-inner">
-        <select class="lc-calc-sel lc-calc-sel-wide" id="calc_a2c" onchange="onCalcChange('${key}')">${minOpts(DEF_ARRIVE_TO_COMMUTE)}</select>
-        <span class="lc-calc-unit">分</span>
-      </div>
-    </div>`;
-
-  const lifeCalcHtml = `
-  <div class="life-calc-card">
-    <div class="life-calc-header">
-      <div class="life-calc-col-hd left">🕐 時刻入力</div>
-      <div class="life-calc-col-hd right">🔁 逆算設定</div>
-    </div>
-    <div class="life-calc-grid">
-      <div class="life-calc-left">${leftHtml}</div>
-      <div class="life-calc-right">${rightHtml}</div>
-    </div>
-  </div>`;
+    </div></div>
+  `;
 
   // シフト情報ヘッダー表示
   const shiftLabel = info ? info.label : (rec.shift === '501交番' ? '公休日' : rec.shift === '502交番' ? '振替休日' : rec.shift === '503交番' ? '有給休暇' : rec.shift === '504交番' ? '休日予定' : '未設定');
@@ -2314,6 +2735,8 @@ function renderDay() {
 
   c.innerHTML = `
   <div class="day-view">
+
+    ${lifeSummaryHtml}
 
     <div class="section-label">シフト情報</div>
     <div class="day-card" style="cursor:pointer;" onclick="toggleDayInput('${key}')">
@@ -2418,9 +2841,6 @@ function renderDay() {
         ${sleepMin !== null && sleepMin < 360 ? `<div class="alert-warn warn"><span class="alert-icon">😴</span><div><div class="alert-main">睡眠が6時間未満</div><div class="alert-sub">${fmtMin(sleepMin)}</div></div></div>` : ''}
       </div>
     </div>
-
-    <div class="section-label">生活時刻の記録 ＆ 逆算設定</div>
-    ${lifeCalcHtml}
 
     ${tripHtml}
 
@@ -3992,7 +4412,7 @@ function printList(startDateKey) {
   </style>
   </head><body>
   <div class="header">
-    <div class="header-title">MK-98 TIME TABLE</div>
+    <div class="header-title">MK-100 TIME TABLE</div>
     <div class="header-range">${title}</div>
   </div>
   ${rows}
@@ -4058,7 +4478,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-98<br>
+        <b>現バージョン：</b>MK-100<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -4188,6 +4608,8 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-100：</b>時間軸の見やすさを改善（縦の長さを1時間=40px・1日=960pxに拡大して担当ダイヤが個別スクロールなしで収まるように／左右を半々の幅に／見出し「生活・勤務」「勤務状況」の文字を拡大／時刻の目盛りを2時間刻みに／周囲のグレーを水色系に変更）。帯と各画面の色を統一（勤務＝薄い青／睡眠時間・就寝時間・起床時間＝薄い黄色／準備開始時間・出社時間・会社到着時間＝薄い黄緑／睡眠間時間・勤務間時間＝薄い緑）。勤務間時間10時間未満・睡眠間時間1時間未満は赤文字＋赤枠で表示（時間軸・勤務タブ・週間表示）。週間表示に「きつさ」行を追加（勤務間時間で判定：◎11時間以上／△10〜11時間未満／✕10時間未満／？入力なし／—対象外）、入力がなく計算できない項目は「未入力」と表示<br>
+        <b>MK-99：</b>新タブ「時間軸」を追加（縦のスクロールで前日・当日・翌日の流れを一覧。1時間=24px、上下とも制限なし）。左に生活・勤務の帯（睡眠間時間＝ピンク／睡眠時間＝黄／準備開始時間・出社時間・会社到着時間＝水色／勤務＝緑）、右に勤務状況（勤務開始時間・勤務終了時間・勤務時間・勤務間時間・担当ダイヤ＝交番名見出し＋路線番号）を表示。帯の空き部分をタップ→項目を選んで入力、入力済みの項目をタップ→編集／削除。会社到着時間の入力後は 出社時間→準備開始時間→起床時間→就寝時間 の順に入力画面が開き（所要時間は45分・40分・10分・7時間30分で固定、候補は直して確定可、「後で」で中断）。就寝時間は起きる日の記録に自動で保存。「日」タブを「勤務」タブに改名し、生活時刻の記録＆逆算設定の入力部分を削除（上部に見るだけの生活時間表示を追加）。タブ・日付の帯の配色を変更（選択中のタブは青塗り、日付の帯は青系で大きな◀▶）。睡眠間時間の計算を「前日の勤務終了→当日の就寝」に修正（週間表示にも反映）<br>
         <b>MK-98：</b>週間表示の文字サイズを画面幅に応じて自動調整（14px〜20pxの範囲で可変）するよう変更。スマホでは崩れず、iPadなど横幅に余裕がある端末では大きく読みやすく表示<br>
         <b>MK-97：</b>週間表示の各項目行を色分け表示（シフト情報＝紫／勤務開始時間・勤務終了時間・勤務時間＝緑／勤務間時間・睡眠間時間＝ピンク（警告時は赤字）／就寝時間・起床時間＝黄／準備開始時間・出社時間＝水色／睡眠時間・会社到着＝色付けなし（黒文字））。曜日ヘッダーの日曜・土曜の文字色も調整<br>
         <b>MK-96：</b>月表示タブに「週間」表示を追加（グリッド／リストに並ぶ切替ボタンから選択）。シフト情報・勤務開始時間・勤務終了時間・勤務時間・勤務間時間・睡眠間時間（新規：勤務終了〜就寝の長さ）・睡眠時間・就寝時間・起床時間・準備開始時間・出社時間・会社到着を日曜始まりの週単位・表形式で表示。勤務間時間が10時間未満、睡眠間時間が1時間未満の場合は赤文字で表示。左右スワイプで前後の週に移動可能（月表示・日表示自体は変更なし）。生活時刻記録の「準備完了」表記を「準備開始時間」に統一（日表示の入力欄含む全箇所）<br>
