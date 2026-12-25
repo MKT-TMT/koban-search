@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-100</title>
+<title>TIME TABLE MK-103</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -99,7 +99,12 @@
   .tl-scroll { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
     background: #F5FAFE; border: 1px solid #85B7EB; border-radius: 10px; }
   .tl-inner { position: relative; font-size: 12px; line-height: 1.25; color: #1a1a1a; }
-  @media (min-width: 700px) { .tl-inner { font-size: 14px; } }
+  @media (min-width: 700px) {
+    .tl-inner { font-size: 18px; }
+    .tl-hr { width: 35px; font-size: 13px; }
+    .tl-datechip { font-size: 13px; }
+    .tl-nowchip { font-size: 13px; }
+  }
   .tl-day { position: absolute; left: 0; right: 0; height: 960px; }
   .tl-grid { position: absolute; left: 36px; right: 0; border-top: 0.5px solid #B5D4F4; z-index: 0; }
   .tl-hr { position: absolute; left: 0; width: 34px; text-align: right; color: #185FA5; font-size: 10px; }
@@ -116,8 +121,8 @@
   .tl-work > div, .tl-sleep > div { max-width: 58%; }
   .tl-bot { margin-top: auto; }
   .tl-mk { padding: 2px 6px; }
-  .tl-prep-bar { left: 58%; width: 12px; padding: 0; background: #EEF8D0; border: 0.5px solid #9CC83A; border-radius: 4px; z-index: 2; }
-  .tl-prep-lbl { left: calc(58% + 18px); width: auto; padding: 0; overflow: visible; color: #2F4A05; white-space: nowrap; z-index: 3; }
+  .tl-prep-bar { left: auto; right: 0; width: 12px; padding: 0; background: #EEF8D0; border: 0.5px solid #9CC83A; border-radius: 4px; z-index: 2; }
+  .tl-prep-lbl { left: auto; right: 16px; text-align: right; width: auto; padding: 0; overflow: visible; color: #2F4A05; white-space: nowrap; z-index: 3; }
   .tl-tap { cursor: pointer; padding: 1px 0; touch-action: manipulation; }
   .tl-right { position: absolute; left: calc(40px + var(--lw) + 10px); right: 6px; top: 26px; line-height: 1.35; z-index: 1; }
   .tl-sub { color: #4F7396; margin-top: 8px; }
@@ -129,13 +134,16 @@
   .tl-hol { font-weight: 700; }
   .tl-now { position: absolute; left: 36px; right: 0; height: 0; border-top: 1.5px solid #E24B4A; z-index: 6; pointer-events: none; }
   .tl-nowchip { position: absolute; left: 2px; top: 2px; background: #E24B4A; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; }
+  @media (min-width: 700px) {
+    .tl-prep-lbl.tl-two .tl-tap:nth-child(-n+2) { display: inline-block; margin-left: 14px; }
+  }
   @media (max-width: 700px) {
     .tl-wrap { --lw: calc((100% - 56px) / 2); }
     .tl-prep-bar { left: auto; right: 0; }
     .tl-prep-lbl { left: auto; right: 16px; text-align: right; font-size: 11px; }
   }
   .tl-modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000; display: none; align-items: center; justify-content: center; }
-  .tl-card { background: #fff; border-radius: 14px; padding: 16px; width: min(92vw, 360px); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .tl-card { background: #fff; border-radius: 14px; padding: 16px; width: min(92vw, 360px); max-height: 92vh; overflow-y: auto; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
   .tl-ct { font-size: 18px; font-weight: 700; color: #042C53; }
   .tl-cs { font-size: 13px; color: #5E5E5E; margin: 4px 0 10px; line-height: 1.5; }
   .tl-time { width: 100%; font-size: 30px; font-family: var(--mono); text-align: center; padding: 10px; border: 1.5px solid #378ADD; border-radius: 10px; }
@@ -144,6 +152,25 @@
   .tl-b.pri { background: #185FA5; color: #fff; border: none; }
   .tl-b.del { color: #A32D2D; border-color: #A32D2D; }
   .tl-b small { display: block; font-size: 11px; font-weight: 400; color: #5E5E5E; }
+  .tl-b.calc { background: #E6F1FB; border: 1.5px solid #185FA5; color: #042C53; }
+  .tl-sep { border-top: 0.5px dashed #B5D4F4; margin: 10px 0 2px; }
+  /* 逆算の一覧設定（MK-102） */
+  .tl-crow { display: flex; justify-content: space-between; align-items: center; border-style: solid; border-width: 0.5px; border-radius: 8px; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  .tl-cl { font-weight: 700; font-size: 15px; }
+  .tl-cv { font-size: 22px; font-weight: 700; font-family: var(--mono); }
+  .tl-cv small { font-size: 11px; font-weight: 400; }
+  .tl-cchip { display: flex; align-items: center; padding: 2px 0 2px 24px; }
+  .tl-car { color: #378ADD; font-size: 14px; }
+  .tl-cb { margin-left: 8px; border: 1px solid #378ADD; border-radius: 16px; padding: 6px 14px; min-height: 36px; color: #185FA5; font-weight: 700; background: #fff; font-size: 15px; cursor: pointer; touch-action: manipulation; }
+  .tl-whs { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 6px 0; }
+  .tl-whw { position: relative; width: 84px; height: 108px; overflow: hidden; }
+  .tl-wh { height: 108px; overflow-y: scroll; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; padding: 36px 0; box-sizing: border-box; scrollbar-width: none; overscroll-behavior: contain; }
+  .tl-wh::-webkit-scrollbar { display: none; }
+  .tl-wi { height: 36px; line-height: 36px; text-align: center; font-family: var(--mono); font-size: 20px; color: #8AA4BD; scroll-snap-align: center; }
+  .tl-wi.sel { color: #042C53; font-weight: 700; font-size: 26px; }
+  .tl-whband { position: absolute; left: 0; right: 0; top: 36px; height: 36px; background: rgba(230,241,251,.55); border-top: 1px solid #378ADD; border-bottom: 1px solid #378ADD; pointer-events: none; }
+  .tl-wu { font-size: 14px; width: 40px; text-align: left; }
+  .tl-wp { text-align: center; background: #E6F1FB; border-radius: 8px; padding: 8px; color: #042C53; margin-top: 6px; }
 
   /* ══════════════ MONTH VIEW ══════════════ */
   .month-grid { padding: 0 14px 20px; }
@@ -1086,7 +1113,7 @@
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-100</div>
+    <div class="auth-logo">MK-103</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1101,7 +1128,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-100 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-103 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1666,12 +1693,6 @@ const TL_SPAN   = 3650;    // 今日の前後それぞれ約10年ぶん（実質
 const TL_ITEMS = { sleep:'就寝時間', wake:'起床時間', ready:'準備開始時間', commute:'出社時間', arrive:'会社到着時間' };
 // 逆算の所要時間（固定・分）
 const TL_DEF = { a2c: 45, c2r: 40, r2w: 10, sleep: 450 };
-const TL_FLOW = [
-  { id:'commute', n:'②', label:'出社時間',     back: TL_DEF.a2c,   from:'会社到着時間' },
-  { id:'ready',   n:'③', label:'準備開始時間', back: TL_DEF.c2r,   from:'出社時間' },
-  { id:'wake',    n:'④', label:'起床時間',     back: TL_DEF.r2w,   from:'準備開始時間' },
-  { id:'sleep',   n:'⑤', label:'就寝時間',     back: TL_DEF.sleep, from:'起床時間' }
-];
 let _tlBase = null;
 let _tlLayers = {};
 let _tlRaf = 0;
@@ -1780,7 +1801,7 @@ function tlBuildDay(i) {
     bl.sort((a,b) => a.m - b.m);
     const mn = bl[0].m, mx = bl[bl.length-1].m;
     L += `<div class="tl-item tl-prep-bar" style="top:${P(mn)}px;height:${Math.max(14, (mx - mn) * TL_PX_MIN).toFixed(1)}px"></div>`;
-    L += `<div class="tl-item tl-prep-lbl" style="top:${(mn * TL_PX_MIN - 6).toFixed(1)}px">` +
+    L += `<div class="tl-item tl-prep-lbl${(bl.length >= 2 && (mx - mn) < 120) ? ' tl-two' : ''}" style="top:${(mn * TL_PX_MIN - 6).toFixed(1)}px">` +
       bl.map(b => `<div class="tl-tap" onclick="tlEdit(event,'${key}','${b.id}')">${b.t} <b>${tlHM(b.m)}</b></div>`).join('') + `</div>`;
   }
   const wa = tlWorkAbs(info);
@@ -1953,18 +1974,17 @@ function tlModal(html, closable) {
 function tlClose() {
   const m = document.getElementById('tlModal');
   if (m) m.style.display = 'none';
-  window._tlFlow = null; window._tlDlg = null;
+  window._tlCalc = null; window._tlDlg = null;
 }
 function tlOpenPicker(key, min) {
   const order = ['sleep', 'wake', 'ready', 'commute', 'arrive'];
   const btns = order.map(id => {
     const sk = tlStoreKey(key, min, id);
     const cur = tlGetVal(sk, id);
-    const sub = id === 'arrive' ? '続けて出社時間→準備開始時間→起床時間→就寝時間を逆算入力'
-      : (id === 'sleep' && sk !== key ? `${tlDayLabel(sk)}の記録に保存されます` : (cur ? `入力済み ${tlHM(parseTime(cur))}（上書き）` : ''));
+    const sub = (id === 'sleep' && sk !== key) ? `${tlDayLabel(sk)}の記録に保存されます` : (cur ? `入力済み ${tlHM(parseTime(cur))}（上書き）` : '');
     return `<button class="tl-b" onclick="tlPick('${key}',${min},'${id}')">${TL_ITEMS[id]}${sub ? `<small>${sub}</small>` : ''}</button>`;
   }).join('');
-  tlModal(`<div class="tl-ct">${tlDayLabel(key)} ${tlHM(min)} の位置に入力</div><div class="tl-cs">入力する項目を選んでください</div>${btns}<button class="tl-b" onclick="tlClose()">キャンセル</button>`, true);
+  tlModal(`<div class="tl-ct">${tlDayLabel(key)} ${tlHM(min)} の位置に入力</div><div class="tl-cs">入力する項目を選んでください</div>${btns}<div class="tl-sep"></div><button class="tl-b calc" onclick="tlCalcStart('${key}',${min})">逆算を設定<small>会社到着時間から、就寝時間までを一覧で設定</small></button><button class="tl-b" onclick="tlClose()">キャンセル</button>`, true);
 }
 function tlPick(key, min, id) {
   const sk = tlStoreKey(key, min, id);
@@ -1972,19 +1992,26 @@ function tlPick(key, min, id) {
 }
 function tlEdit(ev, key, id) {
   if (ev) ev.stopPropagation();
-  tlInputDlg(key, id, tlGetVal(key, id), { mode: 'edit', title: TL_ITEMS[id] + 'を編集', sub: tlDayLabel(key) + ' の記録' + (id === 'sleep' ? '（就寝時間は起きる日の記録です）' : '') });
+  tlCalcFromItem(key, id);
+}
+// 会社到着〜就寝のどの項目をタップしても、一括の逆算設定を開く（MK-103）
+const TL_CUM = { arrive: 0, commute: TL_DEF.a2c, ready: TL_DEF.a2c + TL_DEF.c2r, wake: TL_DEF.a2c + TL_DEF.c2r + TL_DEF.r2w, sleep: TL_DEF.a2c + TL_DEF.c2r + TL_DEF.r2w + TL_DEF.sleep };
+function tlCalcFromItem(key, id) {
+  if (tlGetVal(key, 'arrive')) { tlCalcOpen(key); return; }
+  const v = parseTime(tlGetVal(key, id));
+  const cand = (v === null) ? 0 : tlMod(v + TL_CUM[id]);   // 初めの分数で逆算した到着時間の候補
+  tlInputDlg(key, 'arrive', tlHHMM(cand), { mode: 'new', title: '会社到着時間を入力',
+    sub: `${tlDayLabel(key)} の記録。${TL_ITEMS[id]} ${tlHM(v)} から、初めの分数で逆算した候補です。直してから進めます。` });
 }
 function tlInputDlg(key, id, val, o) {
   window._tlDlg = { key, id, mode: o.mode };
   let btns;
-  if (o.mode === 'flow') {
-    btns = `<button class="tl-b pri" onclick="tlSubmit()">${o.last ? '確定して完了' : '確定して次へ'}</button><button class="tl-b" onclick="tlClose()">後で</button>`;
-  } else if (o.mode === 'edit') {
+  if (o.mode === 'edit') {
     btns = `<button class="tl-b pri" onclick="tlSubmit()">確定</button><button class="tl-b del" onclick="tlDelete()">削除</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`;
   } else {
-    btns = `<button class="tl-b pri" onclick="tlSubmit()">${id === 'arrive' ? '確定して逆算入力へ' : '確定'}</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`;
+    btns = `<button class="tl-b pri" onclick="tlSubmit()">${id === 'arrive' ? '確定して逆算設定へ' : '確定'}</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`;
   }
-  tlModal(`<div class="tl-ct">${o.title}</div><div class="tl-cs">${o.sub || ''}</div><input type="time" id="tlTime" class="tl-time" value="${val || ''}"><div class="tl-err" id="tlErr"></div>${btns}`, o.mode !== 'flow');
+  tlModal(`<div class="tl-ct">${o.title}</div><div class="tl-cs">${o.sub || ''}</div><input type="time" id="tlTime" class="tl-time" value="${val || ''}"><div class="tl-err" id="tlErr"></div>${btns}`, true);
 }
 function tlSubmit() {
   const D = window._tlDlg;
@@ -1993,8 +2020,7 @@ function tlSubmit() {
   if (!inp.value) { document.getElementById('tlErr').textContent = '時刻を入れてください'; return; }
   tlSetVal(D.key, D.id, inp.value);
   tlRefresh();
-  if (D.mode === 'flow') tlFlowNext(parseTime(inp.value));
-  else if (D.mode === 'new' && D.id === 'arrive') tlFlowStart(D.key, parseTime(inp.value));
+  if (D.mode === 'new' && D.id === 'arrive') tlCalcOpen(D.key);
   else tlClose();
 }
 function tlDelete() {
@@ -2004,31 +2030,155 @@ function tlDelete() {
   tlRefresh();
   tlClose();
 }
-// ── 逆算の連続入力（会社到着 → 出社 → 準備開始 → 起床 → 就寝） ──
-function tlFlowStart(key, arriveMin) {
-  window._tlFlow = { key, step: 0, prev: arriveMin };
-  tlFlowShow();
+// ── 逆算の一覧設定（会社到着 → 出社 → 準備開始 → 起床 → 就寝）MK-102 ──
+const TL_CALC = [
+  { id:'arrive',  label:'会社到着時間', grp:'g' },
+  { id:'commute', label:'出社時間',     grp:'g', def:'a2c' },
+  { id:'ready',   label:'準備開始時間', grp:'g', def:'c2r' },
+  { id:'wake',    label:'起床時間',     grp:'y', def:'r2w' },
+  { id:'sleep',   label:'就寝時間',     grp:'y', def:'sleep' }
+];
+const TL_GRP = { g:{ bg:'#EEF8D0', bd:'#9CC83A', fg:'#2F4A05' }, y:{ bg:'#FFF8D6', bd:'#E0C040', fg:'#5A4A00' } };
+function tlBackTxt(m) { const h = Math.floor(m / 60), mi = m % 60; return (h ? `${h}時間${mi ? mi + '分' : ''}` : `${mi}分`) + '前'; }
+function tlMod(m) { return ((m % 1440) + 1440) % 1440; }
+function tlCalcTimes(C) { const t = [C.A]; for (let i = 1; i < TL_CALC.length; i++) t.push(t[i-1] - C.backs[i]); return t; }   // 分（会社到着日の0:00基準。前日は負）
+function tlCalcStart(key, min) {
+  if (tlGetVal(key, 'arrive')) { tlCalcOpen(key); return; }
+  tlInputDlg(key, 'arrive', tlHHMM(min), { mode: 'new', title: '会社到着時間を入力', sub: tlDayLabel(key) + ' の記録（続けて逆算設定を開きます）' });
 }
-function tlFlowShow() {
-  const F = window._tlFlow;
-  if (!F) return;
-  const st = TL_FLOW[F.step];
-  const cand = ((F.prev - st.back) % 1440 + 1440) % 1440;
-  const h = Math.floor(st.back / 60), mi = st.back % 60;
-  const backTxt = h ? `${h}時間${mi ? mi + '分' : ''}` : `${mi}分`;
-  tlInputDlg(F.key, st.id, tlHHMM(cand), {
-    mode: 'flow', last: F.step === TL_FLOW.length - 1,
-    title: `${st.n} ${st.label}`,
-    sub: `${st.from}（${tlHM(F.prev)}）の${backTxt}前の候補です。直して確定できます。`
+function tlCalcOpen(key) {
+  const A = parseTime(tlGetVal(key, 'arrive'));
+  if (A === null) { tlClose(); return; }
+  const backs = [0];
+  let prev = A;
+  for (let i = 1; i < TL_CALC.length; i++) {
+    const st = TL_CALC[i];
+    let b = TL_DEF[st.def];
+    const sv = parseTime(tlGetVal(key, st.id));
+    if (sv !== null) { const d = tlMod(prev - sv); if (d <= 720) b = d; }   // 入力済みの時刻から分数を読み取る
+    backs.push(b);
+    prev = tlMod(prev - b);
+  }
+  window._tlDlg = null;
+  window._tlCalc = { key, A, backs };
+  tlCalcRender();
+}
+function tlCalcRender() {
+  const C = window._tlCalc;
+  if (!C) return;
+  const t = tlCalcTimes(C);
+  let h = `<div class="tl-ct">${tlDayLabel(C.key)}の逆算設定</div><div class="tl-cs">矢印の分数をタップすると、時間と分のスクロールで変えられます。時刻をタップすると直接入力できます。</div>`;
+  TL_CALC.forEach((st, i) => {
+    if (i > 0) h += `<div class="tl-cchip"><span class="tl-car">↑</span><button class="tl-cb" onclick="tlCalcWheel(${i})">${tlBackTxt(C.backs[i])}</button></div>`;
+    const g = TL_GRP[st.grp];
+    h += `<div class="tl-crow" style="background:${g.bg};border-color:${g.bd};color:${g.fg}" onclick="tlCalcTime(${i})"><span class="tl-cl">${st.label}</span><span class="tl-cv">${t[i] < 0 ? '<small>前日 </small>' : ''}${tlHM(t[i])}</span></div>`;
+  });
+  h += `<button class="tl-b pri" onclick="tlCalcSave()">まとめて確定</button><button class="tl-b" onclick="tlClose()">キャンセル</button><button class="tl-b del" onclick="tlCalcClearAsk()">この日の逆算をすべて消す</button>`;
+  tlModal(h, false);
+}
+// スクロール式の「時間」「分」選択
+function tlWheelCol(id, max, val) {
+  let items = '';
+  for (let v = 0; v <= max; v++) items += `<div class="tl-wi${v === val ? ' sel' : ''}" data-v="${v}">${v}</div>`;
+  return `<div class="tl-whw"><div class="tl-wh" id="${id}" data-max="${max}">${items}</div><div class="tl-whband"></div></div>`;
+}
+function tlWheelVal(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  return Math.min(+el.dataset.max, Math.max(0, Math.round(el.scrollTop / 36)));
+}
+function tlWheelInit(items) {
+  // items: [{id, val}]
+  items.forEach(it => {
+    const el = document.getElementById(it.id);
+    if (!el) return;
+    el.scrollTop = it.val * 36;
+    let tm = null;
+    el.addEventListener('scroll', () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => { tlWheelMark(it.id); tlWheelPreview(); }, 60);
+    }, { passive: true });
+    el.addEventListener('click', e => {
+      const w = e.target.closest('.tl-wi');
+      if (w) el.scrollTo({ top: (+w.dataset.v) * 36, behavior: 'smooth' });
+    });
   });
 }
-function tlFlowNext(confirmedMin) {
-  const F = window._tlFlow;
-  if (!F) return;
-  F.prev = confirmedMin;
-  F.step++;
-  if (F.step >= TL_FLOW.length) { tlClose(); return; }
-  tlFlowShow();
+function tlWheelMark(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const v = tlWheelVal(id);
+  el.querySelectorAll('.tl-wi').forEach(x => x.classList.toggle('sel', +x.dataset.v === v));
+}
+function tlWheelPreview() {
+  const C = window._tlCalc, p = document.getElementById('tlWp');
+  if (!C || !p) return;
+  const i = C.wi, st = TL_CALC[i];
+  const total = tlWheelVal('tlWh') * 60 + tlWheelVal('tlWm');
+  const abs = tlCalcTimes(C)[i-1] - total;
+  p.innerHTML = `→ ${st.label}は <b style="font-size:20px;">${abs < 0 ? '前日 ' : ''}${tlHM(abs)}</b>`;
+}
+function tlCalcWheel(i) {
+  const C = window._tlCalc;
+  if (!C) return;
+  C.wi = i;
+  const st = TL_CALC[i], prevAbs = tlCalcTimes(C)[i-1], b = C.backs[i];
+  const hv = Math.min(12, Math.floor(b / 60)), mv = b % 60;
+  tlModal(`<div class="tl-ct">${st.label}</div><div class="tl-cs">${TL_CALC[i-1].label}（${tlHM(prevAbs)}）の何分前ですか</div>
+    <div class="tl-whs">${tlWheelCol('tlWh', 12, hv)}<span class="tl-wu">時間</span>${tlWheelCol('tlWm', 59, mv)}<span class="tl-wu">分前</span></div>
+    <div class="tl-wp" id="tlWp"></div>
+    <button class="tl-b pri" onclick="tlCalcWheelOk()">決定</button><button class="tl-b" onclick="tlCalcRender()">戻る</button>`, false);
+  tlWheelInit([{ id: 'tlWh', val: hv }, { id: 'tlWm', val: mv }]);
+  tlWheelPreview();
+}
+function tlCalcWheelOk() {
+  const C = window._tlCalc;
+  if (!C) return;
+  C.backs[C.wi] = tlWheelVal('tlWh') * 60 + tlWheelVal('tlWm');
+  tlCalcRender();
+}
+function tlCalcTime(i) {
+  const C = window._tlCalc;
+  if (!C) return;
+  C.wi = i;
+  const st = TL_CALC[i], t = tlCalcTimes(C)[i];
+  tlModal(`<div class="tl-ct">${st.label}を直接入力</div><div class="tl-cs">${i === 0 ? '会社到着時間を変えると、ほかの時刻もいっしょにずれます' : TL_CALC[i-1].label + 'との間の分数が、入れた時刻に合わせて変わります'}</div>
+    <input type="time" id="tlCalcTm" class="tl-time" value="${tlHHMM(t)}"><div class="tl-err" id="tlErr"></div>
+    <button class="tl-b pri" onclick="tlCalcTimeOk()">決定</button><button class="tl-b" onclick="tlCalcRender()">戻る</button>`, false);
+}
+function tlCalcTimeOk() {
+  const C = window._tlCalc, inp = document.getElementById('tlCalcTm');
+  if (!C || !inp) return;
+  if (!inp.value) { document.getElementById('tlErr').textContent = '時刻を入れてください'; return; }
+  const m = parseTime(inp.value), i = C.wi;
+  if (i === 0) C.A = m;
+  else {
+    const d = tlMod(tlMod(tlCalcTimes(C)[i-1]) - m);
+    if (d > 720) { document.getElementById('tlErr').textContent = '12時間より前の時刻は入れられません'; return; }
+    C.backs[i] = d;
+  }
+  tlCalcRender();
+}
+function tlCalcClearAsk() {
+  const C = window._tlCalc;
+  if (!C) return;
+  tlModal(`<div class="tl-ct">逆算をすべて消しますか</div><div class="tl-cs">${tlDayLabel(C.key)} の会社到着時間・出社時間・準備開始時間・起床時間・就寝時間を、まとめて消します。</div>
+    <button class="tl-b del" onclick="tlCalcClear()">すべて消す</button><button class="tl-b" onclick="tlCalcRender()">戻る</button>`, false);
+}
+function tlCalcClear() {
+  const C = window._tlCalc;
+  if (!C) return;
+  TL_CALC.forEach(st => tlSetVal(C.key, st.id, ''));
+  tlRefresh();
+  tlClose();
+}
+function tlCalcSave() {
+  const C = window._tlCalc;
+  if (!C) return;
+  const t = tlCalcTimes(C);
+  TL_CALC.forEach((st, i) => tlSetVal(C.key, st.id, tlHHMM(t[i])));
+  tlRefresh();
+  tlClose();
 }
 
 function render() {
@@ -4412,7 +4562,7 @@ function printList(startDateKey) {
   </style>
   </head><body>
   <div class="header">
-    <div class="header-title">MK-100 TIME TABLE</div>
+    <div class="header-title">MK-103 TIME TABLE</div>
     <div class="header-range">${title}</div>
   </div>
   ${rows}
@@ -4478,7 +4628,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-100<br>
+        <b>現バージョン：</b>MK-103<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -4608,6 +4758,9 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-103：</b>時間軸で会社到着時間・出社時間・準備開始時間・起床時間・就寝時間のどれをタップしても、一括の「逆算設定」画面が開くよう変更（従来の1項目だけの編集画面は廃止）。会社到着時間が入っていない日は、タップした項目の時刻から初めの分数で逆算した到着時間を候補に入れた入力画面を先に出し、確定後に一覧画面を開く。一覧画面の下に「この日の逆算をすべて消す」を追加（確認画面つき、5項目をまとめて消す）<br>
+        <b>MK-102：</b>逆算の入力方法を変更。会社到着時間〜就寝時間（出社時間・準備開始時間・起床時間）を1つの画面に一覧表示して設定（時間軸の入力メニューに「逆算を設定」を追加。会社到着時間を新しく入力した直後も自動で開く）。各時刻の間の分数は、時間と分を別々のスクロール（分は1分刻み）で選び、変えると後ろの時刻もいっしょにずれる。時刻のタップで直接入力も可能。「まとめて確定」を押すまで保存されない。初めの分数は従来どおり（出社45分前・準備開始40分前・起床10分前・就寝7時間30分前）。従来の1項目ずつ順に出る入力画面と「後で」ボタンは廃止<br>
+        <b>MK-101：</b>時間軸の文字を拡大（iPad・PC幅で本文18px、時刻の目盛り・日付・現在線の表示は13px。スマホ幅は従来のまま）。準備開始時間・出社時間・会社到着時間の帯とラベルを左側の右端に寄せ、準備開始〜会社到着が2時間未満のときは、iPad・PC幅で2行に表示（1行目：準備開始時間・出社時間／2行目：会社到着時間）。2時間以上は縦3行のまま<br>
         <b>MK-100：</b>時間軸の見やすさを改善（縦の長さを1時間=40px・1日=960pxに拡大して担当ダイヤが個別スクロールなしで収まるように／左右を半々の幅に／見出し「生活・勤務」「勤務状況」の文字を拡大／時刻の目盛りを2時間刻みに／周囲のグレーを水色系に変更）。帯と各画面の色を統一（勤務＝薄い青／睡眠時間・就寝時間・起床時間＝薄い黄色／準備開始時間・出社時間・会社到着時間＝薄い黄緑／睡眠間時間・勤務間時間＝薄い緑）。勤務間時間10時間未満・睡眠間時間1時間未満は赤文字＋赤枠で表示（時間軸・勤務タブ・週間表示）。週間表示に「きつさ」行を追加（勤務間時間で判定：◎11時間以上／△10〜11時間未満／✕10時間未満／？入力なし／—対象外）、入力がなく計算できない項目は「未入力」と表示<br>
         <b>MK-99：</b>新タブ「時間軸」を追加（縦のスクロールで前日・当日・翌日の流れを一覧。1時間=24px、上下とも制限なし）。左に生活・勤務の帯（睡眠間時間＝ピンク／睡眠時間＝黄／準備開始時間・出社時間・会社到着時間＝水色／勤務＝緑）、右に勤務状況（勤務開始時間・勤務終了時間・勤務時間・勤務間時間・担当ダイヤ＝交番名見出し＋路線番号）を表示。帯の空き部分をタップ→項目を選んで入力、入力済みの項目をタップ→編集／削除。会社到着時間の入力後は 出社時間→準備開始時間→起床時間→就寝時間 の順に入力画面が開き（所要時間は45分・40分・10分・7時間30分で固定、候補は直して確定可、「後で」で中断）。就寝時間は起きる日の記録に自動で保存。「日」タブを「勤務」タブに改名し、生活時刻の記録＆逆算設定の入力部分を削除（上部に見るだけの生活時間表示を追加）。タブ・日付の帯の配色を変更（選択中のタブは青塗り、日付の帯は青系で大きな◀▶）。睡眠間時間の計算を「前日の勤務終了→当日の就寝」に修正（週間表示にも反映）<br>
         <b>MK-98：</b>週間表示の文字サイズを画面幅に応じて自動調整（14px〜20pxの範囲で可変）するよう変更。スマホでは崩れず、iPadなど横幅に余裕がある端末では大きく読みやすく表示<br>
