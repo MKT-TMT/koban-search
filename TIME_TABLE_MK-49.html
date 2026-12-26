@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-103</title>
+<title>TIME TABLE MK-106</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -171,6 +171,21 @@
   .tl-whband { position: absolute; left: 0; right: 0; top: 36px; height: 36px; background: rgba(230,241,251,.55); border-top: 1px solid #378ADD; border-bottom: 1px solid #378ADD; pointer-events: none; }
   .tl-wu { font-size: 14px; width: 40px; text-align: left; }
   .tl-wp { text-align: center; background: #E6F1FB; border-radius: 8px; padding: 8px; color: #042C53; margin-top: 6px; }
+  /* MK-104：逆算設定に勤務開始・前日情報・よく使う分数ボタン */
+  .tl-ro { cursor: default; }
+  .tl-sub { display: block; font-size: 11px; font-weight: 400; }
+  .tl-faint { font-size: 12px; color: #8A8A8A; padding: 6px 4px; }
+  .tl-ro-chip { display: inline-block; margin-left: 8px; border: 1px solid #4DB87A; background: #DDF3E4; color: #0B4A2A; border-radius: 16px; padding: 6px 14px; font-size: 14px; }
+  .tl-ro-chip b { font-family: var(--mono); font-size: 16px; }
+  .tl-ro-chip small { font-size: 11px; }
+  .tl-warn { border-color: #E24B4A !important; border-width: 1.5px !important; color: #A32D2D !important; }
+  .tl-qrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tl-qb { flex: 1 1 28%; min-height: 44px; border: 1px solid #378ADD; border-radius: 10px; background: #fff; color: #185FA5; font-weight: 700; font-size: 15px; padding: 4px 6px; cursor: pointer; touch-action: manipulation; }
+  .tl-qb.q2 { flex-basis: 44%; }
+  .tl-qb small { display: block; font-size: 11px; font-weight: 400; color: #5E5E5E; }
+  .tl-qb.on { background: #E6F1FB; border-width: 2px; color: #042C53; }
+  .tl-wirow { display: flex; justify-content: space-between; align-items: center; border: 0.5px solid #4DB87A; background: #DDF3E4; color: #0B4A2A; border-radius: 8px; padding: 6px 10px; margin-bottom: 4px; font-size: 14px; }
+  .tl-wirow b { font-family: var(--mono); font-size: 18px; }
 
   /* ══════════════ MONTH VIEW ══════════════ */
   .month-grid { padding: 0 14px 20px; }
@@ -1024,7 +1039,7 @@
   }
 
   /* ══════════════ STATS VIEW ══════════════ */
-  .stats-view { padding: 0 16px 40px; max-width: 680px; margin: 0 auto; }
+  .stats-view { padding: 0 16px 40px; max-width: 1100px; margin: 0 auto; }
 
   .stats-period-bar {
     display: flex; align-items: center; justify-content: space-between;
@@ -1107,13 +1122,59 @@
 
   .stats-empty { text-align: center; padding: 32px 0; color: var(--muted); font-size: 16px; }
 
+  /* MK-106：運行主任分析 */
+  .ca-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: var(--card-shadow); }
+  .ca-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6px; align-items: center; padding: 11px 4px; border-top: 1px solid var(--border); text-align: center; }
+  .ca-l { text-align: left; font-size: 14px; color: var(--muted); }
+  .ca-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .ca-v { font-family: var(--mono); font-size: 20px; font-weight: 700; }
+  .ca-red { display: inline-block; font-family: var(--mono); font-size: 20px; font-weight: 700; background: #FCEBEB; border: 3px solid #E24B4A; color: #A32D2D; border-radius: 8px; padding: 2px 10px; }
+  @media (max-width: 600px) { .ca-v, .ca-red { font-size: 16px; } .ca-row { gap: 3px; } .ca-l { font-size: 12px; } }
+  /* MK-106：実睡眠 */
+  .ss-cell { min-height: 84px; padding: 5px 3px 6px; text-align: center; }
+  .ss-cell .ss-l { font-family: var(--mono); font-size: 13px; line-height: 1.5; white-space: nowrap; }
+  .ss-cell .ss-t { font-size: 10px; }
+  .ss-cell.ss-a { background: #FFF8D6; border: 1.5px solid #E0C040; color: #5A4A00; }
+  .ss-cell.ss-p { border: 1.5px dashed #b9c6cc; color: var(--muted); }
+  .ss-cell.today { box-shadow: 0 0 0 2px #1B5FA8; }
+  .ss-blank { min-height: 84px; }
+  .ss-in { width: 100%; box-sizing: border-box; font-size: 22px; font-weight: 700; padding: 8px 6px; border: 1px solid #9bb9d8; border-radius: 8px; text-align: center; font-family: var(--mono); }
+  @media (max-width: 600px) { .ss-cell { min-height: 70px; padding: 4px 1px; } .ss-cell .ss-l { font-size: 10px; letter-spacing: -0.5px; } .ss-blank { min-height: 70px; } }
+  /* MK-105：月平均4つ・日別の縦積みグラフ */
+  .sa-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .sa-box { border-radius: 13px; padding: 12px 8px; text-align: center; }
+  .sa-l { font-size: 15px; font-weight: 700; }
+  .sa-v { font-family: var(--mono); font-size: 30px; font-weight: 700; line-height: 1.3; }
+  .sa-s { font-size: 12px; }
+  @media (max-width: 600px) { .sa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sa-v { font-size: 26px; } }
+  .sd-scroll { position: relative; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .sd-five .sd-col { flex: 0 0 calc((100% - 32px) / 5); }
+  .sd-all { gap: 2px; }
+  .sd-all .sd-col, .sd-year .sd-col { flex: 1 1 0; min-width: 0; }
+  .sd-all .sd-col { cursor: pointer; }
+  .sd-year { gap: 4px; }
+  .sd-col { display: flex; flex-direction: column; }
+  .sd-stack { display: flex; flex-direction: column; flex: 1 0 auto; }
+  .sd-all .sd-stack, .sd-year .sd-stack { min-height: 150px; }
+  .sd-blk { display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; box-sizing: border-box; font-size: 13px; line-height: 1.25; margin-bottom: 2px; }
+  .sd-all .sd-blk { font-size: 10px; margin-bottom: 1px; }
+  .sd-year .sd-blk { font-size: 12px; }
+  .sd-none { background: transparent; border: 1px dashed #B3B3B3; color: #8A8A8A; }
+  .sd-rest { background: #EFEFEF; border: 1px solid #D1D1D1; color: #5E5E5E; }
+  .sd-date { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .sd-all .sd-date { font-size: 10px; }
+  .sd-red { color: #A32D2D; font-weight: 700; }
+  .sd-today { color: var(--accent); font-weight: 700; text-decoration: underline; }
+  .sd-chief { text-align: center; font-size: 12px; color: var(--muted); }
+  @media (max-width: 600px) { .sd-blk { font-size: 11px; } }
+
 </style>
 </head>
 <body>
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-103</div>
+    <div class="auth-logo">MK-106</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1128,7 +1189,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-103 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-106 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1138,6 +1199,7 @@
     <button class="tab" onclick="switchView('day')">勤務</button>
     <button class="tab" onclick="switchView('timeline')">時間軸</button>
     <button class="tab" onclick="switchView('stats')">統計</button>
+    <button class="tab" onclick="switchView('sleep')">実睡眠</button>
     <button class="tab" onclick="switchView('spec')">仕様書</button>
   </div>
 </div>
@@ -1373,6 +1435,12 @@ function saveData(d) {
   }
 }
 
+// 自動保存用（「保存しました」の表示を出さない）
+function saveDataQuiet(d) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+  if (firestoreSave) firestoreSave(d);
+}
+
 const INITIAL_DATA = {
   "2026-02-26":{"shift":"028交番","life":{}},
   "2026-02-28":{"shift":"442交番","life":{}},
@@ -1398,6 +1466,7 @@ let appData = loadData();
 // INITIAL_DATAをdeep mergeで反映
 // エントリがない→丸ごと追加、ある→ユーザー未入力フィールドのみ補完
 Object.keys(INITIAL_DATA).forEach(k => {
+  if (appData.cleanedBefore && k < appData.cleanedBefore) return;   // MK-105：整理済みの古い日は戻さない
   if (!appData[k]) {
     appData[k] = JSON.parse(JSON.stringify(INITIAL_DATA[k]));
   } else {
@@ -1422,6 +1491,12 @@ let selectedDate = fmtDate(today);
 let weekStart = getWeekStart(today);
 let statsCursor = new Date(today.getFullYear(), today.getMonth(), 1);
 let statsPeriod = 'month'; // 'month' | 'year'
+let statsView = 'main'; // 'main'=統計 / 'chief'=運行主任分析（MK-106）
+let statsChartMode = 'five'; // 'five'=5日表示 / 'all'=月全体（MK-105）
+let statsFocusKey = null;    // 5日表示で中心にする日（月全体でタップした日）
+const FY_START_MONTH = 3;    // 年度の始まりの月（0始まり。3=4月）。暫定。交番の変わり目が分かったらここを直す
+const CHIEFS = ['吉田', '小嶋', '佐藤'];   // 運行主任（持ち回り）
+function fyOf(d) { return d.getMonth() >= FY_START_MONTH ? d.getFullYear() : d.getFullYear() - 1; }
 
 function fmtDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1528,14 +1603,23 @@ function getIntervalHours(dateKey) {
   if (!prevInfo || !prevInfo.end) return null;
   return diffMin(parseTime(prevInfo.end), parseTime(info.start));
 }
+// MK-106：予定(sleep/wake)と実際(aSleep/aWake)を別保存。実際があればそれを優先して使う
+function effLife(life) {
+  const l = Object.assign({}, life || {});
+  if (l.aSleep) l.sleep = l.aSleep;
+  if (l.aWake) l.wake = l.aWake;
+  return l;
+}
+function hasActual(life) { return !!(life && (life.aSleep || life.aWake)); }
 function getSleepHours(dateKey) {
   // 設計：sleepには「この日の起床に対応する就寝時刻」を入力する
   // （前夜23時台でも深夜0〜4時台でも、起床と対になる日付に入力）
   // よって sleep と wake は常に当日データ同士で計算する
   const rec = appData[dateKey];
   if (!rec || !rec.life) return null;
-  const sleep = parseTime(rec.life.sleep);
-  const wake  = parseTime(rec.life.wake);
+  const el = effLife(rec.life);
+  const sleep = parseTime(el.sleep);
+  const wake  = parseTime(el.wake);
   if (sleep === null || wake === null) return null;
   return diffMin(sleep, wake);
 }
@@ -1550,7 +1634,10 @@ function sleepStartAbs(life) {
 function getSleepGapMin(dateKey) {
   const rec = appData[dateKey];
   if (!rec || !rec.life) return null;
-  const st = sleepStartAbs(rec.life);
+  return getSleepGapMinWith(dateKey, effLife(rec.life));
+}
+function getSleepGapMinWith(dateKey, life) {
+  const st = sleepStartAbs(life);
   if (st === null) return null;
   const p = dateKey.split('-').map(Number);
   const prevKey = fmtDate(new Date(p[0], p[1]-1, p[2]-1));
@@ -1562,10 +1649,95 @@ function getSleepGapMin(dateKey) {
   const gap = st - prevEndAbs;
   return gap >= 0 ? gap : null;
 }
+// ══════════════════════════════════════════
+// 実睡眠（MK-106）：実際の就寝・起床を月カレンダーで入力
+// ══════════════════════════════════════════
+function renderSleepReal() {
+  const c = document.getElementById('viewContainer');
+  const year = cursor.getFullYear(), month = cursor.getMonth();
+  const todayKey = fmtDate(today);
+  const startDow = new Date(year, month, 1).getDay();
+  const dim = new Date(year, month + 1, 0).getDate();
+  let nA = 0, nP = 0;
+  let cells = '';
+  for (let i = 0; i < startDow; i++) cells += '<div class="ss-blank"></div>';
+  for (let d = 1; d <= dim; d++) {
+    const key = fmtDate(new Date(year, month, d));
+    const life = (appData[key] || {}).life || {};
+    const dow = new Date(year, month, d).getDay();
+    const act = hasActual(life);
+    const plan = !!(life.sleep || life.wake);
+    const e = effLife(life);
+    let cls = 'cal-cell ss-cell' + (dow === 6 ? ' sat' : dow === 0 ? ' sun' : '') + (key === todayKey ? ' today' : '');
+    let body = '';
+    if (act) { cls += ' ss-a'; nA++; body = `<div class="ss-l">就寝 <b>${e.sleep || '—'}</b></div><div class="ss-l">起床 <b>${e.wake || '—'}</b></div>`; }
+    else if (plan) { cls += ' ss-p'; nP++; body = `<div class="ss-t">予定</div><div class="ss-l">就寝 ${life.sleep || '—'}</div><div class="ss-l">起床 ${life.wake || '—'}</div>`; }
+    cells += `<div class="${cls}" onclick="ssOpen('${key}')"><div class="cal-date">${d}</div>${body}</div>`;
+  }
+  let html = `<div class="month-grid">
+    <div style="font-size:13px;color:var(--muted);padding:8px 2px;line-height:1.6;">日付をタップして、実際の就寝・起床を入力します（起きた日に入力。就寝は前の晩でOK）。
+      <span style="background:#FFF8D6;border:1px solid #E0C040;border-radius:4px;padding:0 6px;color:#5A4A00;">黄＝実際</span>
+      <span style="border:1px dashed #b9c6cc;border-radius:4px;padding:0 6px;">点線＝予定のみ</span></div>
+    <div class="dow-row">${['日','月','火','水','木','金','土'].map((d,i)=>`<div class="dow-cell ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('')}</div>
+    <div class="cal-grid">${cells}</div>
+    <div style="font-size:13px;color:var(--muted);padding:10px 2px;">実際の入力 ${nA}日／予定のみ ${nP}日（入力しなかった日は予定の値で分析します）</div>
+  </div>`;
+  c.innerHTML = html;
+}
+function ssOpen(key) {
+  const life = (appData[key] || {}).life || {};
+  const s = life.aSleep || life.sleep || '', w = life.aWake || life.wake || '';
+  window._ssKey = key;
+  const planned = (life.sleep || life.wake) ? `予定　就寝 ${life.sleep || '—'}・起床 ${life.wake || '—'}（予定は残ります）` : '予定は未入力です';
+  tlModal(`<div style="font-weight:700;font-size:17px;margin-bottom:4px;">${tlDayLabel(key)}　実際の就寝・起床</div>
+    <div style="font-size:12px;color:#5E5E5E;margin-bottom:10px;">${planned}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div><div style="font-size:12px;color:#5E5E5E;margin-bottom:3px;text-align:center;">就寝（前の晩）</div><input type="time" id="ssS" class="ss-in" value="${s}" oninput="ssPrev()"></div>
+      <div><div style="font-size:12px;color:#5E5E5E;margin-bottom:3px;text-align:center;">起床</div><input type="time" id="ssW" class="ss-in" value="${w}" oninput="ssPrev()"></div>
+    </div>
+    <div id="ssInfo" style="margin-top:10px;font-size:13px;color:#444;text-align:center;line-height:1.7;min-height:44px;"></div>
+    <button class="tl-b pri" onclick="ssSave()">決定</button>
+    <button class="tl-b del" onclick="ssClear()">消す</button>
+    <button class="tl-b" onclick="tlClose()">キャンセル</button>`, true);
+  ssPrev();
+}
+function ssPrev() {
+  const key = window._ssKey; if (!key) return;
+  const sv = document.getElementById('ssS').value, wv = document.getElementById('ssW').value;
+  const s = parseTime(sv), w = parseTime(wv);
+  let t = [];
+  if (s !== null && w !== null) t.push(`睡眠 <b>${tlHMdur(diffMin(s, w))}</b>`);
+  if (sv || wv) {
+    const gap = getSleepGapMinWith(key, { sleep: sv || '', wake: wv || '' });
+    if (gap !== null) t.push(`睡眠間 <b>${tlHMdur(gap)}</b>`);
+  }
+  const iv = getIntervalHours(key);
+  if (iv !== null) t.push(`勤務間 <b>${tlHMdur(iv)}</b>`);
+  document.getElementById('ssInfo').innerHTML = t.join('　／　');
+}
+function ssSave() {
+  const key = window._ssKey; if (!key) return;
+  const sv = document.getElementById('ssS').value, wv = document.getElementById('ssW').value;
+  if (!appData[key]) appData[key] = { life: {} };
+  if (!appData[key].life) appData[key].life = {};
+  const L = appData[key].life;
+  if (sv) L.aSleep = sv; else delete L.aSleep;
+  if (wv) L.aWake = wv; else delete L.aWake;
+  saveData(appData);
+  tlClose();
+  render();
+}
+function ssClear() {
+  const key = window._ssKey; if (!key) return;
+  const L = (appData[key] || {}).life;
+  if (L) { delete L.aSleep; delete L.aWake; saveData(appData); }
+  tlClose();
+  render();
+}
 function switchView(v) {
   view = v;
   document.querySelectorAll('.tab').forEach((t, i) => {
-    t.classList.toggle('active', ['month','day','timeline','stats','spec'][i] === v);
+    t.classList.toggle('active', ['month','day','timeline','stats','sleep','spec'][i] === v);
   });
   if (v !== 'timeline') window._tlHasPos = false;
   render();
@@ -1573,7 +1745,7 @@ function switchView(v) {
 function navPrev(opts) {
   if (view === 'timeline') { tlJumpDay(-1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()-7);
-  else if (view === 'month') cursor.setMonth(cursor.getMonth()-1);
+  else if (view === 'month' || view === 'sleep') cursor.setMonth(cursor.getMonth()-1);
   else if (view === 'stats') {
     if (statsPeriod === 'month') statsCursor.setMonth(statsCursor.getMonth()-1);
     else statsCursor.setFullYear(statsCursor.getFullYear()-1);
@@ -1584,7 +1756,7 @@ function navPrev(opts) {
 function navNext(opts) {
   if (view === 'timeline') { tlJumpDay(1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()+7);
-  else if (view === 'month') cursor.setMonth(cursor.getMonth()+1);
+  else if (view === 'month' || view === 'sleep') cursor.setMonth(cursor.getMonth()+1);
   else if (view === 'stats') {
     if (statsPeriod === 'month') statsCursor.setMonth(statsCursor.getMonth()+1);
     else statsCursor.setFullYear(statsCursor.getFullYear()+1);
@@ -1674,8 +1846,10 @@ function updateNavTitle() {
     if (statsPeriod === 'month') {
       el.textContent = `${statsCursor.getFullYear()}年${statsCursor.getMonth()+1}月 — 統計`;
     } else {
-      el.textContent = `${statsCursor.getFullYear()}年 — 統計`;
+      el.textContent = `${fyOf(statsCursor)}年度 — 統計`;
     }
+  } else if (view === 'sleep') {
+    el.textContent = `${cursor.getFullYear()}年${cursor.getMonth()+1}月 — 実睡眠`;
   } else if (view === 'spec') {
     el.textContent = '仕様書';
   } else {
@@ -1692,7 +1866,8 @@ const TL_DAY_H  = 960;     // 1日=960px
 const TL_SPAN   = 3650;    // 今日の前後それぞれ約10年ぶん（実質、制限なしでスクロール）
 const TL_ITEMS = { sleep:'就寝時間', wake:'起床時間', ready:'準備開始時間', commute:'出社時間', arrive:'会社到着時間' };
 // 逆算の所要時間（固定・分）
-const TL_DEF = { a2c: 45, c2r: 40, r2w: 10, sleep: 450 };
+// 逆算の初めの分数（MK-104で 到着→出社 20分、起床→就寝 7時間15分 に変更。保存済みの日は保存済みの時刻から読み取る）
+const TL_DEF = { a2c: 20, c2r: 40, r2w: 10, sleep: 435 };
 let _tlBase = null;
 let _tlLayers = {};
 let _tlRaf = 0;
@@ -1766,7 +1941,8 @@ function tlTripHtml(key) {
 function tlBuildDay(i) {
   const key = tlKeyOfIdx(i);
   const rec = appData[key] || {};
-  const life = rec.life || {};
+  const life = effLife(rec.life);
+  const actualMk = hasActual(rec.life) ? '（実）' : '';
   const calc = rec.calc || {};
   const info = getShiftInfo(key);
   const dow = tlKeyToDate(key).getDay();
@@ -1785,7 +1961,7 @@ function tlBuildDay(i) {
   const w0 = parseTime(life.wake);
   if (s0 !== null && w0 !== null && w0 > s0) {
     L += `<div class="tl-item tl-sleep" style="top:${P(s0)}px;height:${Math.max(24, (w0 - s0) * TL_PX_MIN).toFixed(1)}px">
-      <div>睡眠時間 <b>${tlHMdur(w0 - s0)}</b></div>
+      <div>睡眠時間${actualMk} <b>${tlHMdur(w0 - s0)}</b></div>
       <div class="tl-tap" onclick="tlEdit(event,'${key}','sleep')">就寝時間 <b>${tlHM(s0)}</b></div>
       <div class="tl-tap tl-bot" onclick="tlEdit(event,'${key}','wake')">起床時間 <b>${tlHM(w0)}</b></div></div>`;
   } else {
@@ -1992,12 +2168,35 @@ function tlPick(key, min, id) {
 }
 function tlEdit(ev, key, id) {
   if (ev) ev.stopPropagation();
+  if ((id === 'sleep' || id === 'wake') && hasActual((appData[key] || {}).life)) { ssOpen(key); return; }   // MK-106：実際を入れた日は実睡眠の入力へ
   tlCalcFromItem(key, id);
 }
 // 会社到着〜就寝のどの項目をタップしても、一括の逆算設定を開く（MK-103）
 const TL_CUM = { arrive: 0, commute: TL_DEF.a2c, ready: TL_DEF.a2c + TL_DEF.c2r, wake: TL_DEF.a2c + TL_DEF.c2r + TL_DEF.r2w, sleep: TL_DEF.a2c + TL_DEF.c2r + TL_DEF.r2w + TL_DEF.sleep };
+// ── MK-104：勤務開始・前日の勤務終了まわりの補助 ──
+function tlShiftStartMin(key) { const i = getShiftInfo(key); return (i && i.start) ? parseTime(i.start) : null; }
+function tlShiftName(info) { return info ? String(info.label) + (/^\d+$/.test(String(info.label)) ? '交番' : '') : ''; }
+// 勤務開始の25分前を、5分単位に切り下げた到着時間の候補（例：9:01→8:35、9:06→8:40、9:08→8:40）
+function tlArriveCand(key) {
+  const s = tlShiftStartMin(key);
+  return s === null ? null : tlMod(Math.floor((s - 25) / 5) * 5);
+}
+// 前日の勤務終了（当日0:00を基準にした分。前日勤務がなければ null）
+function tlPrevEnd(key) {
+  const pk = dkAdd(key, -1), pi = getShiftInfo(pk);
+  if (!pi || !pi.start || !pi.end) return null;
+  const ps = parseTime(pi.start), pe = parseTime(pi.end);
+  if (ps === null || pe === null) return null;
+  return { key: pk, name: tlShiftName(pi), pe, cross: pe < ps, abs: (pe < ps ? pe + 1440 : pe) - 1440 };
+}
 function tlCalcFromItem(key, id) {
   if (tlGetVal(key, 'arrive')) { tlCalcOpen(key); return; }
+  const sc = tlArriveCand(key);
+  if (sc !== null) {
+    tlInputDlg(key, 'arrive', tlHHMM(sc), { mode: 'new', title: '会社到着時間を入力',
+      sub: `${tlDayLabel(key)} の記録。勤務開始 ${tlHM(tlShiftStartMin(key))} の25分前を、5分単位に切り下げた候補です。直してから進めます。` });
+    return;
+  }
   const v = parseTime(tlGetVal(key, id));
   const cand = (v === null) ? 0 : tlMod(v + TL_CUM[id]);   // 初めの分数で逆算した到着時間の候補
   tlInputDlg(key, 'arrive', tlHHMM(cand), { mode: 'new', title: '会社到着時間を入力',
@@ -2060,19 +2259,43 @@ function tlCalcOpen(key) {
     prev = tlMod(prev - b);
   }
   window._tlDlg = null;
-  window._tlCalc = { key, A, backs };
+  window._tlCalc = { key, A, backs, start: tlShiftStartMin(key) };
   tlCalcRender();
+}
+function tlCalcInfoHtml(C, t) {
+  const pv = tlPrevEnd(C.key);
+  if (!pv) return `<div class="tl-faint">前日は勤務なし</div>`;
+  const gap = t[4] - pv.abs;
+  let h = `<div class="tl-cchip"><span class="tl-car">↑</span><span class="tl-ro-chip${(gap >= 0 && gap < 60) ? ' tl-warn' : ''}">睡眠間時間 <b>${gap >= 0 ? tlHMdur(gap) : '－'}</b> <small>（見るだけ）</small></span></div>`;
+  h += `<div class="tl-crow tl-ro" style="background:#E6F1FB;border-color:#378ADD;color:#042C53"><span class="tl-cl">前日の勤務終了時間<small class="tl-sub">${tlDayLabel(pv.key)} ${pv.name}</small></span><span class="tl-cv">${pv.cross ? '<small>翌 </small>' : ''}${tlHM(pv.pe)}</span></div>`;
+  if (C.start !== null) {
+    const iv = C.start - pv.abs;
+    const lv = iv >= 660 ? ['◎', '#0B4A2A'] : iv >= 600 ? ['△', '#8A6D00'] : ['✕', '#A32D2D'];
+    h += `<div class="tl-crow tl-ro${iv < 600 ? ' tl-warn' : ''}" style="background:#DDF3E4;border-color:#4DB87A;color:#0B4A2A;margin-top:6px"><span class="tl-cl">勤務間時間<small class="tl-sub">前日の勤務終了〜勤務開始</small></span><span class="tl-cv">${tlHMdur(iv)} <span style="color:${lv[1]};font-size:18px">${lv[0]}</span></span></div>`;
+  }
+  return h;
 }
 function tlCalcRender() {
   const C = window._tlCalc;
   if (!C) return;
   const t = tlCalcTimes(C);
   let h = `<div class="tl-ct">${tlDayLabel(C.key)}の逆算設定</div><div class="tl-cs">矢印の分数をタップすると、時間と分のスクロールで変えられます。時刻をタップすると直接入力できます。</div>`;
+  const sinfo = getShiftInfo(C.key);
+  if (C.start !== null) {
+    h += `<div class="tl-crow tl-ro" style="background:#E6F1FB;border-color:#378ADD;color:#042C53"><span class="tl-cl">勤務開始時間<small class="tl-sub">${tlShiftName(sinfo)}</small></span><span class="tl-cv">${tlHM(C.start)}</span></div>`;
+    const sb = C.start - C.A;
+    h += sb >= 0
+      ? `<div class="tl-cchip"><span class="tl-car">↑</span><button class="tl-cb" onclick="tlCalcWheel(0)">${tlBackTxt(sb)}</button></div>`
+      : `<div class="tl-faint">（到着が勤務開始より後になっています）</div>`;
+  } else {
+    h += `<div class="tl-faint">${sinfo ? 'この日は勤務開始時間がありません' : 'シフト未設定'}</div>`;
+  }
   TL_CALC.forEach((st, i) => {
     if (i > 0) h += `<div class="tl-cchip"><span class="tl-car">↑</span><button class="tl-cb" onclick="tlCalcWheel(${i})">${tlBackTxt(C.backs[i])}</button></div>`;
     const g = TL_GRP[st.grp];
     h += `<div class="tl-crow" style="background:${g.bg};border-color:${g.bd};color:${g.fg}" onclick="tlCalcTime(${i})"><span class="tl-cl">${st.label}</span><span class="tl-cv">${t[i] < 0 ? '<small>前日 </small>' : ''}${tlHM(t[i])}</span></div>`;
   });
+  h += tlCalcInfoHtml(C, t);
   h += `<button class="tl-b pri" onclick="tlCalcSave()">まとめて確定</button><button class="tl-b" onclick="tlClose()">キャンセル</button><button class="tl-b del" onclick="tlCalcClearAsk()">この日の逆算をすべて消す</button>`;
   tlModal(h, false);
 }
@@ -2110,23 +2333,58 @@ function tlWheelMark(id) {
   const v = tlWheelVal(id);
   el.querySelectorAll('.tl-wi').forEach(x => x.classList.toggle('sel', +x.dataset.v === v));
 }
+// 睡眠間時間の表示（就寝時間のホイール画面用）
+function tlSleepInfoHtml(C, sleepAbs) {
+  const pv = tlPrevEnd(C.key);
+  if (!pv) return `<div class="tl-faint">前日は勤務なし</div>`;
+  const gap = sleepAbs - pv.abs;
+  return `<div class="tl-wirow"><span>前日の勤務終了（${tlDayLabel(pv.key)}）</span><b>${pv.cross ? '翌 ' : ''}${tlHM(pv.pe)}</b></div><div class="tl-wirow${(gap >= 0 && gap < 60) ? ' tl-warn' : ''}"><span>睡眠間時間</span><b>${gap >= 0 ? tlHMdur(gap) : '－'}</b></div>`;
+}
+// よく使う分数のボタン（[分, 表記, 補足]）。会社到着の前（勤務開始→到着）には出さない
+const TL_QUICK = {
+  1: [[20, '20分'], [30, '30分'], [45, '45分']],
+  2: [[30, '30分'], [40, '40分'], [50, '50分']],
+  3: [[10, '10分'], [20, '20分'], [30, '30分']],
+  4: [[375, '睡眠6時間'], [405, '睡眠6時間30分'], [435, '睡眠7時間'], [480, '休み・遅出の目安<br>8時間']]
+};
+function tlQuickHtml(i) {
+  const q = TL_QUICK[i];
+  if (!q) return '';
+  const two = q.length > 3;
+  return `<div class="tl-qrow">${q.map(x => `<button class="tl-qb${two ? ' q2' : ''}" data-b="${x[0]}" onclick="tlWheelSet(${x[0]})">${x[1]}${two ? `<small>${tlBackTxt(x[0])}</small>` : ''}</button>`).join('')}</div>`;
+}
+function tlWheelSet(total) {
+  const hv = Math.min(12, Math.floor(total / 60)), mv = total % 60;
+  const h = document.getElementById('tlWh'), m = document.getElementById('tlWm');
+  if (h) h.scrollTop = hv * 36;
+  if (m) m.scrollTop = mv * 36;
+  tlWheelMark('tlWh'); tlWheelMark('tlWm'); tlWheelPreview();
+}
 function tlWheelPreview() {
   const C = window._tlCalc, p = document.getElementById('tlWp');
   if (!C || !p) return;
   const i = C.wi, st = TL_CALC[i];
   const total = tlWheelVal('tlWh') * 60 + tlWheelVal('tlWm');
-  const abs = tlCalcTimes(C)[i-1] - total;
+  const prevAbs = i === 0 ? C.start : tlCalcTimes(C)[i-1];
+  const abs = prevAbs - total;
   p.innerHTML = `→ ${st.label}は <b style="font-size:20px;">${abs < 0 ? '前日 ' : ''}${tlHM(abs)}</b>`;
+  document.querySelectorAll('.tl-qb').forEach(b => b.classList.toggle('on', +b.dataset.b === total));
+  if (i === 4) { const box = document.getElementById('tlWinfo'); if (box) box.innerHTML = tlSleepInfoHtml(C, abs); }
 }
 function tlCalcWheel(i) {
   const C = window._tlCalc;
   if (!C) return;
   C.wi = i;
-  const st = TL_CALC[i], prevAbs = tlCalcTimes(C)[i-1], b = C.backs[i];
+  const st = TL_CALC[i];
+  const prevAbs = i === 0 ? C.start : tlCalcTimes(C)[i-1];
+  const prevLbl = i === 0 ? '勤務開始時間' : TL_CALC[i-1].label;
+  const b = i === 0 ? Math.max(0, C.start - C.A) : C.backs[i];
   const hv = Math.min(12, Math.floor(b / 60)), mv = b % 60;
-  tlModal(`<div class="tl-ct">${st.label}</div><div class="tl-cs">${TL_CALC[i-1].label}（${tlHM(prevAbs)}）の何分前ですか</div>
+  tlModal(`<div class="tl-ct">${st.label}</div><div class="tl-cs">${prevLbl}（${tlHM(prevAbs)}）の何分前ですか</div>
+    ${i === 4 ? '<div id="tlWinfo"></div>' : ''}
     <div class="tl-whs">${tlWheelCol('tlWh', 12, hv)}<span class="tl-wu">時間</span>${tlWheelCol('tlWm', 59, mv)}<span class="tl-wu">分前</span></div>
     <div class="tl-wp" id="tlWp"></div>
+    ${tlQuickHtml(i)}
     <button class="tl-b pri" onclick="tlCalcWheelOk()">決定</button><button class="tl-b" onclick="tlCalcRender()">戻る</button>`, false);
   tlWheelInit([{ id: 'tlWh', val: hv }, { id: 'tlWm', val: mv }]);
   tlWheelPreview();
@@ -2134,7 +2392,8 @@ function tlCalcWheel(i) {
 function tlCalcWheelOk() {
   const C = window._tlCalc;
   if (!C) return;
-  C.backs[C.wi] = tlWheelVal('tlWh') * 60 + tlWheelVal('tlWm');
+  const total = tlWheelVal('tlWh') * 60 + tlWheelVal('tlWm');
+  if (C.wi === 0) C.A = C.start - total; else C.backs[C.wi] = total;
   tlCalcRender();
 }
 function tlCalcTime(i) {
@@ -2151,8 +2410,14 @@ function tlCalcTimeOk() {
   if (!C || !inp) return;
   if (!inp.value) { document.getElementById('tlErr').textContent = '時刻を入れてください'; return; }
   const m = parseTime(inp.value), i = C.wi;
-  if (i === 0) C.A = m;
-  else {
+  if (i === 0) {
+    let mm = m;
+    if (C.start !== null && mm > C.start) {
+      if (mm - C.start > 720) mm -= 1440;   // 前日の夜の到着
+      else { document.getElementById('tlErr').textContent = '勤務開始時間より後の時刻は入れられません'; return; }
+    }
+    C.A = mm;
+  } else {
     const d = tlMod(tlMod(tlCalcTimes(C)[i-1]) - m);
     if (d > 720) { document.getElementById('tlErr').textContent = '12時間より前の時刻は入れられません'; return; }
     C.backs[i] = d;
@@ -2187,6 +2452,7 @@ function render() {
   else if (view === 'day')   renderDay();
   else if (view === 'timeline') renderTimeline();
   else if (view === 'stats') renderStats();
+  else if (view === 'sleep') renderSleepReal();
   else if (view === 'spec')  renderSpec();
   else                       renderDay();
 }
@@ -2211,7 +2477,7 @@ function renderMonthList(c, year, month, todayKey, toggleBtn) {
     const isToday = dateKey === todayKey;
     const info = getShiftInfo(dateKey);
     const rec = appData[dateKey] || {};
-    const life = rec.life || {};
+    const life = effLife(rec.life);
 
     const dowLabel = DOW[dow];
     const dowCls = dow === 6 ? 'wvl-dow sat' : dow === 0 ? 'wvl-dow sun' : 'wvl-dow';
@@ -2341,6 +2607,21 @@ function renderMonth() {
   const resultText = phSelected.length > 0
     ? `📅 ${year}年${month+1}月の公休日：${phSelected.map(i=>DOW_NAMES[i]).join('・')}`
     : '（未設定）';
+  const chKey = `chief_${year}-${String(month+1).padStart(2,'0')}`;
+  const chSel = appData[chKey] || '';
+  const chiefHtml = `<div style="border-top:1px dashed #f5c060;margin:16px 0 12px;"></div>
+    <div style="font-size:16px;font-weight:700;color:#a06000;margin-bottom:10px;">🚌 当月の運行主任 <span style="font-size:12px;color:#888;font-weight:400;">— タップして選択（もう一度押すと解除）</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      ${CHIEFS.map((nm,i)=>{
+        const active = chSel === nm;
+        return `<button onclick="setChief(${year},${month},${i})"
+          style="text-align:center;font-size:16px;padding:12px 4px;border-radius:8px;
+          border:${active?'1.5px solid #f5a623':'1.5px solid #e0d0b0'};
+          background:${active?'#f5a623':'#fff'};
+          color:${active?'#fff':'#555'};font-weight:${active?'700':'400'};cursor:pointer;">${nm}</button>`;
+      }).join('')}
+    </div>
+    <div style="margin-top:10px;font-size:13px;color:#a06000;background:#fff3d0;border-radius:8px;padding:8px 12px;border:1px solid #f5c060;">${chSel ? `🚌 ${year}年${month+1}月の運行主任：${chSel}` : '（未設定）'}</div>`;
   html += `<div style="background:#fff8ee;border-top:2px solid #f5c060;padding:14px 16px;">
     <div style="font-size:16px;font-weight:700;color:#a06000;margin-bottom:10px;">📅 当月の公休日設定 <span style="font-size:12px;color:#888;font-weight:400;">— 曜日をタップして選択</span></div>
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
@@ -2355,9 +2636,18 @@ function renderMonth() {
       }).join('')}
     </div>
     <div style="margin-top:10px;font-size:13px;color:#a06000;background:#fff3d0;border-radius:8px;padding:8px 12px;border:1px solid #f5c060;">${resultText}</div>
+    ${chiefHtml}
   </div>`;
 
   c.innerHTML = html;
+}
+
+function setChief(year, month, idx) {
+  const key = `chief_${year}-${String(month+1).padStart(2,'0')}`;
+  const nm = CHIEFS[idx];
+  if (appData[key] === nm) delete appData[key]; else appData[key] = nm;
+  saveData(appData);
+  renderMonth();
 }
 
 function togglePublicHoliday(year, month, dowIndex) {
@@ -2381,7 +2671,7 @@ function togglePublicHoliday(year, month, dowIndex) {
 function getWeekDayMetrics(dateKey) {
   const info = getShiftInfo(dateKey);
   const rec = appData[dateKey] || {};
-  const life = rec.life || {};
+  const life = effLife(rec.life);
   const calc = rec.calc || {};
   const workMin = (info && info.start && info.end) ? diffMin(parseTime(info.start), parseTime(info.end)) : null;
   const ivMin = getIntervalHours(dateKey);
@@ -2587,7 +2877,7 @@ function renderDay() {
   const c = document.getElementById('viewContainer');
   const key = selectedDate;
   const rec = appData[key] || {};
-  const life = rec.life || {};
+  const life = effLife(rec.life);
   const info = getShiftInfo(key);
   const intervalMin = getIntervalHours(key);
   const sleepMin = getSleepHours(key);
@@ -3001,235 +3291,358 @@ function renderDay() {
 // ══════════════════════════════════════════
 // STATS VIEW
 // ══════════════════════════════════════════
-function renderStats() {
-  const c = document.getElementById('viewContainer');
-  const year = statsCursor.getFullYear();
-  const month = statsCursor.getMonth();
-
-  // 集計対象の日付キー一覧を生成
-  let keys = [];
-  if (statsPeriod === 'month') {
-    const daysInMonth = new Date(year, month+1, 0).getDate();
-    for (let d = 1; d <= daysInMonth; d++) {
-      keys.push(fmtDate(new Date(year, month, d)));
-    }
-  } else {
-    for (let m = 0; m < 12; m++) {
-      const dim = new Date(year, m+1, 0).getDate();
-      for (let d = 1; d <= dim; d++) {
-        keys.push(fmtDate(new Date(year, m, d)));
-      }
-    }
-  }
-
-  // データ収集
-  let workArr = [], ivArr = [], sleepArr = [];
-  let workDays = 0, holidayDays = 0, paidDays = 0, offDays = 0;
-  let totalWorkMin = 0;
-  let ivViolations = 0; // 勤務間10時間未満
-
-  keys.forEach(key => {
+// ══════════════════════════════════════════
+// STATS HELPERS（MK-105）
+// ══════════════════════════════════════════
+const SD_COL = {
+  iv:  { n:'勤務間', bg:'#FDEEF4', bd:'#E9A9C2', fg:'#72243E' },
+  gap: { n:'睡眠間', bg:'#DDF3E4', bd:'#4DB87A', fg:'#0B4A2A' },
+  slp: { n:'睡眠',   bg:'#FFF8D6', bd:'#E0C040', fg:'#5A4A00' },
+  wrk: { n:'勤務',   bg:'#E6F1FB', bd:'#378ADD', fg:'#042C53' }
+};
+function ymKey(y, m) { return `${y}-${String(m+1).padStart(2,'0')}`; }
+function stableStr(o) {
+  if (o === null || typeof o !== 'object') return JSON.stringify(o);
+  if (Array.isArray(o)) return '[' + o.map(stableStr).join(',') + ']';
+  return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + stableStr(o[k])).join(',') + '}';
+}
+// 1日ぶんのデータ（グラフ用）
+function statDay(key) {
+  const info = getShiftInfo(key);
+  if (!info) return { key, kind: 'none' };
+  if (info.type !== 'work') return { key, kind: 'rest', info };
+  const workMin = (info.start && info.end) ? diffMin(parseTime(info.start), parseTime(info.end)) : null;
+  return { key, kind: 'work', info, workMin, iv: getIntervalHours(key), gap: getSleepGapMin(key), sleep: getSleepHours(key) };
+}
+// 1か月のまとめ（合計値で持つ。平均は 合計÷件数）
+function computeMonthSummary(year, month) {
+  const dim = new Date(year, month + 1, 0).getDate();
+  const S = { workDays:0, holidayDays:0, paidDays:0, offDays:0, workSum:0, workN:0, ivSum:0, ivN:0, ivViol:0, ivMin:null, gapSum:0, gapN:0, sleepSum:0, sleepN:0, koban:{}, hasData:false };
+  for (let d = 1; d <= dim; d++) {
+    const key = fmtDate(new Date(year, month, d));
     const info = getShiftInfo(key);
     if (info) {
+      S.hasData = true;
       if (info.type === 'work') {
-        workDays++;
-        const wm = diffMin(parseTime(info.start), parseTime(info.end));
-        workArr.push({ key, val: wm });
-        totalWorkMin += wm;
-      } else if (info.type === 'holiday') holidayDays++;
-      else if (info.type === 'paid') paidDays++;
-      else offDays++;
+        S.workDays++;
+        if (info.start && info.end) { S.workSum += diffMin(parseTime(info.start), parseTime(info.end)); S.workN++; }
+        S.koban[info.label] = (S.koban[info.label] || 0) + 1;
+      } else if (info.type === 'holiday') S.holidayDays++;
+      else if (info.type === 'paid') S.paidDays++;
+      else S.offDays++;
     }
     const iv = getIntervalHours(key);
-    if (iv !== null) {
-      ivArr.push({ key, val: iv });
-      if (iv < 600) ivViolations++; // 10時間 = 600分
-    }
+    if (iv !== null) { S.ivSum += iv; S.ivN++; if (iv < 600) S.ivViol++; if (S.ivMin === null || iv < S.ivMin) S.ivMin = iv; }
+    const gp = getSleepGapMin(key);
+    if (gp !== null) { S.gapSum += gp; S.gapN++; }
     const sl = getSleepHours(key);
-    if (sl !== null) sleepArr.push({ key, val: sl });
+    if (sl !== null) { S.sleepSum += sl; S.sleepN++; }
+  }
+  const ch = appData['chief_' + ymKey(year, month)];
+  if (ch) S.chief = ch;
+  return S;
+}
+// 表示用：整理済みの月は保存した数値、それ以外は今のデータから計算（データがなければ保存した数値）
+function getMonthSummary(year, month) {
+  const saved = appData['summary_' + ymKey(year, month)];
+  if (saved && saved.cleaned) return saved;
+  const live = computeMonthSummary(year, month);
+  if (live.hasData || live.sleepN > 0) return live;
+  return saved || live;
+}
+// 終わった月の数値を自動で保存（変わったときだけ書き込む）
+function autoSaveSummaries() {
+  let minYM = null;
+  Object.keys(appData).forEach(k => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(k)) { const y = k.slice(0, 7); if (minYM === null || y < minYM) minYM = y; }
   });
-
-  const avg = arr => arr.length ? Math.round(arr.reduce((a,b)=>a+b.val,0)/arr.length) : null;
-  const avgWork  = avg(workArr);
-  const avgIv    = avg(ivArr);
-  const avgSleep = avg(sleepArr);
-
-  function avgBox(icon, label, minutes, goodThresh, warnThresh, sub) {
-    let cls = 'stats-avg-val';
-    if (minutes !== null) {
-      cls += minutes >= goodThresh ? ' ok' : minutes >= warnThresh ? ' warn' : ' bad';
+  if (!minYM) return false;
+  let y = +minYM.slice(0, 4), m = +minYM.slice(5, 7) - 1;
+  const curY = today.getFullYear(), curM = today.getMonth();
+  let changed = false;
+  while (y < curY || (y === curY && m < curM)) {
+    const key = 'summary_' + ymKey(y, m);
+    const old = appData[key];
+    if (!(old && old.cleaned)) {
+      const S = computeMonthSummary(y, m);
+      if (S.hasData || S.sleepN > 0) {
+        delete S.hasData;
+        if (!old || stableStr(old) !== stableStr(S)) { appData[key] = S; changed = true; }
+      }
     }
-    return `<div class="stats-avg-box">
-      <div class="stats-avg-icon">${icon}</div>
-      <div class="stats-avg-label">${label}</div>
-      <div class="${cls}">${minutes !== null ? fmtMin(minutes) : '--:--'}</div>
-      <div class="stats-avg-sub">${sub}</div>
-      <div class="stats-avg-count">${minutes !== null ? (label==='勤務間' ? ivArr.length : label==='睡眠' ? sleepArr.length : workArr.length)+'件' : 'データなし'}</div>
-    </div>`;
+    m++; if (m > 11) { m = 0; y++; }
   }
-
-  // バーチャート（月ビュー：日別勤務時間 / 年ビュー：月別平均勤務時間）
-  let barHtml = '';
-  if (statsPeriod === 'month') {
-    const maxW = workArr.length ? Math.max(...workArr.map(x=>x.val)) : 600;
-    barHtml = workArr.slice(-20).map(x => {
-      const d = new Date(x.key).getDate();
-      const pct = Math.round(x.val / maxW * 100);
-      const color = x.val > 780 ? 'var(--amber)' : 'var(--accent)';
-      return `<div class="stats-bar-col">
-        <div class="stats-bar" style="height:${pct}%;background:${color};"></div>
-        <div class="stats-bar-lbl">${d}</div>
-      </div>`;
-    }).join('');
-    if (!barHtml) barHtml = '<div style="color:var(--muted);font-size:12px;text-align:center;width:100%;padding:20px 0;">勤務データなし</div>';
-  } else {
-    // 年ビュー：月別平均勤務時間
-    const monthLabels = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-    const monthAvgs = Array.from({length:12}, (_,m) => {
-      const mkeys = Array.from({length: new Date(year,m+1,0).getDate()}, (_,d) => fmtDate(new Date(year,m,d+1)));
-      const mwork = mkeys.flatMap(k => {
-        const info = getShiftInfo(k);
-        if (!info || !info.start || !info.end) return [];
-        return [{ key:k, val: diffMin(parseTime(info.start), parseTime(info.end)) }];
-      });
-      return mwork.length ? Math.round(mwork.reduce((a,b)=>a+b.val,0)/mwork.length) : null;
-    });
-    const maxM = Math.max(...monthAvgs.filter(x=>x!==null), 600);
-    barHtml = monthLabels.map((lbl, m) => {
-      const val = monthAvgs[m];
-      if (val === null) return `<div class="stats-bar-col"><div class="stats-bar" style="height:4%;background:var(--border);"></div><div class="stats-bar-lbl">${m+1}</div></div>`;
-      const pct = Math.round(val / maxM * 100);
-      const color = val > 780 ? 'var(--amber)' : 'var(--accent)';
-      return `<div class="stats-bar-col">
-        <div class="stats-bar" style="height:${pct}%;background:${color};"></div>
-        <div class="stats-bar-lbl">${m+1}</div>
-      </div>`;
-    }).join('');
+  if (changed) saveDataQuiet(appData);
+  return changed;
+}
+// グラフの1ブロック（o.txt: 'full'=項目名と時間／'time'=時間だけ／'none'=文字なし）
+function sdBlock(kind, min, o) {
+  const col = SD_COL[kind];
+  if (min === null) {
+    const h = o.txt === 'full' ? 32 : 10;
+    return `<div class="sd-blk sd-none" style="height:${h}px;">${o.txt === 'full' ? col.n + '<br>未入力' : ''}</div>`;
   }
-
-  // 折れ線チャート（睡眠・勤務間）
-  function buildLineChart(arr1, arr2, color1, color2, maxPts) {
-    const pts1 = arr1.slice(-maxPts);
-    const pts2 = arr2.slice(-maxPts);
-    const allVals = [...pts1.map(x=>x.val), ...pts2.map(x=>x.val)];
-    if (!allVals.length) return '<div class="stats-empty">データが足りません</div>';
-    const minV = Math.min(...allVals) - 30;
-    const maxV = Math.max(...allVals) + 30;
-    const W = 280, H = 80;
-    const count = Math.max(pts1.length, pts2.length, 1);
-    const xStep = count > 1 ? W / (count - 1) : W / 2;
-
-    function toXY(arr) {
-      return arr.map((x, i) => {
-        const px = Math.round(i * xStep);
-        const py = Math.round(H - ((x.val - minV) / (maxV - minV)) * H);
-        return `${px},${py}`;
-      });
-    }
-
-    const poly1 = toXY(pts1);
-    const poly2 = toXY(pts2);
-
-    const dots1 = pts1.map((x,i) => {
-      const px = Math.round(i * xStep);
-      const py = Math.round(H - ((x.val - minV) / (maxV - minV)) * H);
-      return `<circle cx="${px}" cy="${py}" r="3" fill="${color1}"/>`;
-    }).join('');
-    const dots2 = pts2.map((x,i) => {
-      const px = Math.round(i * xStep);
-      const py = Math.round(H - ((x.val - minV) / (maxV - minV)) * H);
-      const bad = arr2 === ivArr && x.val < 600;
-      return `<circle cx="${px}" cy="${py}" r="3" fill="${bad ? 'var(--red)' : color2}"/>`;
-    }).join('');
-
-    const line1 = poly1.length > 1 ? `<polyline points="${poly1.join(' ')}" fill="none" stroke="${color1}" stroke-width="2" stroke-linejoin="round"/>` : '';
-    const line2 = poly2.length > 1 ? `<polyline points="${poly2.join(' ')}" fill="none" stroke="${color2}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>` : '';
-
-    return `<div class="stats-line-wrap">
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-        <line x1="0" y1="${Math.round(H/3)}" x2="${W}" y2="${Math.round(H/3)}" stroke="var(--border)" stroke-width="0.5"/>
-        <line x1="0" y1="${Math.round(H*2/3)}" x2="${W}" y2="${Math.round(H*2/3)}" stroke="var(--border)" stroke-width="0.5"/>
-        ${line1}${line2}${dots1}${dots2}
-      </svg>
-    </div>`;
+  const warn = kind === 'iv' && min < 600;
+  const narrow = window.innerWidth <= 600;
+  const floorH = o.txt === 'full' ? ((narrow || o.year) ? 32 : 20) : 0;
+  const h = Math.max(o.minH, floorH, Math.round(min / 60 * o.pxH));
+  const tm = tlHMdur(min);
+  let t = '';
+  if (o.txt === 'full') t = h >= 32 ? `${col.n}<br>${tm}` : `${col.n} ${tm}`;
+  else if (o.txt === 'time') t = h >= 14 ? tm : '';
+  return `<div class="sd-blk" style="height:${h}px;background:${warn?'#FCEBEB':col.bg};border:${warn?'3px':'1px'} solid ${warn?'#E24B4A':col.bd};color:${warn?'#A32D2D':col.fg};font-weight:${warn?500:400};">${t}</div>`;
+}
+function sdColumn(d, o, five) {
+  let blocks = '';
+  if (d.kind === 'rest') {
+    blocks = `<div class="sd-blk sd-rest" style="height:${five ? 40 : 16}px;">休</div>`;
+  } else if (d.kind === 'work') {
+    if (d.iv !== null) blocks += sdBlock('iv', d.iv, o) + sdBlock('gap', d.gap, o) + sdBlock('slp', d.sleep, o);
+    if (d.workMin !== null) blocks += sdBlock('wrk', d.workMin, o);
   }
+  const p = d.key.split('-').map(Number);
+  const dt = new Date(p[0], p[1] - 1, p[2]);
+  const viol = d.kind === 'work' && d.iv !== null && d.iv < 600;
+  const isToday = d.key === fmtDate(today);
+  const label = five ? `${dt.getMonth() + 1}/${dt.getDate()} ${DOW[dt.getDay()]}` : String(dt.getDate());
+  return `<div class="sd-col"${five ? '' : ` onclick="sdTap('${d.key}')"`}><div class="sd-stack">${blocks}</div><div class="sd-date${viol ? ' sd-red' : ''}${isToday ? ' sd-today' : ''}">${label}</div></div>`;
+}
+function sdTap(key) { statsFocusKey = key; statsChartMode = 'five'; render(); }
 
-  const lineChart = buildLineChart(sleepArr, ivArr, 'var(--accent)', 'var(--green)', statsPeriod === 'month' ? 20 : 50);
+// 古い日別データの整理（前年度以前。前日の勤務終了が要るので、今年度の前日だけ残す）
+function statsCleanupTargets() {
+  const bound = fmtDate(new Date(fyOf(today), FY_START_MONTH, 1));
+  const keep = dkAdd(bound, -1);
+  return { keep, keys: Object.keys(appData).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < keep).sort() };
+}
+function statsCleanupAsk() {
+  const T = statsCleanupTargets();
+  if (!T.keys.length) {
+    tlModal(`<div class="tl-ct">整理できるデータはありません</div><div class="tl-cs">前年度より前の日別データは、まだありません。</div><button class="tl-b" onclick="tlClose()">閉じる</button>`, true);
+    return;
+  }
+  tlModal(`<div class="tl-ct">古い詳細を整理しますか</div>
+    <div class="tl-cs">${T.keys[0]} 〜 ${T.keys[T.keys.length - 1]} の日別データ ${T.keys.length}日分を消します。月ごとの数値（平均・勤務日数・運行主任など）は残ります。消したデータは元に戻せません。</div>
+    <button class="tl-b del" onclick="statsCleanupRun()">整理する</button><button class="tl-b" onclick="tlClose()">キャンセル</button>`, false);
+}
+function statsCleanupRun() {
+  const T = statsCleanupTargets();
+  const ms = new Set(T.keys.map(k => k.slice(0, 7)));
+  ms.forEach(ym => {                       // 消す前に、その月の数値を確実に保存
+    const y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
+    const S = computeMonthSummary(y, m);
+    const old = appData['summary_' + ym];
+    if (old && old.cleaned) return;
+    if (S.hasData || S.sleepN > 0) { delete S.hasData; S.cleaned = true; appData['summary_' + ym] = S; }
+  });
+  T.keys.forEach(k => { delete appData[k]; });
+  appData.cleanedBefore = T.keep;
+  saveData(appData);
+  tlClose();
+  render();
+}
 
-  // 違反アラート（勤務間10時間未満）
-  const alertHtml = ivViolations > 0
-    ? `<div class="stats-alert bad"><div class="stats-alert-icon">⚠️</div>勤務間10時間未満が ${ivViolations}日 あります</div>`
-    : ivArr.length > 0
-    ? `<div class="stats-alert" style="background:#e6faef;border-color:var(--green);color:#0a6e3e;"><div class="stats-alert-icon">✅</div>勤務間違反なし</div>`
-    : '';
+// ── 運行主任分析（MK-106）──
+function renderChiefAnalysis() {
+  const c = document.getElementById('viewContainer');
+  autoSaveSummaries();
+  const isMonth = statsPeriod === 'month';
+  const fy = fyOf(statsCursor);
+  const months = [];
+  if (isMonth) months.push({ y: statsCursor.getFullYear(), m: statsCursor.getMonth() });
+  else for (let i = 0; i < 12; i++) { const mm = FY_START_MONTH + i; months.push({ y: fy + (mm >= 12 ? 1 : 0), m: mm % 12 }); }
+  const R = {};
+  CHIEFS.forEach(n => { R[n] = { months: 0, ivSum: 0, ivN: 0, gapSum: 0, gapN: 0, sleepSum: 0, sleepN: 0, workSum: 0, workN: 0, viol: 0, ivMin: null }; });
+  let noChief = 0;
+  months.forEach(x => {
+    const s = getMonthSummary(x.y, x.m);
+    if (!(s.workDays || s.ivN || s.sleepN || s.workN)) return;
+    const r = s.chief && R[s.chief];
+    if (!r) { noChief++; return; }
+    r.months++;
+    ['ivSum','ivN','gapSum','gapN','sleepSum','sleepN','workSum','workN'].forEach(k => { r[k] += (s[k] || 0); });
+    r.viol += (s.ivViol || 0);
+    if (typeof s.ivMin === 'number') r.ivMin = r.ivMin === null ? s.ivMin : Math.min(r.ivMin, s.ivMin);
+  });
+  const av = (a, n) => n ? tlHMdur(Math.round(a / n)) : '—';
+  const cell = (txt, red) => red ? `<span class="ca-red">${txt}</span>` : `<span class="ca-v">${txt}</span>`;
+  const rowDefs = [
+    ['勤務間の平均', r => cell(av(r.ivSum, r.ivN))],
+    ['睡眠間の平均', r => cell(av(r.gapSum, r.gapN))],
+    ['睡眠の平均', r => cell(av(r.sleepSum, r.sleepN))],
+    ['勤務時間の平均<br><span class="ca-sub">勤務日あたり</span>', r => cell(av(r.workSum, r.workN))],
+    ['10時間未満の日数', r => cell(r.ivN ? r.viol + '日' : '—')],
+    ['勤務間の最短', r => r.ivMin === null ? cell('—') : cell(tlHMdur(r.ivMin), r.ivMin < 600)]
+  ];
+  const head = `<div class="ca-row" style="border-top:none;font-weight:700;"><span class="ca-l"></span>${CHIEFS.map(n => `<span>${n}<br><span class="ca-sub">${R[n].months ? '担当' + R[n].months + 'か月' : '担当なし'}</span></span>`).join('')}</div>`;
+  const rows = rowDefs.map(d => `<div class="ca-row"><span class="ca-l">${d[0]}</span>${CHIEFS.map(n => `<span>${d[1](R[n])}</span>`).join('')}</div>`).join('');
+  const scopeLabel = isMonth ? `${statsCursor.getFullYear()}年${statsCursor.getMonth()+1}月` : `${fy}年度`;
+  const note = (noChief ? `運行主任が未設定の月が ${noChief} か月あります（月表示の公休日設定の下で設定できます）。<br>` : '') + '赤枠は勤務間10時間未満。担当した月のデータがない主任は「—」です。休みやワン・ツーは自分で決めるため、分析の項目に入れていません。';
+  c.innerHTML = `<div class="stats-view">
+    <div class="stats-period-bar">
+      <button class="tl-b" style="width:auto;min-height:36px;margin:0;padding:6px 12px;font-size:13px;" onclick="statsView='main';render()">← 統計に戻る</button>
+      <div class="stats-period-toggle">
+        <button class="${!isMonth?'active':''}" onclick="statsPeriod='year';render()">年度全体</button>
+        <button class="${isMonth?'active':''}" onclick="statsPeriod='month';render()">この月</button>
+      </div>
+    </div>
+    <div class="ca-card">
+      <div style="font-weight:700;font-size:16px;margin-bottom:8px;">運行主任ごとの比較　<span style="font-size:13px;font-weight:400;color:var(--muted);">${scopeLabel}</span></div>
+      ${head}${rows}
+      <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;">${note}</div>
+    </div>
+  </div>`;
+}
+function renderStats() {
+  const c = document.getElementById('viewContainer');
+  if (statsView === 'chief') { renderChiefAnalysis(); return; }
+  autoSaveSummaries();
+  const year = statsCursor.getFullYear();
+  const month = statsCursor.getMonth();
+  const fy = fyOf(statsCursor);
+  const isMonth = statsPeriod === 'month';
 
-  // 期間切替ボタン
+  // 対象の月（月表示＝1か月、年表示＝年度の12か月）
+  const months = [];
+  if (isMonth) months.push({ y: year, m: month });
+  else for (let i = 0; i < 12; i++) { const mm = FY_START_MONTH + i; months.push({ y: fy + (mm >= 12 ? 1 : 0), m: mm % 12 }); }
+  const sums = months.map(x => getMonthSummary(x.y, x.m));
+  const A = { workDays:0, holidayDays:0, paidDays:0, offDays:0, workSum:0, workN:0, totalWork:0, ivSum:0, ivN:0, ivViol:0, gapSum:0, gapN:0, sleepSum:0, sleepN:0 };
+  sums.forEach(s => Object.keys(A).forEach(k => { A[k] += (s[k] || 0); }));
+  const av = (sum, n) => n ? Math.round(sum / n) : null;
+  const avgIv = av(A.ivSum, A.ivN), avgGap = av(A.gapSum, A.gapN), avgSleep = av(A.sleepSum, A.sleepN), avgWork = av(A.workSum, A.workN);
+
+  // 上の帯：運行主任（月）／年度（年）と、月・年の切り替え
+  const chiefName = isMonth ? (sums[0].chief || '') : '';
+  const leftLabel = isMonth
+    ? `運行主任　<b style="color:var(--text);">${chiefName || '未設定'}</b>`
+    : `${fy}年度（${fy}年${FY_START_MONTH + 1}月〜${fy + 1}年${FY_START_MONTH}月）`;
   const toggleHtml = `<div class="stats-period-bar">
-    <span class="stats-period-label">表示期間</span>
+    <span class="stats-period-label">${leftLabel}</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+    <button class="tl-b pri" style="width:auto;min-height:36px;margin:0;padding:6px 12px;font-size:13px;" onclick="statsView='chief';statsPeriod='year';render()">運行主任分析</button>
     <div class="stats-period-toggle">
-      <button class="${statsPeriod==='month'?'active':''}" onclick="statsPeriod='month';render()">月</button>
-      <button class="${statsPeriod==='year'?'active':''}" onclick="statsPeriod='year';render()">年</button>
+      <button class="${isMonth?'active':''}" onclick="statsPeriod='month';render()">月</button>
+      <button class="${!isMonth?'active':''}" onclick="statsPeriod='year';render()">年度</button>
+    </div>
     </div>
   </div>`;
 
-  // 集計テーブル
+  // 平均の4つ（勤務間・睡眠間・睡眠・勤務）
+  function avgBox(kind, min, n, sub) {
+    const col = SD_COL[kind];
+    const warn = kind === 'iv' && min !== null && min < 600;
+    return `<div class="sa-box" style="background:${warn?'#FCEBEB':col.bg};border:${warn?'2px solid #E24B4A':'1.5px solid '+col.bd};color:${warn?'#A32D2D':col.fg};">
+      <div class="sa-l">${col.n}</div>
+      <div class="sa-v">${min !== null ? tlHMdur(min) : '--:--'}</div>
+      <div class="sa-s">${sub}</div>
+      <div class="sa-s">${min !== null ? n + '日分' : 'データなし'}</div>
+    </div>`;
+  }
+  const avgHtml = `<div class="sa-grid">
+    ${avgBox('iv', avgIv, A.ivN, isMonth ? '月平均' : '年度平均')}
+    ${avgBox('gap', avgGap, A.gapN, isMonth ? '月平均' : '年度平均')}
+    ${avgBox('slp', avgSleep, A.sleepN, isMonth ? '月平均' : '年度平均')}
+    ${avgBox('wrk', avgWork, A.workN, isMonth ? '月平均/勤務日' : '年度平均/勤務日')}
+  </div>`;
+
+  // 警告（勤務間10時間未満）
+  const alertHtml = A.ivViol > 0
+    ? `<div class="stats-alert bad"><div class="stats-alert-icon">⚠️</div>勤務間10時間未満が ${A.ivViol}日 あります</div>`
+    : A.ivN > 0
+    ? `<div class="stats-alert" style="background:#e6faef;border-color:var(--green);color:#0a6e3e;"><div class="stats-alert-icon">✅</div>勤務間違反なし</div>`
+    : '';
+
+  // グラフ
+  let chartTitle = '', chartHead = '', chartHtml = '';
+  if (isMonth) {
+    const dim = new Date(year, month + 1, 0).getDate();
+    const days = [];
+    for (let d = 1; d <= dim; d++) days.push(statDay(fmtDate(new Date(year, month, d))));
+    const five = statsChartMode === 'five';
+    let o;
+    if (five) {
+      let maxH = 1;
+      days.forEach(d => { if (d.kind === 'work') maxH = Math.max(maxH, ((d.iv || 0) + (d.gap || 0) + (d.sleep || 0) + (d.workMin || 0)) / 60); });
+      o = { txt: 'full', minH: 18, pxH: Math.max(3, Math.min(7, 280 / maxH)) };
+    } else {
+      o = { txt: 'none', minH: 2, pxH: 4 };
+    }
+    chartTitle = '日別（上から 勤務間・睡眠間・睡眠・勤務）';
+    chartHead = `<div class="stats-period-toggle">
+      <button class="${five?'active':''}" onclick="statsChartMode='five';render()">5日</button>
+      <button class="${!five?'active':''}" onclick="statsChartMode='all';render()">月全体</button>
+    </div>`;
+    chartHtml = `<div class="sd-scroll ${five ? 'sd-five' : 'sd-all'}" id="sdScroll">${days.map(d => sdColumn(d, o, five)).join('')}</div>`;
+  } else {
+    const wide = window.innerWidth >= 700;
+    const parts = months.map((x, i) => {
+      const s = sums[i];
+      return { x, s, iv: av(s.ivSum, s.ivN), gap: av(s.gapSum, s.gapN), sl: av(s.sleepSum, s.sleepN), wk: av(s.workSum, s.workN) };
+    });
+    let maxH = 1;
+    parts.forEach(p => { maxH = Math.max(maxH, ((p.iv || 0) + (p.gap || 0) + (p.sl || 0) + (p.wk || 0)) / 60); });
+    const o = { year: true, txt: wide ? 'full' : 'time', minH: wide ? 18 : 2, pxH: Math.max(3, Math.min(7, 280 / maxH)) };
+    chartTitle = '月ごとの平均（上から 勤務間・睡眠間・睡眠・勤務）';
+    chartHtml = `<div class="sd-scroll sd-year">${parts.map(p => {
+      let blocks = '';
+      if (p.iv !== null) blocks += sdBlock('iv', p.iv, o) + sdBlock('gap', p.gap, o) + sdBlock('slp', p.sl, o);
+      if (p.wk !== null) blocks += sdBlock('wrk', p.wk, o);
+      if (!blocks) blocks = '<div class="sd-blk sd-none" style="height:20px;">－</div>';
+      return `<div class="sd-col"><div class="sd-stack">${blocks}</div><div class="sd-date">${p.x.m + 1}月</div><div class="sd-chief">${p.s.chief || '　'}</div></div>`;
+    }).join('')}</div>`;
+  }
+  const legend = `<div class="stats-legend">
+    ${['iv','gap','slp','wrk'].map(k => `<div class="stats-legend-item"><div class="stats-legend-dot" style="background:${SD_COL[k].bg};border:1px solid ${SD_COL[k].bd};"></div>${SD_COL[k].n}</div>`).join('')}
+    <div class="stats-legend-item"><div class="stats-legend-dot" style="background:#FCEBEB;border:2px solid #E24B4A;"></div>勤務間10時間未満</div>
+    <div class="stats-legend-item"><div class="stats-legend-dot" style="border:1px dashed #B3B3B3;"></div>未入力</div>
+  </div>`;
+
+  // 集計
   const summaryHtml = `
-    <div class="stats-summary-row">
-      <span class="stats-summary-label">勤務日数</span>
-      <span class="stats-summary-val">${workDays}日</span>
+    <div class="stats-summary-row"><span class="stats-summary-label">勤務日数</span><span class="stats-summary-val">${A.workDays}日</span></div>
+    <div class="stats-summary-row"><span class="stats-summary-label">公休 / 振替 / 有給</span><span class="stats-summary-val">${A.holidayDays}日 / ${A.offDays}日 / ${A.paidDays}日</span></div>
+    <div class="stats-summary-row"><span class="stats-summary-label">合計勤務時間</span><span class="stats-summary-val accent">${fmtMin(A.workSum)}</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;">データ件数　勤務間 ${A.ivN}・睡眠間 ${A.gapN}・睡眠 ${A.sleepN}</div>`;
+
+  const cleanHtml = `<div class="stats-card">
+    <div class="stats-card-header">🗂 データの整理</div>
+    <div class="stats-card-body">
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px;">月ごとの数値（平均・勤務日数・運行主任など）は、月が終わるたびに自動で保存されます。年度が終わったあと、古い日別データを消して軽くできます（月ごとの数値は残ります）。</div>
+      <button class="tl-b" onclick="statsCleanupAsk()">古い詳細を整理する</button>
     </div>
-    <div class="stats-summary-row">
-      <span class="stats-summary-label">公休 / 振替 / 有給</span>
-      <span class="stats-summary-val">${holidayDays}日 / ${offDays}日 / ${paidDays}日</span>
-    </div>
-    <div class="stats-summary-row">
-      <span class="stats-summary-label">合計勤務時間</span>
-      <span class="stats-summary-val accent">${fmtMin(totalWorkMin)}</span>
-    </div>
-    <div class="stats-summary-row">
-      <span class="stats-summary-label">勤務間データ件数</span>
-      <span class="stats-summary-val">${ivArr.length}件</span>
-    </div>
-    <div class="stats-summary-row">
-      <span class="stats-summary-label">睡眠データ件数</span>
-      <span class="stats-summary-val">${sleepArr.length}件</span>
-    </div>
-  `;
+  </div>`;
 
   c.innerHTML = `<div class="stats-view">
     ${toggleHtml}
-    <div class="stats-avg-grid">
-      ${avgBox('⏳','勤務時間', avgWork, 1, 1, '平均/勤務日')}
-      ${avgBox('🔄','勤務間', avgIv, 660, 600, '平均')}
-      ${avgBox('😴','睡眠', avgSleep, 420, 360, '平均/日')}
-    </div>
+    ${avgHtml}
     ${alertHtml}
     <div class="stats-card">
-      <div class="stats-card-header">⏳ 勤務時間${statsPeriod==='month'?'（日別）':'（月別平均）'}</div>
-      <div class="stats-card-body">
-        <div class="stats-bar-wrap">${barHtml}</div>
-        <div class="stats-legend">
-          <div class="stats-legend-item"><div class="stats-legend-dot" style="background:var(--accent);"></div>通常</div>
-          <div class="stats-legend-item"><div class="stats-legend-dot" style="background:var(--amber);"></div>長時間（13時間超）</div>
-        </div>
+      <div class="stats-card-header" style="justify-content:space-between;text-transform:none;letter-spacing:0;">
+        <span>${chartTitle}</span>${chartHead}
       </div>
-    </div>
-    <div class="stats-card">
-      <div class="stats-card-header">📈 睡眠 / 勤務間の推移</div>
       <div class="stats-card-body">
-        ${lineChart}
-        <div class="stats-legend">
-          <div class="stats-legend-item"><div class="stats-legend-dot" style="background:var(--accent);"></div>睡眠時間</div>
-          <div class="stats-legend-item"><div class="stats-legend-dot" style="background:var(--green);border:1px dashed var(--green);"></div>勤務間時間</div>
-          <div class="stats-legend-item"><div class="stats-legend-dot" style="background:var(--red);"></div>10時間未満違反</div>
-        </div>
+        ${chartHtml}
+        ${legend}
       </div>
     </div>
     <div class="stats-card">
       <div class="stats-card-header">🗒️ 集計</div>
       <div class="stats-card-body">${summaryHtml}</div>
     </div>
+    ${cleanHtml}
   </div>`;
+
+  // 5日表示の初期位置：月全体でタップした日は中央、それ以外は最新の日（今月は今日、過去の月は月末）が右端
+  const sc = document.getElementById('sdScroll');
+  if (sc && isMonth && statsChartMode === 'five') {
+    const cols = sc.querySelectorAll('.sd-col');
+    let idx, center = false;
+    if (statsFocusKey && statsFocusKey.slice(0, 7) === ymKey(year, month)) { idx = +statsFocusKey.slice(8) - 1; center = true; }
+    else idx = (year === today.getFullYear() && month === today.getMonth()) ? today.getDate() - 1 : cols.length - 1;
+    const col = cols[idx];
+    if (col) sc.scrollLeft = center ? col.offsetLeft - (sc.clientWidth - col.offsetWidth) / 2 : col.offsetLeft + col.offsetWidth - sc.clientWidth;
+  }
 }
 
 // ══════════════════════════════════════════
@@ -4495,7 +4908,7 @@ function printList(startDateKey) {
     const dow = d.getDay();
     const info = getShiftInfo(dateKey);
     const rec = appData[dateKey] || {};
-    const life = rec.life || {};
+    const life = effLife(rec.life);
 
     const dowColor = dow === 0 ? '#e03535' : dow === 6 ? '#0ea8d8' : '#5a8a96';
     const numColor = dow === 0 ? '#e03535' : dow === 6 ? '#0ea8d8' : '#0d2a30';
@@ -4562,7 +4975,7 @@ function printList(startDateKey) {
   </style>
   </head><body>
   <div class="header">
-    <div class="header-title">MK-103 TIME TABLE</div>
+    <div class="header-title">MK-106 TIME TABLE</div>
     <div class="header-range">${title}</div>
   </div>
   ${rows}
@@ -4628,7 +5041,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-103<br>
+        <b>現バージョン：</b>MK-106<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -4758,6 +5171,9 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-106：</b>①新タブ「実睡眠」（統計と仕様書の間）を追加。月カレンダーの形で、日ごとの「実際の就寝・起床」を入力（日付タップ→就寝・起床→決定／消す）。実際を入れた日は黄色、予定だけの日は点線で表示。②予定（逆算で入れた就寝・起床）と実際は別々に保存し、予定は消えない。③実際を入力した日は、時間軸の睡眠の帯・勤務タブ・月リストなどの表示も実際の就寝・起床に切り替わり、睡眠・睡眠間・統計の平均も実際の時刻で計算。入力しなかった日は予定の値で計算。④統計に「運行主任分析」ボタンを追加。吉田・小嶋・佐藤を横に並べ、勤務間・睡眠間・睡眠の平均、勤務時間の平均、勤務間10時間未満の日数、勤務間の最短を比較（年度全体／月）。休みやワン・ツーは自分で決めるため分析項目に入れていない<br>
+        <b>MK-105：</b>統計画面を作り直し。①月平均を4つ（勤務間・睡眠間・睡眠・勤務）の数値で表示（それぞれ「◯日分」つき）。②日別グラフを、1日を1本の縦棒に上から 勤務間→睡眠間→睡眠→勤務 の順で積む形に変更（5日表示は項目名と時間つき・開いたときは最新の5日・横スクロール／月全体は棒をタップするとその日を中心にした5日表示に切替）。休みの日は「休」、就寝・起床が未入力の項目は薄く「未入力」、前日が休みの日は勤務のブロックだけ。勤務間10時間未満は赤枠・赤文字。旧「勤務時間の棒グラフ」「睡眠/勤務間の推移」は廃止。③年表示は「年度」（暫定：4月1日〜翌年3月31日）の月ごとの4つの平均を並べ、月の下に運行主任名を表示。④月表示の公休日設定の下に「当月の運行主任」（吉田・小嶋・佐藤）を追加（月ごとに保存、もう一度押すと解除）。⑤月が終わるたびに、月ごとの数値（平均・勤務日数・勤務間10時間未満の回数・交番別の回数・運行主任）を自動保存。統計の下の「古い詳細を整理する」で、前年度以前の日別データを確認のうえ消せる（月ごとの数値は残る）<br>
+        <b>MK-104：</b>逆算設定の画面を拡充。①上に勤務開始時間（交番名つき。シフト未設定の日は薄く「シフト未設定」）と、勤務開始〜会社到着の分数（スクロールで変更可）を追加。会社到着時間がまだない日の候補は「勤務開始の25分前を5分単位に切り下げ」（例：9:01→8:35）。②初めの分数を変更（会社到着→出社 20分、起床→就寝 7時間15分。出社→準備開始40分・準備開始→起床10分は据え置き。保存済みの日は保存済みの時刻のまま）。③分数を変える画面によく使う分数のボタンを追加（到着→出社：20・30・45分／出社→準備開始：30・40・50分／準備開始→起床：10・20・30分／起床→就寝：睡眠6時間・6時間30分・7時間・休み・遅出の目安8時間）。④下に睡眠間時間（見るだけ）・前日の勤務終了時間・勤務間時間（◎11時間以上／△10〜11時間／✕10時間未満）を表示（前日が勤務なしの日は「前日は勤務なし」）。就寝時間の分数を変える画面にも前日の勤務終了時間と睡眠間時間を表示（1時間未満は赤）<br>
         <b>MK-103：</b>時間軸で会社到着時間・出社時間・準備開始時間・起床時間・就寝時間のどれをタップしても、一括の「逆算設定」画面が開くよう変更（従来の1項目だけの編集画面は廃止）。会社到着時間が入っていない日は、タップした項目の時刻から初めの分数で逆算した到着時間を候補に入れた入力画面を先に出し、確定後に一覧画面を開く。一覧画面の下に「この日の逆算をすべて消す」を追加（確認画面つき、5項目をまとめて消す）<br>
         <b>MK-102：</b>逆算の入力方法を変更。会社到着時間〜就寝時間（出社時間・準備開始時間・起床時間）を1つの画面に一覧表示して設定（時間軸の入力メニューに「逆算を設定」を追加。会社到着時間を新しく入力した直後も自動で開く）。各時刻の間の分数は、時間と分を別々のスクロール（分は1分刻み）で選び、変えると後ろの時刻もいっしょにずれる。時刻のタップで直接入力も可能。「まとめて確定」を押すまで保存されない。初めの分数は従来どおり（出社45分前・準備開始40分前・起床10分前・就寝7時間30分前）。従来の1項目ずつ順に出る入力画面と「後で」ボタンは廃止<br>
         <b>MK-101：</b>時間軸の文字を拡大（iPad・PC幅で本文18px、時刻の目盛り・日付・現在線の表示は13px。スマホ幅は従来のまま）。準備開始時間・出社時間・会社到着時間の帯とラベルを左側の右端に寄せ、準備開始〜会社到着が2時間未満のときは、iPad・PC幅で2行に表示（1行目：準備開始時間・出社時間／2行目：会社到着時間）。2時間以上は縦3行のまま<br>
