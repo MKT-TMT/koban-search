@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RouteTrack MK-13</title>
+<title>RouteTrack MK-15</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:#e8f5e9;padding:1rem}
@@ -14,98 +14,154 @@ body{font-family:sans-serif;background:#e8f5e9;padding:1rem}
 .sec{display:none}.sec.active{display:block}
 .card{background:#fff;border:0.5px solid #c8e6c9;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:12px;color:#5d8a62;margin-bottom:4px;font-weight:500}
-.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:14px;background:#fff;color:#1b3a1e}
+.field label{display:block;font-size:14px;color:#5d8a62;margin-bottom:4px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:16px;background:#fff;color:#1b3a1e}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#43a047;box-shadow:0 0 0 2px #c8e6c966}
 .field textarea{resize:vertical;min-height:60px;font-family:sans-serif}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.btn{padding:8px 16px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:500;border:0.5px solid #a5d6a7;background:#e8f5e9;color:#2e7d32}
+.btn{padding:8px 16px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:500;border:0.5px solid #a5d6a7;background:#e8f5e9;color:#2e7d32}
 .btn:hover{background:#c8e6c9}
 .btn-p{background:#43a047;color:#fff;border:none}
 .btn-p:hover{background:#388e3c}
 .btn-warn{background:#c62828;color:#fff;border:none}
 .btn-warn:hover{background:#b71c1c}
-.sec-ttl{font-size:14px;font-weight:600;margin-bottom:10px;color:#2e7d32}
+.sec-ttl{font-size:16px;font-weight:600;margin-bottom:10px;color:#2e7d32}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.chip{padding:3px 10px;border:0.5px solid #a5d6a7;border-radius:20px;font-size:12px;cursor:pointer;background:#e8f5e9;color:#2e7d32}
+.chip{padding:3px 10px;border:0.5px solid #a5d6a7;border-radius:20px;font-size:14px;cursor:pointer;background:#e8f5e9;color:#2e7d32}
 .chip:hover{background:#c8e6c9}
-.chip-static{padding:3px 10px;border:0.5px solid #a5d6a7;border-radius:20px;font-size:12px;background:#e8f5e9;color:#2e7d32}
+.chip-static{padding:3px 10px;border:0.5px solid #a5d6a7;border-radius:20px;font-size:14px;background:#e8f5e9;color:#2e7d32}
 .delay-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .delay-row select{flex-shrink:0}
 .delay-row input{width:64px;flex-shrink:0}
-.delay-row span{font-size:13px;color:#7aab80}
-.toast{font-size:13px;padding:8px 0;display:none}
+.delay-row span{font-size:15px;color:#7aab80}
+.toast{font-size:15px;padding:8px 0;display:none}
 .toast.ok{color:#2e7d32}.toast.err{color:#c62828}
 .hist-list{margin-top:12px;border-top:0.5px solid #c8e6c9;padding-top:12px}
-.hist-ttl{font-size:12px;color:#7aab80;font-weight:500;margin-bottom:8px}
-.hist-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:0.5px solid #e8f5e9;font-size:13px}
+.hist-ttl{font-size:14px;color:#7aab80;font-weight:500;margin-bottom:8px}
+.hist-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:0.5px solid #e8f5e9;font-size:15px}
 .hist-row:last-child{border-bottom:none}
 .hist-main{flex:1;min-width:0}
-.hist-sub{font-size:11px;color:#7aab80;margin-top:2px}
+.hist-sub{font-size:13px;color:#7aab80;margin-top:2px}
 .hist-btns{display:flex;gap:5px;flex-shrink:0}
-.hist-btns button{padding:3px 8px;font-size:11px;border-radius:8px;border:0.5px solid #a5d6a7;cursor:pointer;background:#e8f5e9;color:#2e7d32}
+.hist-btns button{padding:3px 8px;font-size:13px;border-radius:8px;border:0.5px solid #a5d6a7;cursor:pointer;background:#e8f5e9;color:#2e7d32}
 .hist-btns button:hover{background:#c8e6c9}
 .hist-btns .del{color:#c62828;border-color:#ef9a9a}
 .hist-btns .del:hover{background:#ffebee}
-.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:500}
+.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:13px;font-weight:500}
 .b-delay{background:#fce4ec;color:#c62828}
 .b-wc{background:#e3f2fd;color:#1565c0}
 .srch-box{display:flex;gap:8px;margin-bottom:1rem}
-.srch-box input{flex:1;padding:9px 12px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:14px}
-.rtable{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
-.rtable th{text-align:left;padding:6px 7px;font-size:11px;color:#5d8a62;font-weight:500;border-bottom:0.5px solid #c8e6c9;background:#f1f8f1}
+.srch-box input{flex:1;padding:9px 12px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:16px}
+.rtable{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.rtable th{text-align:left;padding:6px 7px;font-size:13px;color:#5d8a62;font-weight:500;border-bottom:0.5px solid #c8e6c9;background:#f1f8f1}
 .rtable td{padding:6px 7px;border-bottom:0.5px solid #e8f5e9;vertical-align:top;word-break:break-all}
 .rtable tr:last-child td{border-bottom:none}
 .rtable tr.has-rec td{background:#f1f8f1}
 .stat-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#e8f5e9;border-radius:8px;padding:10px;text-align:center;border:0.5px solid #c8e6c9}
-.stat-v{font-size:20px;font-weight:600;color:#2e7d32}
-.stat-l{font-size:11px;color:#7aab80;margin-top:2px}
-.ktype{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;margin-left:6px}
+.stat-v{font-size:22px;font-weight:600;color:#2e7d32}
+.stat-l{font-size:13px;color:#7aab80;margin-top:2px}
+.ktype{display:inline-block;padding:1px 7px;border-radius:20px;font-size:13px;margin-left:6px}
 .hira{background:#E6F1FB;color:#185FA5}
 .doy{background:#EAF3DE;color:#3B6D11}
 .nichi{background:#FAEEDA;color:#854F0B}
-.crowd-txt{font-size:12px;font-weight:500}
+.crowd-txt{font-size:14px;font-weight:500}
 .koban-feature{border-bottom:0.5px solid #c8e6c9;margin-bottom:12px;padding-bottom:12px}
-.koban-feature-ttl{font-size:12px;color:#5d8a62;font-weight:500;margin-bottom:6px}
-.koban-feature textarea{width:100%;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:13px;resize:vertical;min-height:60px}
-.memo-saved-msg{font-size:11px;color:#2e7d32;display:none}
+.koban-feature-ttl{font-size:14px;color:#5d8a62;font-weight:500;margin-bottom:6px}
+.koban-feature textarea{width:100%;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:15px;resize:vertical;min-height:60px}
+.memo-saved-msg{font-size:13px;color:#2e7d32;display:none}
 .note-chips-wrap{margin-top:4px}
-.note-chips-ttl{font-size:11px;color:#7aab80;margin-bottom:4px}
+.note-chips-ttl{font-size:13px;color:#7aab80;margin-bottom:4px}
 .edit-layer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,60,0,0.35);z-index:10;padding:16px;overflow-y:auto}
 .edit-modal{background:#f9fdf9;border-radius:12px;border:0.5px solid #c8e6c9;padding:1.25rem;max-width:440px;margin:20px auto}
-.modal-ttl{font-size:15px;font-weight:600;margin-bottom:12px;color:#2e7d32}
+.modal-ttl{font-size:17px;font-weight:600;margin-bottom:12px;color:#2e7d32}
 .pw-wrap{text-align:center;padding:2.5rem 1rem}
-.pw-wrap h2{font-size:17px;font-weight:600;margin-bottom:6px;color:#2e7d32}
-.pw-wrap p{font-size:13px;color:#7aab80;margin-bottom:1.25rem}
-.pw-input{width:180px;padding:10px;text-align:center;letter-spacing:4px;font-size:18px;border:1px solid #a5d6a7;border-radius:8px;display:block;margin:0 auto 10px;background:#fff}
-.rem-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#7aab80;margin-bottom:12px}
-.pw-err{font-size:13px;color:#c62828;min-height:18px}
-.manual-note{font-size:11px;color:#7aab80;margin-top:3px}
-.route-info-box{background:#e8f5e9;border-radius:8px;padding:8px 12px;font-size:13px;margin-top:6px;display:none;border:0.5px solid #c8e6c9}
+.pw-wrap h2{font-size:19px;font-weight:600;margin-bottom:6px;color:#2e7d32}
+.pw-wrap p{font-size:15px;color:#7aab80;margin-bottom:1.25rem}
+.pw-input{width:180px;padding:10px;text-align:center;letter-spacing:4px;font-size:20px;border:1px solid #a5d6a7;border-radius:8px;display:block;margin:0 auto 10px;background:#fff}
+.rem-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:#7aab80;margin-bottom:12px}
+.pw-err{font-size:15px;color:#c62828;min-height:18px}
+.manual-note{font-size:13px;color:#7aab80;margin-top:3px}
+.route-info-box{background:#e8f5e9;border-radius:8px;padding:8px 12px;font-size:15px;margin-top:6px;display:none;border:0.5px solid #c8e6c9}
 /* CODEマスタ編集モーダル */
 .master-layer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,60,0,0.4);z-index:20;padding:16px;overflow-y:auto}
 .master-modal{background:#f9fdf9;border-radius:12px;border:0.5px solid #c8e6c9;padding:1.25rem;max-width:640px;margin:20px auto}
 .master-search{display:flex;gap:8px;margin-bottom:12px}
-.master-search input{flex:1;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:14px}
+.master-search input{flex:1;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:16px}
 .kb-list{max-height:200px;overflow-y:auto;border:0.5px solid #c8e6c9;border-radius:8px;margin-bottom:12px}
-.kb-item{padding:8px 12px;font-size:13px;cursor:pointer;border-bottom:0.5px solid #e8f5e9;display:flex;align-items:center;gap:8px}
+.kb-item{padding:8px 12px;font-size:15px;cursor:pointer;border-bottom:0.5px solid #e8f5e9;display:flex;align-items:center;gap:8px}
 .kb-item:last-child{border-bottom:none}
 .kb-item:hover{background:#e8f5e9}
 .kb-item.selected{background:#c8e6c9}
 .route-edit-area{border:0.5px solid #c8e6c9;border-radius:8px;padding:12px;margin-bottom:12px;background:#fff}
-.route-edit-area .re-ttl{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;color:#2e7d32}
-.route-row{display:grid;grid-template-columns:70px 1fr 80px 1fr 80px 30px;gap:5px;align-items:center;margin-bottom:6px;font-size:12px}
-.route-row input{padding:5px 7px;border:0.5px solid #a5d6a7;border-radius:6px;font-size:12px;width:100%}
-.route-row .del-route{background:none;border:none;color:#c62828;font-size:16px;cursor:pointer;padding:0;line-height:1}
-.route-row-hdr{display:grid;grid-template-columns:70px 1fr 80px 1fr 80px 30px;gap:5px;font-size:10px;color:#7aab80;margin-bottom:4px;padding:0 0 4px;border-bottom:0.5px solid #c8e6c9}
-.add-route-btn{font-size:12px;padding:5px 12px}
+.route-edit-area .re-ttl{font-size:15px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;color:#2e7d32}
+.route-row{display:grid;grid-template-columns:70px 1fr 80px 1fr 80px 30px;gap:5px;align-items:center;margin-bottom:6px;font-size:14px}
+.route-row input{padding:5px 7px;border:0.5px solid #a5d6a7;border-radius:6px;font-size:14px;width:100%}
+.route-row .del-route{background:none;border:none;color:#c62828;font-size:18px;cursor:pointer;padding:0;line-height:1}
+.route-row-hdr{display:grid;grid-template-columns:70px 1fr 80px 1fr 80px 30px;gap:5px;font-size:12px;color:#7aab80;margin-bottom:4px;padding:0 0 4px;border-bottom:0.5px solid #c8e6c9}
+.add-route-btn{font-size:14px;padding:5px 12px}
 .master-actions{display:flex;gap:8px;justify-content:flex-end}
 .kb-add-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
-.kb-add-row input{width:80px;padding:6px 8px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:13px}
-.kb-add-row select{padding:6px 8px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:13px}
+.kb-add-row input{width:80px;padding:6px 8px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:15px}
+.kb-add-row select{padding:6px 8px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:15px}
 .unsaved-dot{display:inline-block;width:7px;height:7px;background:#e53935;border-radius:50%;margin-left:5px;vertical-align:middle}
+
+@media(max-width:480px){.tabs{overflow-x:auto}.tab{padding:9px 8px;font-size:14px;white-space:nowrap}}
+.cause-box{display:none;margin-bottom:12px}
+.cause-ttl{font-size:14px;color:#5d8a62;font-weight:500;margin-bottom:4px}
+.cause-row{display:flex;flex-wrap:wrap;gap:6px}
+.cause-row label{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:0.5px solid #a5d6a7;border-radius:20px;font-size:14px;background:#e8f5e9;color:#2e7d32;cursor:pointer}
+.cause-row input{width:auto;margin:0}
+.ferry-box{display:none;margin-bottom:12px;padding:8px 10px;border:0.5px solid #85B7EB;background:#E6F1FB;border-radius:8px}
+.ferry-box label{display:flex;align-items:center;gap:8px;font-size:15px;color:#185FA5;cursor:pointer}
+.ferry-box input{width:auto;margin:0}
+.a-seg{display:flex;gap:6px;margin-bottom:8px}
+.a-seg button{flex:1;padding:7px 0;border-radius:8px;border:0.5px solid #a5d6a7;background:#fff;font-size:15px;color:#5d8a62;cursor:pointer}
+.a-seg button.on{background:#43a047;color:#fff;border-color:#43a047}
+.a-srch{display:flex;gap:6px;margin-bottom:8px}
+.a-srch input{flex:1;padding:8px 10px;border:0.5px solid #a5d6a7;border-radius:8px;font-size:16px}
+.a-sw{display:flex;align-items:center;gap:8px;background:#fff;border:0.5px solid #c8e6c9;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.a-sw.on{background:#FFF8EC;border-color:#EF9F27}
+.a-tg{width:36px;height:20px;border-radius:10px;background:#c8d8c9;position:relative;flex-shrink:0}
+.a-tg i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:8px;background:#fff}
+.a-sw.on .a-tg{background:#EF9F27}
+.a-sw.on .a-tg i{left:18px}
+.a-row{display:flex;align-items:center;gap:8px;background:#fff;border:0.5px solid #c8e6c9;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.a-rk{width:24px;text-align:center;font-weight:600;color:#2e7d32;flex-shrink:0}
+.a-cd{width:40px;font-weight:600;flex-shrink:0}
+.a-pt{width:52px;text-align:right;flex-shrink:0}
+.a-pt b{font-size:19px}
+.a-pt span{font-size:12px;color:#7aab80}
+.a-pt .up{display:block;font-size:12px;color:#854F0B;font-weight:600}
+.a-bd{font-size:12px;padding:2px 8px;border-radius:8px;font-weight:600;flex-shrink:0}
+.a-h{background:#FCEBEB;color:#A32D2D;border:0.5px solid #E24B4A}
+.a-m{background:#FFF0D9;color:#854F0B;border:0.5px solid #EF9F27}
+.a-e{background:#E1F5EE;color:#0F6E56;border:0.5px solid #5DCAA5}
+.a-why{flex:1;font-size:13px;color:#5d8a62;text-align:right;min-width:0}
+.a-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.a-tbl th{text-align:left;padding:5px 4px;color:#5d8a62;font-weight:500;border-bottom:0.5px solid #c8e6c9;background:#f1f8f1;font-size:13px;white-space:nowrap}
+.a-tbl td{padding:5px 4px;border-bottom:0.5px solid #e8f5e9;vertical-align:top}
+.a-red{color:#A32D2D;background:#FCEBEB;border:1.5px solid #E24B4A;border-radius:6px;padding:1px 4px;font-weight:600;display:inline-block;white-space:nowrap}
+.a-tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:8px;background:#FFF0D9;color:#854F0B;margin-left:3px;white-space:nowrap}
+.a-tag.sp{background:#FCEBEB;color:#A32D2D}
+.a-bar{height:6px;border-radius:3px;background:#e8f5e9;overflow:hidden;min-width:50px}
+.a-bar i{display:block;height:100%;background:#E24B4A}
+.a-more{display:block;width:100%;margin-top:4px}
+.tcard{border:0.5px solid #c8e6c9;border-radius:8px;padding:8px;margin-bottom:8px;background:#fff}
+.tcard.has{background:#f1f8f1}
+.tc-h{font-size:17px;font-weight:600}
+.tc-h small{font-size:13px;font-weight:400;color:#888;margin-left:6px}
+.tc-rk{margin-right:8px}
+.tc-s{font-size:14px;color:#555;margin-top:1px}
+.tc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:6px}
+.tc-g>div{background:#f1f8f1;border-radius:8px;padding:6px 8px;font-size:16px}
+.tcard.has .tc-g>div{background:#fff}
+.tc-g small{display:block;font-size:12px;color:#5d8a62}
+.tc-n{margin-top:6px}
+#main>div:first-child .btn{white-space:nowrap}
+@media(max-width:480px){.a-r2{display:none}.dl-sep{display:none}.dl-a{display:block}}
+@media(max-width:600px){.r2,.r3{grid-template-columns:1fr}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -166,16 +222,17 @@ RECS_DOC.onSnapshot(snap => {
 
 <div id="main" style="display:none">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-    <div style="font-size:15px;font-weight:600;color:#2e7d32">RouteTrack <span style="font-size:12px;color:#7aab80">MK-13 R8年度</span></div>
+    <div style="font-size:17px;font-weight:600;color:#2e7d32">RouteTrack <span style="font-size:14px;white-space:nowrap;color:#7aab80">MK-15 R8年度</span></div>
     <div style="display:flex;gap:6px">
-      <button class="btn" style="font-size:12px;padding:4px 10px" onclick="openMaster()">CODE編集</button>
-      <button class="btn" style="font-size:12px;padding:4px 10px" onclick="logout()">ログアウト</button>
+      <button class="btn" style="font-size:14px;padding:4px 10px" onclick="openMaster()">CODE編集</button>
+      <button class="btn" style="font-size:14px;padding:4px 10px" onclick="logout()">ログアウト</button>
     </div>
   </div>
   <div class="tabs">
     <button class="tab active" onclick="swTab('srch',this)">検索・確認</button>
     <button class="tab" onclick="swTab('inp',this)">記録入力</button>
     <button class="tab" onclick="swTab('tant',this)">担当状況</button>
+    <button class="tab" onclick="swTab('ana',this)">分析</button>
     <button class="tab" onclick="swTab('spec',this)">仕様</button>
   </div>
 
@@ -188,20 +245,22 @@ RECS_DOC.onSnapshot(snap => {
 
   <div id="sec-tant" class="sec">
     <div style="display:flex;gap:8px;margin-bottom:1rem;border-bottom:1px solid #c8e6c9">
-      <button id="sub-top20-btn" onclick="swSubTant('top20')" style="padding:8px 16px;font-size:13px;font-weight:600;color:#2e7d32;border:none;border-bottom:2px solid #43a047;background:none;cursor:pointer">担当回数 TOP20</button>
-      <button id="sub-all-btn" onclick="swSubTant('all')" style="padding:8px 16px;font-size:13px;color:#7aab80;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer">全担当TRIP</button>
+      <button id="sub-top20-btn" onclick="swSubTant('top20')" style="padding:8px 16px;font-size:15px;font-weight:600;color:#2e7d32;border:none;border-bottom:2px solid #43a047;background:none;cursor:pointer">担当回数 TOP20</button>
+      <button id="sub-all-btn" onclick="swSubTant('all')" style="padding:8px 16px;font-size:15px;color:#7aab80;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer">全担当TRIP</button>
     </div>
     <div id="tant-box"></div>
     <div id="tant-all-box" style="display:none"></div>
   </div>
 
+  <div id="sec-ana" class="sec"><div id="ana-box"></div></div>
+
   <div id="sec-spec" class="sec">
     <div class="card">
       <div class="sec-ttl">RouteTrack 仕様書</div>
-      <div style="font-size:12px;color:#7aab80;margin-bottom:12px">EDITHとの打ち合わせ内容・アプリ仕様の一覧</div>
+      <div style="font-size:14px;color:#7aab80;margin-bottom:12px">EDITHとの打ち合わせ内容・アプリ仕様の一覧</div>
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9;background:#fff8e1;border-radius:8px;padding:10px 14px">
-        <div style="font-size:13px;font-weight:500;color:#c62828;margin-bottom:6px">⚠ EDITHへの実装ルール</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#c62828;margin-bottom:6px">⚠ EDITHへの実装ルール</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・アップデートの実装はユーザーの指示を待って行う<br>
           ・指示されていない機能の追加・変更・改善は一切行わない<br>
           ・不明点は必ず確認してから実装する<br>
@@ -209,39 +268,43 @@ RECS_DOC.onSnapshot(snap => {
         </div>
       </div>
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9">
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">バージョン管理</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">バージョン管理</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・アップデートのたびにMK番号が1つ上がる（例：MK-12 → MK-13）<br>
           ・ファイル名・アプリ内表示・GitHubアップロードファイル名すべて統一<br>
           ・GitHubの固定URL：routetrack.html で運用（URLは変わらない）<br>
-          ・タブ構成：検索・確認 / 記録入力 / 担当状況 / 仕様
+          ・タブ構成：検索・確認 / 記録入力 / 担当状況 / 分析 / 仕様
         </div>
       </div>
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9">
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">記録入力</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">記録入力</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・日付・CODE・TRIPは必須項目<br>
           ・同日・同TRIPの重複保存は不可<br>
           ・保存データはFirestore＋localStorageに二重保存<br>
           ・混雑状況：0（無客）〜5（多客）の6段階<br>
           ・遅延状況：なし／早着／遅延を選択、分数も記録<br>
+          ・遅延を選んだときだけ「遅延の原因」を複数選択（工事渋滞／車椅子／ベビーカー／多客乗降／高齢者の乗降）。項目は気付いたときに追加していく<br>
+          ・フェリーふ頭を含むTRIPのときだけ「フェリー運航日」のチェックを表示<br>
           ・早着は通常テキスト表示（赤バッジなし）<br>
           ・備考：自由入力または定型文chipから選択可能（通常通り完了・遅延あり・早着・混雑対応・車椅子対応・トラブルなし・機器不具合・再確認必要・渋滞・交通混雑・道路工事・乗降遅延・老人多客・ラッシュ時間帯）
         </div>
       </div>
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9">
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">検索・確認画面</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">検索・確認画面</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・CODE番号で検索<br>
           ・TRIP別に以下を表示：担当回数・平均混雑度（色分け）・遅延平均分数・車椅子平均人数・備考<br>
           ・遅延カウントは「遅延」のみ（早着は除外）<br>
           ・CODE全体の平均混雑度も表示<br>
+          ・TRIP別の表示はカード形式（文字を大きくしても横にはみ出さないため。担当状況・分析も同じ）<br>
+          ・文字サイズは見やすさ優先で大きめ（MK-15で全体を約2px拡大）<br>
           ・CODE未入力時はランキング非表示、CODE入力時は検索結果のみ表示
         </div>
       </div>
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9">
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">クラウド同期</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">クラウド同期</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・Firebase Firestore（schedule-app-d1ba4）を使用<br>
           ・PC・iPadでデータをリアルタイム共有<br>
           ・ログイン後に自動同期（「クラウド同期完了」表示）<br>
@@ -249,17 +312,33 @@ RECS_DOC.onSnapshot(snap => {
         </div>
       </div>
       <div>
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">その他</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">その他</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・パスワードログイン制<br>
           ・CODEマスタ編集機能あり（路線の追加・編集・削除）<br>
           ・仕様の追加・変更はジャービスと都度打ち合わせて決定<br>
           ・仕様変更のたびにこの仕様書も更新する
         </div>
       </div>
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid #c8e6c9">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">分析タブ（CODEのハード度）</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
+          ・平日／土曜／日祝ごとに、CODEをハード順（100点満点）で表示。10位まで表示し「全部見る」で全CODE<br>
+          ・CODE番号で検索でき、行をタップすると詳細（点数の内訳・TRIP別の表）が開く<br>
+          ・判定：60点以上＝ハード／30点以上＝ふつう／30点未満＝楽（仮の値）<br>
+          ・待機時間＝前のTRIPの到着〜次のTRIPの出発（同じCODE内）。10分未満は赤。休める目安＝待機時間−そのTRIPの遅延平均（遅延時の平均分数。10分未満は赤、0以下は「休めない」）<br>
+          ・運行時間の区分：短い（30分未満）／普通（45分未満）／長い（60分未満）／非常に長い（60分以上）<br>
+          ・繁華街＝栄・名古屋駅・金山（栄は重く加点）。ラッシュ＝出発7:00〜9:00、特に混雑＝出発7:30〜8:30（出発時刻で数える）<br>
+          ・点数の材料と最大点：待機10分未満20／休める目安10分未満12／長い運行10／繁華街15／特に混雑12／ラッシュ6／混雑度の平均10／遅延の平均7／車椅子・ベビーカー等8（配分は仮の値）<br>
+          ・待機10分未満は休める目安10分未満にも含まれるため、短い待機は重く数える<br>
+          ・工事渋滞：「工事渋滞を含める」スイッチ（初期は切）。切のときは工事渋滞の遅延を遅延平均・休める目安から外す。入のときは含めたうえで工事渋滞の遅延回数を加点（最大10点・合計は100点まで）<br>
+          ・フェリーふ頭を含むTRIPがあるCODEは、運航日と非運航日の混雑・遅延を比べて表示<br>
+          ・TRIPごとのカードに、運行・待機時間・休める目安・遅延（遅延回数/記録数・平均分数）を表示。遅延は工事渋滞のスイッチに連動
+        </div>
+      </div>
       <div>
-        <div style="font-size:13px;font-weight:500;color:#2e7d32;margin-bottom:6px">担当状況タブ</div>
-        <div style="font-size:12px;color:#1b3a1e;line-height:1.8">
+        <div style="font-size:15px;font-weight:500;color:#2e7d32;margin-bottom:6px">担当状況タブ</div>
+        <div style="font-size:14px;color:#1b3a1e;line-height:1.8">
           ・サブタブ構成：「担当回数 TOP20」と「全担当TRIP」の2つ<br>
           ・TOP20：担当回数の多いTRIP上位20件を表示、1〜3位は金・銀・銅で色分け<br>
           ・全担当TRIP：担当実績のある全TRIPを回数多い順に表示<br>
@@ -333,6 +412,8 @@ RECS_DOC.onSnapshot(snap => {
           </select>
         </div>
       </div>
+      <div class="cause-box" id="i-cause-box"><div class="cause-ttl">遅延の原因（当てはまるものを選択）</div><div class="cause-row" id="i-causes"></div></div>
+      <div class="ferry-box" id="i-ferry-box"><label><input type="checkbox" id="i-ferry"/>フェリー運航日</label></div>
       <div class="field">
         <label>備考</label>
         <textarea id="i-note" placeholder="自由入力、または下の候補から選択"></textarea>
@@ -391,6 +472,8 @@ RECS_DOC.onSnapshot(snap => {
       </div>
       <div id="e-dmin-note" class="manual-note" style="display:none">※リストにない場合は直接入力</div>
     </div>
+    <div class="cause-box" id="e-cause-box"><div class="cause-ttl">遅延の原因（当てはまるものを選択）</div><div class="cause-row" id="e-causes"></div></div>
+    <div class="ferry-box" id="e-ferry-box"><label><input type="checkbox" id="e-ferry"/>フェリー運航日</label></div>
     <div class="field"><label>備考</label><textarea id="e-note" style="min-height:56px"></textarea></div>
     <div style="display:flex;gap:8px;margin-top:4px">
       <button class="btn btn-p" onclick="saveEdit()" style="flex:1">更新する</button>
@@ -404,7 +487,7 @@ RECS_DOC.onSnapshot(snap => {
   <div class="master-modal">
     <div class="modal-ttl">CODEマスタ編集<span id="unsaved-indicator" class="unsaved-dot" style="display:none"></span></div>
 
-    <div style="font-size:12px;color:#888;margin-bottom:10px">CODEを選択してTRIPを編集、または新しいCODEを追加できます。</div>
+    <div style="font-size:14px;color:#888;margin-bottom:10px">CODEを選択してTRIPを編集、または新しいCODEを追加できます。</div>
 
     <!-- CODE追加 -->
     <div class="kb-add-row">
@@ -413,7 +496,7 @@ RECS_DOC.onSnapshot(snap => {
         <option value="doy">土曜</option>
         <option value="nichi">日祝</option>
       </select>
-      <input type="text" id="m-add-kb" placeholder="CODE（3桁）" maxlength="3" style="width:140px;padding:6px 8px;border:0.5px solid #ccc;border-radius:8px;font-size:13px"/>
+      <input type="text" id="m-add-kb" placeholder="CODE（3桁）" maxlength="3" style="width:140px;padding:6px 8px;border:0.5px solid #ccc;border-radius:8px;font-size:15px"/>
       <button class="btn btn-p add-route-btn" onclick="addKoban()">＋ CODE追加</button>
     </div>
 
@@ -436,7 +519,7 @@ RECS_DOC.onSnapshot(snap => {
     </div>
 
     <div class="master-actions">
-      <button class="btn btn-warn" onclick="resetMaster()" style="margin-right:auto;font-size:12px">初期データに戻す</button>
+      <button class="btn btn-warn" onclick="resetMaster()" style="margin-right:auto;font-size:14px">初期データに戻す</button>
       <button class="btn" onclick="closeMaster()">閉じる</button>
       <button class="btn btn-p" onclick="saveMaster()">保存する</button>
     </div>
@@ -491,9 +574,9 @@ function renderKbList(){
     const n=parseInt(k),label=n>=401?'土曜':n>=201?'日祝':'平日';
     const cls=n>=401?'doy':n>=201?'nichi':'hira';
     return`<div class="kb-item${k===selectedKb?' selected':''}" onclick="selectKb('${k}')">
-      <span class="ktype ${cls}" style="font-size:10px">${label}</span>
+      <span class="ktype ${cls}" style="font-size:12px">${label}</span>
       <span style="font-weight:500">${k}</span>
-      <span style="color:#888;font-size:11px">${KOBAN[k].length} TRIPs</span>
+      <span style="color:#888;font-size:13px">${KOBAN[k].length} TRIPs</span>
     </div>`;
   }).join('');
 }
@@ -616,7 +699,7 @@ function init(){
   // Firestoreからも読み込み（最新データで上書き）
   if(window._fbLoad){
     window._fbLoad().then(remote=>{
-      if(remote.recs){recs=remote.recs;try{localStorage.setItem(RECS_KEY,JSON.stringify(recs));}catch(e){}renderHist();renderTantou();}
+      if(remote.recs){recs=remote.recs;try{localStorage.setItem(RECS_KEY,JSON.stringify(recs));}catch(e){}renderHist();renderTantou();if(document.getElementById('sec-ana').classList.contains('active'))renderAna();}
       if(remote.memos){kobanMemos=remote.memos;try{localStorage.setItem(MEMOS_KEY,JSON.stringify(kobanMemos));}catch(e){}}
       if(remote.koban){KOBAN=remote.koban;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(KOBAN));}catch(e){}filterKoban();}
       showToast('クラウド同期完了');
@@ -627,6 +710,7 @@ function init(){
     recs = remote;
     try{localStorage.setItem(RECS_KEY,JSON.stringify(recs));}catch(e){}
     renderHist();
+    if(document.getElementById('sec-ana').classList.contains('active'))renderAna();
   };
 }
 
@@ -657,8 +741,9 @@ function showRouteInfo(){
   box.style.display='block';
   box.innerHTML=`<span style="color:#888">TRIP情報：</span><span style="font-weight:500">${r.dep_time}</span> 発　${r.dep} <span style="color:#888">→</span> ${r.arr}　<span style="color:#888">着 ${r.arr_time}</span>`;
   renderNoteChips(rid);
+  updateFerryVis();
 }
-function hideNoteChips(){document.getElementById('note-chips-wrap').style.display='none';document.getElementById('note-chips-preset-only').style.display='flex';}
+function hideNoteChips(){document.getElementById('note-chips-wrap').style.display='none';document.getElementById('note-chips-preset-only').style.display='flex';updateFerryVis();}
 function renderPresetChips(){document.getElementById('note-chips-preset-only').innerHTML=PRESET.map(n=>`<span class="chip" onclick="document.getElementById('i-note').value='${n.replace(/'/g,"\\'")}';">${n}</span>`).join('');document.getElementById('note-chips-preset-only').style.display='flex';}
 function renderNoteChips(rid){
   const past=[...new Set(recs.filter(r=>r.route===rid).map(r=>r.note).filter(Boolean))];
@@ -672,7 +757,7 @@ function renderNoteChips(rid){
 
 // ─── 遅延 ───
 function buildDminSel(el,opts){el.innerHTML='<option value="">分数を選択</option>';opts.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=`${Math.abs(v)}分`;el.appendChild(o);});const om=document.createElement('option');om.value=MANUAL_VAL;om.textContent='その他（手入力）';el.appendChild(om);}
-function showDelayInputs(p,dtype){const s=document.getElementById(`${p}-dmin-sel`),m=document.getElementById(`${p}-dmin-manual`),u=document.getElementById(`${p}-dmin-unit`),n=document.getElementById(`${p}-dmin-note`);if(dtype==='なし'){s.style.display='none';m.style.display='none';u.style.display='none';n.style.display='none';return;}buildDminSel(s,dtype==='早着'?HAYACHAKU_OPTS:CHIEN_OPTS);s.style.display='inline-block';m.style.display='none';u.style.display='inline';n.style.display='block';}
+function showDelayInputs(p,dtype){const cbx=document.getElementById(`${p}-cause-box`);if(cbx)cbx.style.display=dtype==='遅延'?'block':'none';const s=document.getElementById(`${p}-dmin-sel`),m=document.getElementById(`${p}-dmin-manual`),u=document.getElementById(`${p}-dmin-unit`),n=document.getElementById(`${p}-dmin-note`);if(dtype==='なし'){s.style.display='none';m.style.display='none';u.style.display='none';n.style.display='none';return;}buildDminSel(s,dtype==='早着'?HAYACHAKU_OPTS:CHIEN_OPTS);s.style.display='inline-block';m.style.display='none';u.style.display='inline';n.style.display='block';}
 function onDtypeChange(){showDelayInputs('i',document.getElementById('i-dtype').value);document.getElementById('i-dmin-manual').value='';}
 function onDminSelChange(){const v=document.getElementById('i-dmin-sel').value,m=document.getElementById('i-dmin-manual');if(v===MANUAL_VAL){m.style.display='inline-block';m.focus();}else{m.style.display='none';m.value='';}}
 function onEdtypeChange(){showDelayInputs('e',document.getElementById('e-dtype').value);document.getElementById('e-dmin-manual').value='';}
@@ -680,30 +765,46 @@ function onEdminSelChange(){const v=document.getElementById('e-dmin-sel').value,
 function getDelayVal(p){const dtype=document.getElementById(`${p}-dtype`).value;if(dtype==='なし')return'なし';const sv=document.getElementById(`${p}-dmin-sel`).value,mv=document.getElementById(`${p}-dmin-manual`).value;const min=sv===MANUAL_VAL||sv===''?parseInt(mv||0):parseInt(sv);return`${dtype} ${Math.abs(min)}分`;}
 function setDelayFields(p,d){if(!d||d==='なし'){document.getElementById(`${p}-dtype`).value='なし';showDelayInputs(p,'なし');return;}const pts=d.split(' '),dtype=pts[0],ma=pts[1]?parseInt(pts[1]):0;document.getElementById(`${p}-dtype`).value=dtype;showDelayInputs(p,dtype);const opts=dtype==='早着'?HAYACHAKU_OPTS:CHIEN_OPTS,sel=document.getElementById(`${p}-dmin-sel`),signed=dtype==='早着'?-ma:ma;if(opts.includes(signed)){sel.value=String(signed);document.getElementById(`${p}-dmin-manual`).style.display='none';}else{sel.value=MANUAL_VAL;const m=document.getElementById(`${p}-dmin-manual`);m.style.display='inline-block';m.value=ma;}}
 
+
+// ─── 遅延の原因・フェリー運航日 ───
+const CAUSES=['工事渋滞','車椅子','ベビーカー','多客乗降','高齢者の乗降'];
+const CAUSE_WC=['車椅子','ベビーカー','多客乗降','高齢者の乗降'];
+const FERRY_PLACE='フェリーふ頭';
+function buildCauses(){['i','e'].forEach(p=>{const el=document.getElementById(`${p}-causes`);if(el)el.innerHTML=CAUSES.map(c=>`<label><input type="checkbox" value="${c}"/>${c}</label>`).join('');});}
+function getCauses(p){return[...document.querySelectorAll(`#${p}-causes input:checked`)].map(x=>x.value);}
+function setCauses(p,arr){document.querySelectorAll(`#${p}-causes input`).forEach(x=>{x.checked=(arr||[]).includes(x.value);});}
+function tripHasFerry(rid){const r=routeInfo(rid);return !!r&&(r.dep===FERRY_PLACE||r.arr===FERRY_PLACE);}
+function updateFerryVis(){const box=document.getElementById('i-ferry-box');if(!box)return;const rid=document.getElementById('i-route').value;const on=!!rid&&tripHasFerry(rid);box.style.display=on?'block':'none';if(!on)document.getElementById('i-ferry').checked=false;}
+buildCauses();
+
 // ─── 記録 ───
 function showToast(msg,ok=true){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(ok?'ok':'err');t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
 function routeInfo(rid){for(const k of Object.keys(KOBAN)){const r=KOBAN[k].find(x=>x.id===rid);if(r)return r;}return null;}
 function crowdAvg(vals){const nums=vals.map(v=>parseInt(v)).filter(v=>!isNaN(v));if(!nums.length)return null;return nums.reduce((a,b)=>a+b,0)/nums.length;}
 function crowdText(avg){if(avg===null)return'<span style="color:#aaa">—</span>';const idx=Math.min(5,Math.max(0,Math.round(avg)));return`<span class="crowd-txt" style="color:${CROWD_COLORS[idx]}">${avg.toFixed(1)}（${CROWD_LABELS[idx]}）</span>`;}
 function crowdLabel(v){return v!==''&&v!==undefined?`${v} ${CROWD_LABELS[parseInt(v)]||''}`:'—';}
-function delayBadge(d){if(!d||d==='なし')return'<span style="color:#aaa">—</span>';if(d.startsWith('早着'))return`<span style="font-size:11px;color:#555">${d}</span>`;return`<span class="badge b-delay">${d}</span>`;}
+function delayBadge(d){if(!d||d==='なし')return'<span style="color:#aaa">—</span>';if(d.startsWith('早着'))return`<span style="font-size:13px;color:#555">${d}</span>`;return`<span class="badge b-delay">${d}</span>`;}
 
+function tripCard(o){
+  return `<div class="tcard${o.has?' has':''}"><div class="tc-h">${o.rank?`<span class="tc-rk" style="color:${o.rankColor||'#5d8a62'}">${o.rank}位</span>`:''}${o.head}${o.sub?`<small>${o.sub}</small>`:''}</div><div class="tc-s">${o.route}</div><div class="tc-g">${o.cells.map(c=>`<div><small>${c[0]}</small>${c[1]}</div>`).join('')}</div>${o.note?`<div class="tc-n">${o.note}</div>`:''}</div>`;
+}
+function noteCellHtml(notes,noteId){return notes.length?`<span class="chip" style="font-size:13px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:'';}
 function saveRec(){
   const date=document.getElementById('i-date').value,koban=document.getElementById('i-koban').value,route=document.getElementById('i-route').value;
   if(!date||!koban||!route){showToast('日付・CODE・TRIPは必須です',false);return;}
   if(recs.find(r=>r.date===date&&r.route===route)){showToast(`⚠ ${route}は${date}にすでに記録されています`,false);return;}
-  recs.push({id:Date.now(),date,koban,route,crowd:document.getElementById('i-crowd').value,wc:document.getElementById('i-wc').value,delay:getDelayVal('i'),note:document.getElementById('i-note').value});
+  recs.push({id:Date.now(),date,koban,route,crowd:document.getElementById('i-crowd').value,wc:document.getElementById('i-wc').value,delay:getDelayVal('i'),note:document.getElementById('i-note').value,causes:(document.getElementById('i-dtype').value==='遅延'?getCauses('i'):[]),ferry:document.getElementById('i-ferry').checked});
   saveRecs();showToast('保存しました');renderHist();
   document.getElementById('i-route').value='';document.getElementById('route-info-box').style.display='none';
   document.getElementById('i-crowd').value='';document.getElementById('i-wc').value='0';
-  document.getElementById('i-dtype').value='なし';showDelayInputs('i','なし');
+  document.getElementById('i-dtype').value='なし';showDelayInputs('i','なし');setCauses('i',[]);
   document.getElementById('i-note').value='';hideNoteChips();renderPresetChips();
 }
 function clearForm(){
   ['i-type','i-koban','i-route','i-crowd'].forEach(x=>document.getElementById(x).value='');
   document.getElementById('route-info-box').style.display='none';
   document.getElementById('i-wc').value='0';document.getElementById('i-dtype').value='なし';
-  showDelayInputs('i','なし');document.getElementById('i-note').value='';
+  showDelayInputs('i','なし');setCauses('i',[]);document.getElementById('i-note').value='';
   hideNoteChips();renderPresetChips();
 }
 function renderHist(){
@@ -713,7 +814,7 @@ function renderHist(){
   if(!tr.length){el.innerHTML='';return;}
   el.innerHTML=`<div class="hist-ttl">本日の入力履歴（${today}）</div>`+tr.map(r=>{
     const ri=routeInfo(r.route);
-    return`<div class="hist-row"><div class="hist-main"><span style="font-weight:500">${r.route}</span>${ri?`<span style="font-size:11px;color:#888;margin-left:5px">${ri.dep_time} ${ri.dep}→${ri.arr}</span>`:''}<div class="hist-sub">混雑:${crowdLabel(r.crowd)} ／ 遅延:${r.delay} ／ 車椅子:${r.wc}人${r.note?' ／ '+r.note:''}</div></div><div class="hist-btns"><button onclick="openEdit(${r.id})">編集</button><button class="del" onclick="delRec(${r.id})">削除</button></div></div>`;
+    return`<div class="hist-row"><div class="hist-main"><span style="font-weight:500">${r.route}</span>${ri?`<span style="font-size:13px;color:#888;margin-left:5px">${ri.dep_time} ${ri.dep}→${ri.arr}</span>`:''}<div class="hist-sub">混雑:${crowdLabel(r.crowd)} ／ 遅延:${r.delay} ／ 車椅子:${r.wc}人${r.note?' ／ '+r.note:''}${(r.causes&&r.causes.length)?' ／ 原因:'+r.causes.join('・'):''}${r.ferry?' ／ フェリー運航日':''}</div></div><div class="hist-btns"><button onclick="openEdit(${r.id})">編集</button><button class="del" onclick="delRec(${r.id})">削除</button></div></div>`;
   }).join('');
 }
 function delRec(id){if(!confirm('この記録を削除しますか？'))return;recs=recs.filter(r=>r.id!==id);saveRecs();renderHist();}
@@ -723,13 +824,15 @@ function openEdit(id){
   document.getElementById('e-id').value=id;document.getElementById('e-date').value=r.date;
   document.getElementById('e-route').value=ri?`${r.route} ${ri.dep_time} ${ri.dep}→${ri.arr}`:r.route;
   document.getElementById('e-crowd').value=r.crowd||'';document.getElementById('e-wc').value=r.wc||'0';
-  setDelayFields('e',r.delay);document.getElementById('e-note').value=r.note||'';
+  setDelayFields('e',r.delay);setCauses('e',r.causes||[]);
+  const fy=tripHasFerry(r.route);document.getElementById('e-ferry-box').style.display=fy?'block':'none';document.getElementById('e-ferry').checked=fy&&!!r.ferry;
+  document.getElementById('e-note').value=r.note||'';
   document.getElementById('edit-layer').style.display='block';
 }
 function closeEdit(){document.getElementById('edit-layer').style.display='none';}
 function saveEdit(){
   const id=parseInt(document.getElementById('e-id').value),idx=recs.findIndex(x=>x.id===id);if(idx<0)return;
-  recs[idx]={...recs[idx],date:document.getElementById('e-date').value,crowd:document.getElementById('e-crowd').value,wc:document.getElementById('e-wc').value,delay:getDelayVal('e'),note:document.getElementById('e-note').value};
+  recs[idx]={...recs[idx],date:document.getElementById('e-date').value,crowd:document.getElementById('e-crowd').value,wc:document.getElementById('e-wc').value,delay:getDelayVal('e'),note:document.getElementById('e-note').value,causes:(document.getElementById('e-dtype').value==='遅延'?getCauses('e'):[]),ferry:document.getElementById('e-ferry').checked};
   closeEdit();saveRecs();renderHist();showToast('更新しました');
 }
 
@@ -751,7 +854,7 @@ function toggleNotes(id){
 function doSearch(){
   const raw=document.getElementById('s-q').value.trim(),q=raw.replace(/^0+/,'').padStart(3,'0'),el=document.getElementById('s-res');
   if(!raw){el.innerHTML='';return;}
-  if(!KOBAN[q]){el.innerHTML=`<div style="text-align:center;padding:2rem;color:#aaa;font-size:14px">CODE ${q} は見つかりません</div>`;return;}
+  if(!KOBAN[q]){el.innerHTML=`<div style="text-align:center;padding:2rem;color:#aaa;font-size:16px">CODE ${q} は見つかりません</div>`;return;}
   const routes=KOBAN[q],matches=recs.filter(r=>r.koban===q);
   const delayCnt=matches.filter(r=>r.delay&&r.delay!=='なし'&&r.delay.startsWith('遅延')).length;
   const memo=kobanMemos[q]||'';
@@ -759,27 +862,24 @@ function doSearch(){
   const allWcAvg=wcAvg(matches);
   const allDelayAvg=delayAvg(matches);
 
-  let html=`<div class="card"><div style="display:flex;align-items:center;margin-bottom:12px"><span style="font-size:18px;font-weight:500">CODE ${q}</span><span class="ktype ${kTypeClass(q)}">${kTypeLabel(q)}</span><span style="margin-left:auto;font-size:12px;color:#888">${routes.length} TRIPs</span></div>
-  <div class="koban-feature"><div class="koban-feature-ttl">CODEの特徴</div><textarea id="memo-${q}" placeholder="このCODEの特徴・申し送り事項などを入力">${memo}</textarea><div style="display:flex;gap:8px;margin-top:6px;align-items:center"><button class="btn btn-p" style="font-size:12px;padding:5px 12px" onclick="saveMemo('${q}')">保存</button><span id="memo-saved-${q}" class="memo-saved-msg">保存しました</span></div></div>
+  let html=`<div class="card"><div style="display:flex;align-items:center;margin-bottom:12px"><span style="font-size:20px;font-weight:500">CODE ${q}</span><span class="ktype ${kTypeClass(q)}">${kTypeLabel(q)}</span><span style="margin-left:auto;font-size:14px;color:#888">${routes.length} TRIPs</span></div>
+  <div class="koban-feature"><div class="koban-feature-ttl">CODEの特徴</div><textarea id="memo-${q}" placeholder="このCODEの特徴・申し送り事項などを入力">${memo}</textarea><div style="display:flex;gap:8px;margin-top:6px;align-items:center"><button class="btn btn-p" style="font-size:14px;padding:5px 12px" onclick="saveMemo('${q}')">保存</button><span id="memo-saved-${q}" class="memo-saved-msg">保存しました</span></div></div>
   <div class="stat-g"><div class="stat"><div class="stat-v">${delayCnt}</div><div class="stat-l">遅延あり回数</div></div><div class="stat"><div class="stat-v">${allWcAvg!==null?allWcAvg.toFixed(1)+'人':'—'}</div><div class="stat-l">車椅子平均人数</div></div></div>`;
 
-  if(allAvg!==null)html+=`<div style="margin-bottom:12px;padding:8px 12px;background:#f1f8f1;border-radius:8px;font-size:13px;border:0.5px solid #c8e6c9"><span style="color:#5d8a62">CODE全体の平均混雑度：</span>${crowdText(allAvg)}${allDelayAvg!==null?`　<span style="color:#5d8a62">遅延平均：</span><span style="color:#c62828">${allDelayAvg.toFixed(1)}分</span>`:''}</div>`;
+  if(allAvg!==null)html+=`<div style="margin-bottom:12px;padding:8px 12px;background:#f1f8f1;border-radius:8px;font-size:15px;border:0.5px solid #c8e6c9"><span style="color:#5d8a62">CODE全体の平均混雑度：</span>${crowdText(allAvg)}${allDelayAvg!==null?`　<span style="color:#5d8a62">遅延平均：</span><span style="color:#c62828">${allDelayAvg.toFixed(1)}分</span>`:''}</div>`;
 
-  html+=`<div style="font-size:11px;color:#888;margin-bottom:6px">TRIP別状況</div><div style="overflow-x:auto"><table class="rtable"><tr><th style="width:66px">TRIP</th><th style="width:50px">発車</th><th style="width:110px">区間</th><th style="width:36px;text-align:center">担当</th><th style="width:110px">平均混雑度</th><th style="width:68px">遅延平均</th><th style="width:50px;text-align:center">車椅子平均</th><th>備考</th></tr>`;
-
+  html+=`<div style="font-size:13px;color:#888;margin-bottom:6px">TRIP別状況</div>`;
   routes.forEach(r=>{
     const rm=matches.filter(m=>m.route===r.id),cnt=rm.length;
     const avg=crowdAvg(rm.map(m=>m.crowd).filter(v=>v!==''&&v!==undefined));
-    const dAvg=delayAvg(rm);
-    const wAvg=wcAvg(rm);
+    const dAvg=delayAvg(rm),wAvg=wcAvg(rm);
     const notes=[...new Set(rm.map(m=>m.note).filter(Boolean))];
     const noteId='n'+r.id.replace(/\W/g,'');
-    const delayCell=dAvg!==null?`<span style="color:#c62828;font-size:11px">遅延 ${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
-    const wcCell=wAvg!==null?`<span style="font-size:11px">${wAvg.toFixed(1)}人</span>`:`<span style="color:#aaa">—</span>`;
-    const noteCell=notes.length?`<span class="chip" style="font-size:11px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:`<span style="color:#aaa">—</span>`;
-    html+=`<tr${cnt>0?' class="has-rec"':''}><td style="font-weight:${cnt>0?'500':'400'}">${r.id}</td><td style="color:#888;font-size:11px">${r.dep_time}</td><td style="font-size:11px">${r.dep}<span style="color:#888">→</span>${r.arr}</td><td style="text-align:center">${cnt>0?`<span style="font-weight:500">${cnt}</span>`:'—'}</td><td>${crowdText(avg)}</td><td>${delayCell}</td><td style="text-align:center">${wcCell}</td><td>${noteCell}</td></tr>`;
+    const delayCell=dAvg!==null?`<span style="color:#c62828">${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
+    const wcCell=wAvg!==null?`${wAvg.toFixed(1)}人`:`<span style="color:#aaa">—</span>`;
+    html+=tripCard({head:r.id,sub:`${r.dep_time}発`,route:`${r.dep}→${r.arr}`,has:cnt>0,cells:[['担当',cnt>0?`<b>${cnt}</b>回`:'—'],['平均混雑度',crowdText(avg)],['遅延平均',delayCell],['車椅子平均',wcCell]],note:noteCellHtml(notes,noteId)});
   });
-  html+=`</table></div></div>`;
+  html+=`</div>`;
   el.innerHTML=html;
 }
 function saveMemo(q){kobanMemos[q]=document.getElementById(`memo-${q}`).value;saveMemos();const s=document.getElementById(`memo-saved-${q}`);s.style.display='inline';setTimeout(()=>s.style.display='none',2000);}
@@ -795,61 +895,46 @@ function buildTantouRows(sorted,showRank){
     const notes=[...new Set(rm.map(m=>m.note).filter(Boolean))];
     const noteId='rk'+rid.replace(/\W/g,'');
     const rankColor=rankColors[i]||'#5d8a62';
-    const delayCell=dAvg!==null?`<span style="color:#c62828;font-size:11px">遅延 ${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
-    const wcCell=wAvg!==null?`<span style="font-size:11px">${wAvg.toFixed(1)}人</span>`:`<span style="color:#aaa">—</span>`;
-    const noteCell=notes.length?`<span class="chip" style="font-size:11px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:`<span style="color:#aaa">—</span>`;
+    const delayCell=dAvg!==null?`<span style="color:#c62828;font-size:13px">遅延 ${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
+    const wcCell=wAvg!==null?`<span style="font-size:13px">${wAvg.toFixed(1)}人</span>`:`<span style="color:#aaa">—</span>`;
+    const noteCell=notes.length?`<span class="chip" style="font-size:13px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:`<span style="color:#aaa">—</span>`;
     const rankCell=showRank?`<td style="text-align:center;font-weight:500;color:${rankColor}">${i+1}</td>`:'';
     const rankTh=showRank?`<th style="width:30px;text-align:center">順位</th>`:'';
-    rows+=`<tr${i%2===0?' class="has-rec"':''}>${rankCell}<td style="font-weight:500">${rid}</td><td style="font-size:11px;color:#888">${ri?ri.dep+'→'+ri.arr:'—'}</td><td style="text-align:center;font-weight:500;color:#2e7d32">${cnt}</td><td>${crowdText(avg)}</td><td>${delayCell}</td><td style="text-align:center">${wcCell}</td><td>${noteCell}</td></tr>`;
+    rows+=`<tr${i%2===0?' class="has-rec"':''}>${rankCell}<td style="font-weight:500">${rid}</td><td style="font-size:13px;color:#888">${ri?ri.dep+'→'+ri.arr:'—'}</td><td style="text-align:center;font-weight:500;color:#2e7d32">${cnt}</td><td>${crowdText(avg)}</td><td>${delayCell}</td><td style="text-align:center">${wcCell}</td><td>${noteCell}</td></tr>`;
   });
   return rows;
 }
+function tantouCard(rid,cnt,rank,color,has,prefix){
+  const rm=recs.filter(r=>r.route===rid),ri=routeInfo(rid);
+  const avg=crowdAvg(rm.map(m=>m.crowd).filter(v=>v!==''&&v!==undefined));
+  const dAvg=delayAvg(rm),wAvg=wcAvg(rm);
+  const notes=[...new Set(rm.map(m=>m.note).filter(Boolean))];
+  const noteId=prefix+rid.replace(/\W/g,'');
+  const delayCell=dAvg!==null?`<span style="color:#c62828">${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
+  const wcCell=wAvg!==null?`${wAvg.toFixed(1)}人`:`<span style="color:#aaa">—</span>`;
+  return tripCard({rank,rankColor:color,head:rid,sub:ri?`${ri.dep_time}発`:'',route:ri?`${ri.dep}→${ri.arr}`:'—',has,cells:[['担当回数',`<b style="color:#2e7d32">${cnt}</b>回`],['平均混雑度',crowdText(avg)],['遅延平均',delayCell],['車椅子平均',wcCell]],note:noteCellHtml(notes,noteId)});
+}
 function renderTantou(){
   const el=document.getElementById('tant-box');if(!el)return;
-  if(!recs.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:#aaa;font-size:14px">記録がありません</div>';return;}
+  if(!recs.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:#aaa;font-size:16px">記録がありません</div>';return;}
   const tripCount={};
   recs.forEach(r=>{tripCount[r.route]=(tripCount[r.route]||0)+1;});
   const sorted=Object.entries(tripCount).sort((a,b)=>b[1]-a[1]).slice(0,20);
-  let html=`<div class="card"><div style="font-size:14px;font-weight:500;color:#2e7d32;margin-bottom:4px">担当状況</div><div style="font-size:12px;color:#7aab80;margin-bottom:10px">担当回数の多いTRIP・上位20件</div><div style="overflow-x:auto"><table class="rtable"><tr><th style="width:30px;text-align:center">順位</th><th style="width:66px">TRIP</th><th style="width:110px">区間</th><th style="width:36px;text-align:center">担当回数</th><th style="width:110px">平均混雑度</th><th style="width:80px">遅延平均</th><th style="width:60px;text-align:center">車椅子平均</th><th>備考</th></tr>`;
   const rankColors=['#c8960a','#888','#a0522d'];
-  sorted.forEach(([rid,cnt],i)=>{
-    const rm=recs.filter(r=>r.route===rid);
-    const ri=routeInfo(rid);
-    const avg=crowdAvg(rm.map(m=>m.crowd).filter(v=>v!==''&&v!==undefined));
-    const dAvg=delayAvg(rm);
-    const wAvg=wcAvg(rm);
-    const notes=[...new Set(rm.map(m=>m.note).filter(Boolean))];
-    const noteId='rk'+rid.replace(/\W/g,'');
-    const rankColor=rankColors[i]||'#5d8a62';
-    const delayCell=dAvg!==null?`<span style="color:#c62828;font-size:11px">遅延 ${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
-    const wcCell=wAvg!==null?`<span style="font-size:11px">${wAvg.toFixed(1)}人</span>`:`<span style="color:#aaa">—</span>`;
-    const noteCell=notes.length?`<span class="chip" style="font-size:11px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:`<span style="color:#aaa">—</span>`;
-    html+=`<tr${i%2===0?' class="has-rec"':''}><td style="text-align:center;font-weight:500;color:${rankColor}">${i+1}</td><td style="font-weight:500">${rid}</td><td style="font-size:11px;color:#888">${ri?ri.dep+'→'+ri.arr:'—'}</td><td style="text-align:center;font-weight:500;color:#2e7d32">${cnt}</td><td>${crowdText(avg)}</td><td>${delayCell}</td><td style="text-align:center">${wcCell}</td><td>${noteCell}</td></tr>`;
-  });
-  html+=`</table></div></div>`;
+  let html=`<div class="card"><div style="font-size:16px;font-weight:500;color:#2e7d32;margin-bottom:4px">担当状況</div><div style="font-size:14px;color:#7aab80;margin-bottom:10px">担当回数の多いTRIP・上位20件</div>`;
+  sorted.forEach(([rid,cnt],i)=>{html+=tantouCard(rid,cnt,i+1,rankColors[i]||'#5d8a62',i%2===0,'rk');});
+  html+=`</div>`;
   el.innerHTML=html;
 }
 function renderTantouAll(){
   const el=document.getElementById('tant-all-box');if(!el)return;
-  if(!recs.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:#aaa;font-size:14px">記録がありません</div>';return;}
+  if(!recs.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:#aaa;font-size:16px">記録がありません</div>';return;}
   const tripCount={};
   recs.forEach(r=>{tripCount[r.route]=(tripCount[r.route]||0)+1;});
   const sorted=Object.entries(tripCount).sort((a,b)=>b[1]-a[1]);
-  let html=`<div class="card"><div style="font-size:14px;font-weight:500;color:#2e7d32;margin-bottom:4px">全担当TRIP</div><div style="font-size:12px;color:#7aab80;margin-bottom:10px">担当実績のある全TRIP（${sorted.length}件）・回数多い順</div><div style="overflow-x:auto"><table class="rtable"><tr><th style="width:66px">TRIP</th><th style="width:110px">区間</th><th style="width:36px;text-align:center">担当回数</th><th style="width:110px">平均混雑度</th><th style="width:80px">遅延平均</th><th style="width:60px;text-align:center">車椅子平均</th><th>備考</th></tr>`;
-  sorted.forEach(([rid,cnt],i)=>{
-    const rm=recs.filter(r=>r.route===rid);
-    const ri=routeInfo(rid);
-    const avg=crowdAvg(rm.map(m=>m.crowd).filter(v=>v!==''&&v!==undefined));
-    const dAvg=delayAvg(rm);
-    const wAvg=wcAvg(rm);
-    const notes=[...new Set(rm.map(m=>m.note).filter(Boolean))];
-    const noteId='all'+rid.replace(/\W/g,'');
-    const delayCell=dAvg!==null?`<span style="color:#c62828;font-size:11px">遅延 ${dAvg.toFixed(1)}分</span>`:`<span style="color:#aaa">—</span>`;
-    const wcCell=wAvg!==null?`<span style="font-size:11px">${wAvg.toFixed(1)}人</span>`:`<span style="color:#aaa">—</span>`;
-    const noteCell=notes.length?`<span class="chip" style="font-size:11px;padding:2px 8px;cursor:pointer" onclick="toggleNotes('${noteId}')">備考 ${notes.length}件</span><div id="notes-${noteId}" class="chips" style="margin-top:4px;display:none">${notes.map(n=>`<span class="chip-static">${n}</span>`).join('')}</div>`:`<span style="color:#aaa">—</span>`;
-    html+=`<tr${i%2===0?' class="has-rec"':''}><td style="font-weight:500">${rid}</td><td style="font-size:11px;color:#888">${ri?ri.dep+'→'+ri.arr:'—'}</td><td style="text-align:center;font-weight:500;color:#2e7d32">${cnt}</td><td>${crowdText(avg)}</td><td>${delayCell}</td><td style="text-align:center">${wcCell}</td><td>${noteCell}</td></tr>`;
-  });
-  html+=`</table></div></div>`;
+  let html=`<div class="card"><div style="font-size:16px;font-weight:500;color:#2e7d32;margin-bottom:4px">全担当TRIP</div><div style="font-size:14px;color:#7aab80;margin-bottom:10px">担当実績のある全TRIP（${sorted.length}件）・回数多い順</div>`;
+  sorted.forEach(([rid,cnt],i)=>{html+=tantouCard(rid,cnt,0,'',i%2===0,'all');});
+  html+=`</div>`;
   el.innerHTML=html;
 }
 function swSubTant(name){
@@ -868,7 +953,158 @@ function swSubTant(name){
     renderTantouAll();
   }
 }
-function swTab(name,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById('sec-'+name).classList.add('active');if(name==='inp')renderHist();if(name==='tant'){renderTantou();swSubTant('top20');}}
+// ─── 分析（CODEのハード度）───
+const AN_CFG={
+  wait10:{label:'待機10分未満',per:4,max:20},
+  rest10:{label:'休める目安10分未満',per:3,max:12},
+  special:{label:'特に混雑（7:30〜8:30）',per:4,max:12},
+  hanka:{label:'繁華街',max:15},
+  long:{label:'長い運行（45分以上）',max:10},
+  rush:{label:'ラッシュ（7:00〜9:00）',per:2,max:6},
+  crowd:{label:'混雑度の平均',max:10},
+  delay:{label:'遅延の平均',max:7},
+  wc:{label:'車椅子・ベビーカー等',per:1,max:8},
+  cons:{label:'工事渋滞の遅延',per:1,max:10}
+};
+const AN_ORDER=['wait10','rest10','special','hanka','long','rush','crowd','delay','wc'];
+const HANKA=['栄','名古屋駅','金山'];
+const JUDGE_HARD=60,JUDGE_MID=30;
+let anaType='hira',anaCons=false,anaAll=false,anaDetail=null,anaQ='';
+
+function tm(s){const p=(s||'').split(':');return parseInt(p[0])*60+parseInt(p[1]);}
+function isCons(r){return !!(r.causes&&r.causes.includes('工事渋滞'));}
+function delMin(r){if(!r.delay||!r.delay.startsWith('遅延'))return null;const m=r.delay.match(/(\d+)分/);return m?parseInt(m[1]):null;}
+function delayList(rs,cons){return rs.filter(r=>cons||!isCons(r)).map(delMin).filter(v=>v!==null);}
+function avgOf(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
+function durBand(d){return d<30?'短い':d<45?'普通':d<60?'長い':'非常に長い';}
+
+function anaTrips(code,cons){
+  const routes=(KOBAN[code]||[]).filter(r=>r.dep_time&&r.arr_time).slice().sort((a,b)=>tm(a.dep_time)-tm(b.dep_time));
+  return routes.map((r,i)=>{
+    let dur=tm(r.arr_time)-tm(r.dep_time);if(dur<0)dur+=1440;
+    const nx=routes[i+1];let wait=null;
+    if(nx){wait=tm(nx.dep_time)-tm(r.arr_time);if(wait<0)wait=wait<-720?wait+1440:null;}
+    const rsT=recs.filter(x=>x.route===r.id);const dAvg=avgOf(delayList(rsT,cons));
+    const rest=wait===null?null:wait-(dAvg||0);
+    const dm=tm(r.dep_time);
+    const zone=(dm>=450&&dm<510)?'special':((dm>=420&&dm<450)||(dm>=510&&dm<540))?'rush':'';
+    const hk=HANKA.includes(r.dep)||HANKA.includes(r.arr);
+    const sk=r.dep==='栄'||r.arr==='栄';
+    return {r,dur,band:durBand(dur),wait,dAvg,rest,zone,hk,sk,n:rsT.length,nd:rsT.filter(x=>delMin(x)!==null&&(cons||!isCons(x))).length};
+  });
+}
+
+function anaScore(code,cons){
+  const tr=anaTrips(code,cons),cr=recs.filter(r=>r.koban===code);
+  const n={wait10:0,rest10:0,long:0,hanka:0,sakae:0,special:0,rush:0};
+  let longPts=0,hkPts=0;
+  tr.forEach(t=>{
+    if(t.wait!==null&&t.wait<10)n.wait10++;
+    if(t.rest!==null&&t.rest<10)n.rest10++;
+    if(t.band==='長い'){n.long++;longPts+=2;}else if(t.band==='非常に長い'){n.long++;longPts+=3;}
+    if(t.hk){n.hanka++;if(t.sk){n.sakae++;hkPts+=3;}else hkPts+=2;}
+    if(t.zone==='special')n.special++;else if(t.zone==='rush')n.rush++;
+  });
+  const crowdA=crowdAvg(cr.map(r=>r.crowd).filter(v=>v!==''&&v!==undefined));
+  const dA=avgOf(delayList(cr,cons));
+  const wcN=cr.filter(r=>parseInt(r.wc||0)>0||(r.delay&&r.delay.startsWith('遅延')&&(r.causes||[]).some(c=>CAUSE_WC.includes(c)))).length;
+  const consAll=cr.filter(r=>isCons(r)&&delMin(r)!==null);
+  const mk=(k,text,pts,why)=>({k,label:AN_CFG[k].label,text,pts:Math.min(AN_CFG[k].max,Math.round(pts)),max:AN_CFG[k].max,why});
+  const items=[
+    mk('wait10',`${n.wait10}回`,n.wait10*AN_CFG.wait10.per,`待機10分未満${n.wait10}回`),
+    mk('rest10',`${n.rest10}回`,n.rest10*AN_CFG.rest10.per,`休める目安10分未満${n.rest10}回`),
+    mk('special',`${n.special}本`,n.special*AN_CFG.special.per,`特に混雑${n.special}本`),
+    mk('hanka',n.hanka?`${n.hanka}本${n.sakae?'（栄'+n.sakae+'本）':''}`:'0本',hkPts,n.sakae?`栄${n.sakae}本`:`繁華街${n.hanka}本`),
+    mk('long',`${n.long}本`,longPts,`長い運行${n.long}本`),
+    mk('rush',`${n.rush}本`,n.rush*AN_CFG.rush.per,`ラッシュ${n.rush}本`),
+    mk('crowd',crowdA===null?'記録なし':crowdA.toFixed(1),crowdA===null?0:crowdA*2,`混雑度${crowdA===null?'':crowdA.toFixed(1)}`),
+    mk('delay',dA===null?'記録なし':dA.toFixed(1)+'分',dA===null?0:dA,`遅延平均${dA===null?'':dA.toFixed(1)}分`),
+    mk('wc',`${wcN}回`,wcN*AN_CFG.wc.per,`車椅子・乗降の要因${wcN}回`)
+  ];
+  if(cons)items.push(mk('cons',`${consAll.length}回`,consAll.length*AN_CFG.cons.per,`工事渋滞${consAll.length}回`));
+  const score=Math.min(100,items.reduce((a,b)=>a+b.pts,0));
+  const judge=score>=JUDGE_HARD?{t:'ハード',c:'h'}:score>=JUDGE_MID?{t:'ふつう',c:'m'}:{t:'楽',c:'e'};
+  const reasons=items.filter(i=>i.pts>0).sort((a,b)=>b.pts-a.pts).slice(0,3).map(i=>i.why);
+  return {score,judge,items,reasons,trips:tr,consCount:consAll.length,consMonth:consAll.filter(r=>(r.date||'').startsWith(anaMonth())).length};
+}
+function anaMonth(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+
+function anaRank(type,cons){
+  const codes=Object.keys(KOBAN).filter(k=>KOBAN[k]&&KOBAN[k].length&&kTypeClass(k)===type);
+  const rows=codes.map(c=>Object.assign({code:c},anaScore(c,cons)));
+  rows.sort((a,b)=>b.score-a.score||a.code.localeCompare(b.code));
+  return rows;
+}
+
+function anaRowHtml(r,rank,diff){
+  return `<div class="a-row" onclick="anaOpen('${r.code}')"><span class="a-rk">${rank}</span><span class="a-cd">${r.code}</span><span class="a-pt"><b>${r.score}</b><span>点</span>${diff>0?`<span class="up">+${diff}</span>`:''}</span><span class="a-bd a-${r.judge.c}">${r.judge.t}</span><span class="a-why">${r.reasons[0]||'目立つ要因なし'}${r.reasons[1]?'<span class="a-r2">・'+r.reasons[1]+'</span>':''}</span></div>`;
+}
+
+function renderAna(){
+  const el=document.getElementById('ana-box');if(!el)return;
+  if(anaDetail){renderAnaDetail(el);return;}
+  const seg=[['hira','平日'],['doy','土曜'],['nichi','日祝']].map(([k,l])=>`<button class="${anaType===k?'on':''}" onclick="anaSetType('${k}')">${l}</button>`).join('');
+  el.innerHTML=`<div class="a-seg">${seg}</div>
+  <div class="a-srch"><input type="text" id="a-q" placeholder="CODE番号で検索（例 015）" maxlength="3" value="${anaQ}" oninput="anaSearch(this.value)"/></div>
+  <div class="a-sw${anaCons?' on':''}" onclick="anaToggleCons()"><span class="a-tg"><i></i></span><span style="font-size:15px">工事渋滞を含める</span><span style="font-size:13px;color:${anaCons?'#854F0B':'#5d8a62'};margin-left:auto">${anaCons?'入：工事中のきつさ':'切：本来のハードさ'}</span></div>
+  <div id="a-list"></div>`;
+  renderAnaList();
+}
+function anaSetType(k){anaType=k;anaAll=false;anaQ='';renderAna();}
+function anaToggleCons(){anaCons=!anaCons;renderAna();}
+function anaToggleAll(){anaAll=!anaAll;renderAnaList();}
+function anaSearch(v){anaQ=v;renderAnaList();}
+function anaOpen(code){anaDetail=code;renderAna();window.scrollTo(0,0);}
+function anaBack(){anaDetail=null;renderAna();}
+
+function renderAnaList(){
+  const box=document.getElementById('a-list');if(!box)return;
+  const raw=anaQ.trim();
+  if(raw){
+    const q=raw.replace(/^0+/,'').padStart(3,'0');
+    if(!KOBAN[q]||!KOBAN[q].length){box.innerHTML=`<div style="text-align:center;padding:1.5rem;color:#aaa;font-size:16px">CODE ${q} は見つかりません</div>`;return;}
+    const t=kTypeClass(q),rows=anaRank(t,anaCons),idx=rows.findIndex(r=>r.code===q);
+    const off=anaCons?anaScore(q,false).score:null;
+    box.innerHTML=`<div style="font-size:13px;color:#7aab80;margin-bottom:4px">${kTypeLabel(q)}の中の順位</div>`+anaRowHtml(rows[idx],idx+1,anaCons?rows[idx].score-off:0);
+    return;
+  }
+  const rows=anaRank(anaType,anaCons);
+  if(!rows.length){box.innerHTML='<div style="text-align:center;padding:1.5rem;color:#aaa;font-size:16px">CODEがありません</div>';return;}
+  const off=anaCons?Object.fromEntries(anaRank(anaType,false).map(r=>[r.code,r.score])):null;
+  const show=anaAll?rows:rows.slice(0,10);
+  let html=show.map((r,i)=>anaRowHtml(r,i+1,anaCons?r.score-off[r.code]:0)).join('');
+  if(rows.length>10)html+=`<button class="btn a-more" onclick="anaToggleAll()">${anaAll?'10位までに戻す':`全部見る（${rows.length}件）`}</button>`;
+  html+=`<div style="font-size:12px;color:#7aab80;margin-top:6px">行をタップすると詳細が開きます。点数が高いほどハードです。</div>`;
+  box.innerHTML=html;
+}
+
+function waitCell(w){if(w===null)return'<span style="color:#aaa">—</span>';return w<10?`<span class="a-red">${w}分</span>`:`${w}分`;}
+function restCell(v){if(v===null)return'<span style="color:#aaa">—</span>';if(v<=0)return'<span class="a-red">休めない</span>';const m=Math.round(v);return m<10?`<span class="a-red">${m}分</span>`:`${m}分`;}
+
+function renderAnaDetail(el){
+  const code=anaDetail,s=anaScore(code,anaCons),rows=anaRank(kTypeClass(code),anaCons),rank=rows.findIndex(r=>r.code===code)+1;
+  const items=s.items.map(i=>`<tr><td>${i.label}</td><td>${i.text}</td><td>${i.pts}</td><td style="width:70px"><div class="a-bar"><i style="width:${Math.round(i.pts/i.max*100)}%"></i></div></td></tr>`).join('');
+  const tr=s.trips.map(t=>{
+    const dtxt=t.n===0?'<span style="color:#aaa">記録なし</span>':`<b>${t.nd}/${t.n}回</b>${t.dAvg!==null?'<span class="dl-sep">・</span><span class="dl-a">平均'+t.dAvg.toFixed(1)+'分</span>':''}`;
+    const tags=(t.hk?`<span class="a-tag">${t.sk?'栄':'繁華街'}</span>`:'')+(t.zone==='special'?'<span class="a-tag sp">特に混雑</span>':t.zone==='rush'?'<span class="a-tag">ラッシュ</span>':'');
+    return tripCard({head:t.r.id,sub:`${t.r.dep_time}発`,route:`${t.r.dep}→${t.r.arr}${tags}`,has:false,cells:[['運行',`<b>${t.dur}分</b> <span style="font-size:12px;color:#7aab80">${t.band}</span>`],['待機時間',waitCell(t.wait)],['休める目安',restCell(t.rest)],['遅延',dtxt]]});
+  }).join('');
+  const cr=recs.filter(r=>r.koban===code),fr=cr.filter(r=>tripHasFerry(r.route));
+  let ferry='';
+  if(s.trips.some(t=>t.r.dep===FERRY_PLACE||t.r.arr===FERRY_PLACE)){
+    const g=(on)=>{const a=fr.filter(r=>!!r.ferry===on),c=crowdAvg(a.map(r=>r.crowd).filter(v=>v!==''&&v!==undefined)),d=avgOf(delayList(a,anaCons));return `<div style="background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:8px;padding:8px;font-size:14px"><div style="font-size:13px;color:#185FA5;margin-bottom:3px">${on?'運航日':'非運航日'}（${a.length}件）</div>${a.length?`混雑 ${c===null?'—':c.toFixed(1)}<br>遅延平均 ${d===null?'—':d.toFixed(1)+'分'}`:'記録なし'}</div>`;};
+    ferry=`<div class="card"><div style="font-size:13px;color:#5d8a62;margin-bottom:6px">フェリーふ頭のTRIP（運航日と非運航日の比較）</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${g(true)}${g(false)}</div></div>`;
+  }
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button class="btn" style="font-size:14px;padding:4px 10px" onclick="anaBack()">← 一覧へ</button><span style="font-weight:600;font-size:18px">CODE ${code}</span><span class="ktype ${kTypeClass(code)}">${kTypeLabel(code)}</span><span style="margin-left:auto;font-size:14px;color:#5d8a62">${rank}位／${rows.length}</span></div>
+  <div class="a-sw${anaCons?' on':''}" onclick="anaToggleCons()"><span class="a-tg"><i></i></span><span style="font-size:15px">工事渋滞を含める</span><span style="font-size:13px;color:${anaCons?'#854F0B':'#5d8a62'};margin-left:auto">${anaCons?'入：工事中のきつさ':'切：本来のハードさ'}</span></div>
+  <div class="card" style="display:flex;align-items:center;gap:10px"><div style="font-size:30px;font-weight:600;color:${s.judge.c==='h'?'#A32D2D':s.judge.c==='m'?'#854F0B':'#0F6E56'}">${s.score}<span style="font-size:14px;font-weight:400">点</span></div><span class="a-bd a-${s.judge.c}">${s.judge.t}</span><span style="font-size:13px;color:#5d8a62;margin-left:auto">点数が高いほどハード</span></div>
+  <div class="card"><div style="font-size:13px;color:#5d8a62;margin-bottom:6px">点数の内訳（材料ごと）</div><div style="overflow-x:auto"><table class="a-tbl"><tr><th>材料</th><th>実績</th><th>点</th><th></th></tr>${items}</table></div></div>
+  <div class="card" style="background:#FFF8EC;border-color:#EF9F27"><div style="font-size:13px;color:#854F0B;margin-bottom:4px">一時的な要因${anaCons?'（スイッチ入のため点数に加わっています）':'（スイッチを入れると点数に加わります）'}</div><div style="font-size:14px">工事渋滞による遅延　今月 ${s.consMonth}回／合計 ${s.consCount}回</div></div>
+  ${ferry}
+  <div class="card" style="padding:8px"><div style="font-size:13px;color:#5d8a62;margin:2px 4px 6px">TRIPごと（赤＝10分未満）</div>${tr}</div>`;
+}
+
+function swTab(name,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById('sec-'+name).classList.add('active');if(name==='inp')renderHist();if(name==='ana')renderAna();if(name==='tant'){renderTantou();swSubTant('top20');}}
 </script>
 </body>
 </html>
