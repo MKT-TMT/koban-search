@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-112</title>
+<title>TIME TABLE MK-115</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -1236,6 +1236,22 @@
   .wk-ch .k { font-size: clamp(13px, 1.8vw, 17px); height: 18px; }
   .wk-ch.y { color: #5A4A00; } .wk-ch.g { color: #2F4A05; }
   .wk-ch.pv { background: #fff; border-style: dashed; }
+
+  /* ══════════════ MK-113：週間グラフページ ══════════════ */
+  .wkg-wrap { background: #EAF3FA; padding: 8px 6px 14px; color: #1b2a38; min-height: 70vh; }
+  .wkg-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: clamp(14px, 1.9vw, 17px); margin: 0 4px 4px; }
+  .wkg-lg2 { font-size: clamp(12px, 1.6vw, 15px); }
+  .wkg-sw { display: inline-flex; align-items: center; gap: 6px; }
+  .wkg-sw i { display: inline-block; width: 22px; height: 7px; border-radius: 4px; }
+  .wkg-sw b { display: inline-block; width: 20px; height: 14px; border: 1.5px solid; border-radius: 3px; }
+  .wkg-cap { font-size: clamp(12px, 1.6vw, 15px); color: #4a5a68; margin: 0 4px 6px; }
+  .wkg-scroll { overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 10px; position: relative; }
+  .wkg-inner { display: flex; width: max-content; min-width: 100%; }
+  .wkg-left { position: sticky; left: 0; z-index: 3; flex: none; background: #fff; }
+  .wkg-right { flex: none; }
+  .wkg-hd { position: sticky; top: 0; z-index: 2; display: block; background: #fff; }
+  .wkg-bd { display: block; }
+  @media (max-width: 640px) { .wkg-cap { display: none; } }
   .wk-ch.pv.y { border-color: #BA7517; } .wk-ch.pv.g { border-color: #639922; }
   .wk-ch.sv.y { background: #FFF8D6; border-color: #FFF8D6; } .wk-ch.sv.g { background: #EEF8D0; border-color: #EEF8D0; }
   .wk-ch.sv .m { border-top-color: #b9c28a; }
@@ -1255,7 +1271,7 @@
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-112</div>
+    <div class="auth-logo">MK-115</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1270,7 +1286,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-112 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-115 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1861,7 +1877,7 @@ function initSwipeNav() {
   const c = document.getElementById('viewContainer');
   let startX = 0, startY = 0, tracking = false, swiping = false;
   c.addEventListener('pointerdown', e => {
-    if (view !== 'month' && view !== 'day' && view !== 'week') return;
+    if (view !== 'month' && view !== 'day') return;
     if (document.getElementById('printModal')) return;
     const auth = document.getElementById('authOverlay');
     if (auth && auth.style.display !== 'none') return;
@@ -1904,9 +1920,13 @@ function goToday() {
 
 function updateNavTitle() {
   const el = document.getElementById('navTitle');
+  const nr = document.querySelector('.nav-row');
+  if (nr) nr.style.display = (view === 'week') ? 'none' : '';  // MK-115：週間ページはボタン行（日付・◀今日▶）なし
   if (view === 'week') {
-    const k0 = window._wkStart || selectedDate, d0 = tlKeyToDate(k0), d4 = tlKeyToDate(dkAdd(k0, 4));
-    el.textContent = `週間　${d0.getMonth()+1}/${d0.getDate()}〜${d4.getMonth()+1}/${d4.getDate()}`;
+    const wd = tlKeyToDate(window._wkFocus || selectedDate);
+    const mon = new Date(wd.getFullYear(), wd.getMonth(), wd.getDate() - ((wd.getDay() + 6) % 7));
+    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+    el.textContent = `週間　${mon.getMonth()+1}/${mon.getDate()}〜${sun.getMonth()+1}/${sun.getDate()}`;
     return;
   }
   if (view === 'month' && window._monthViewMode === 'week') {
@@ -2385,7 +2405,7 @@ function tlCalcRender() {
   });
   h += tlCalcInfoHtml(C, t);
   if (window._wkFlow === C.key) {
-    h += `<button class="tl-b pri" onclick="tlCalcSave()">確定して週間タブへ</button><button class="tl-b" onclick="wkFlowSkip()">あとで直す（週間タブへ）</button>`;
+    h += `<button class="tl-b pri" onclick="tlCalcSave()">確定して週間へ</button>`;
   } else {
     h += `<button class="tl-b pri" onclick="tlCalcSave()">まとめて確定</button><button class="tl-b" onclick="tlClose()">キャンセル</button><button class="tl-b del" onclick="tlCalcClearAsk()">この日の逆算をすべて消す</button>`;
   }
@@ -2540,15 +2560,6 @@ function tlCalcSave() {
   if (flowKey && wkAfterEntry(flowKey)) return;
   tlRefresh();
 }
-// 生活時間の入力画面を「あとで直す」で閉じて週間タブへ（値は仮のまま）
-function wkFlowSkip() {
-  const k = window._wkFlow;
-  window._wkFlow = null;
-  tlClose();
-  if (k && wkAfterEntry(k)) return;
-  render();
-}
-
 function render() {
   updateNavTitle();
   if (view === 'month')      renderMonth();
@@ -2997,7 +3008,7 @@ function companyHolidayPanelHtml(year, month) {
 }
 
 // ══════════════════════════════════════════
-// 週間タブ（MK-107）：5日分の表＋選んだ日の詳細。生活時間は未入力なら仮の値（初期値の逆算）で表示
+// 週間タブ（MK-107〜）：生活時刻・勤務間・睡眠間の計算（MK-113で表示は週間グラフページに差し替え）
 // ══════════════════════════════════════════
 var WK_ORDER = ['arrive', 'commute', 'ready', 'wake', 'sleep'];
 function wkFmtDur(m) {
@@ -3057,33 +3068,27 @@ function wkMetrics(key) {
 }
 function wkIvCls(v) { return v === null ? 'wk-no' : v < 600 ? 'wk-rd' : v < 660 ? 'wk-am' : 'wk-gn'; }
 function wkGapCls(m) { return m.gapNone ? 'wk-rd' : m.gap === null ? 'wk-no' : m.gap < 90 ? 'wk-rd' : m.gap < 120 ? 'wk-am' : 'wk-sg'; }
-function wkCalcStart(F) {
-  let L = 0;
-  while (L < 2 && getShiftInfo(dkAdd(F, L + 1))) L++;
-  return dkAdd(F, -(4 - L));
-}
 function wkInit(F) {
   window._wkFocus = F;
-  window._wkStart = wkCalcStart(F);
+  window._wkFrom = dkAdd(F, -14);
+  window._wkTo = dkAdd(F, 28);
+  window._wkScrollTo = F;
 }
+// ナビの◀▶：1週間ずつ動く
 function wkShift(n, opts) {
-  if (!window._wkStart) wkInit(selectedDate);
-  window._wkStart = dkAdd(window._wkStart, n);
-  if (opts && opts.slide) renderWithSlide(n > 0 ? 'left' : 'right'); else render();
-}
-function wkSelect(key) {
-  window._wkFocus = key;
-  selectedDate = key;
-  window._wkDone = null;
+  const F = dkAdd(window._wkFocus || selectedDate, 7 * n);
+  selectedDate = F;
+  if (!window._wkFrom || F < window._wkFrom || F > window._wkTo) { window._wkFrom = dkAdd(F, -14); window._wkTo = dkAdd(F, 28); }
+  window._wkFocus = F;
+  window._wkScrollTo = F;
   render();
 }
-// 勤務を入力したあと、週間タブの5日表示に自動で移る
+// 勤務入力→生活時刻の確定のあと、週間グラフページのその日の行に自動で移る
 function wkAfterEntry(key) {
   const i = getShiftInfo(key);
   if (!i || i.type !== 'work') return false;
   selectedDate = key;
   wkInit(key);
-  window._wkDone = null;
   switchView('week', true);
   return true;
 }
@@ -3108,22 +3113,6 @@ function wkChip(key, id) {
   if (info && info.type === 'work' && info.start) tlCalcOpenFromLife(key);
   else tlEdit(null, key, id);
 }
-function wkConfirm(key) {
-  const L = wkLife(key);
-  if (!L.chain) return;
-  if (!appData[key]) appData[key] = { life: {} };
-  if (!appData[key].life) appData[key].life = {};
-  WK_ORDER.forEach(id => {
-    const it = L.items[id];
-    if (!it.prov) return;
-    const v = tlHHMM(it.abs);
-    if (id === 'arrive') { if (!appData[key].calc) appData[key].calc = {}; appData[key].calc.arriveTime = v; }
-    else appData[key].life[id] = v;
-  });
-  saveData(appData);
-  window._wkDone = key;
-  render();
-}
 function wkMonthCount(y, mo) {
   const dim = new Date(y, mo + 1, 0).getDate();
   let n1 = 0, n2 = 0, prov = 0;
@@ -3135,113 +3124,275 @@ function wkMonthCount(y, mo) {
   }
   return { n1, n2, prov };
 }
+// ══════════════════════════════════════════
+// 週間グラフページ（MK-113）：縦＝日、横＝時刻（3:00〜翌3:00）。5本の折れ線＋勤務間・睡眠間の枠。上下スクロールで前後の日を見る
+// ══════════════════════════════════════════
+var WKG = { RH: 116, FH: 28 };
+var WKG_SER = [
+  { id: 'wake',    n: '起床',     c: '#E8458B', t: '#A8225A', bc: '#E8458B' },
+  { id: 'commute', n: '出社',     c: '#9BD21B', t: '#4A6A00', bc: '#9BD21B' },
+  { id: 'start',   n: '勤務開始', c: '#378ADD', t: '#185FA5', bc: '#378ADD' },
+  { id: 'end',     n: '勤務終了', c: '#534AB7', t: '#3C3489', bc: '#534AB7' },
+  { id: 'sleep',   n: '就寝',     c: '#FFD60A', t: '#8A6A00', bc: '#BA9A00', ring: true }
+];
+var WKG_TYPE = {
+  h: { cell: '#FBEAF0', row: '#FBEAF0', op: 0.55, fg: '#72243E' },
+  u: { cell: '#FEF6F9', row: '#FEF6F9', op: 0.9,  fg: '#A32D2D' },
+  s: { cell: '#E3EFFB', row: '#EEF5FD', op: 0.9,  fg: '#185FA5' },
+  w: { cell: '#F4F6F8', row: '#FFFFFF', op: 0,    fg: '#1b2a38' }
+};
+function wkgHour(min) { let h = tlMod(Math.round(min)) / 60; if (h < 3) h += 24; return h; }
+function wkgT(h) { const m = Math.round(h * 60); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; }
+function wkgType(key) {
+  if (holidayName(key)) return 'h';
+  const dow = tlKeyToDate(key).getDay();
+  return dow === 0 ? 'u' : dow === 6 ? 's' : 'w';
+}
+// 1日ぶんの点の位置（時間。3〜27）。確定していない生活時刻は点を出さない
+function wkgDay(key) {
+  const info = getShiftInfo(key);
+  const d = { key, info, isWork: !!(info && info.type === 'work'), v: { wake: null, commute: null, start: null, end: null, sleep: null }, iv: null, gap: null, sleepMissing: false };
+  if (!d.isWork) return d;
+  if (info.start) d.v.start = wkgHour(parseTime(info.start));
+  if (info.end) d.v.end = wkgHour(parseTime(info.end));
+  d.iv = getIntervalHours(key);
+  const L = wkLife(key);
+  if (L.chain) {
+    ['wake', 'commute', 'sleep'].forEach(id => { const it = L.items[id]; if (it && !it.prov) d.v[id] = wkgHour(it.abs); });
+    const s = L.items.sleep, pv = tlPrevEnd(key);
+    if (s && !s.prov && pv) { const g = s.abs - pv.abs; if (g >= 0) d.gap = g; }
+  }
+  d.sleepMissing = d.v.sleep === null;
+  return d;
+}
+function wkgChipCol(kind, v) {
+  if (v === null || v === undefined) return { bg: '#F1EFE8', bd: '#B4B2A9', fg: '#5F5E5A' };
+  const r = kind === 'k' ? 600 : 90, y = kind === 'k' ? 660 : 120;
+  if (v < r) return { bg: '#FCEBEB', bd: '#A32D2D', fg: '#791F1F' };
+  if (v < y) return { bg: '#FAEEDA', bd: '#BA7517', fg: '#412402' };
+  return { bg: '#DDF3E4', bd: '#2E8B57', fg: '#0B4A2A' };
+}
+function wkgHitSeg(list, b) {
+  let c = 0;
+  list.forEach(g => {
+    const dx = g[2] - g[0], dy = g[3] - g[1], n = Math.ceil(Math.sqrt(dx * dx + dy * dy) / 3);
+    for (let k = 0; k <= n; k++) {
+      const px = g[0] + dx * k / n, py = g[1] + dy * k / n;
+      if (px > b.x - 2 && px < b.x + b.w + 2 && py > b.y - 2 && py < b.y + b.h + 2) { c++; break; }
+    }
+  });
+  return c;
+}
+function wkgHitPts(list, b) { let c = 0; list.forEach(p => { if (p[0] > b.x - 9 && p[0] < b.x + b.w + 9 && p[1] > b.y - 9 && p[1] < b.y + b.h + 9) c++; }); return c; }
+function wkgOv(a, b) { return a.x < b.x + b.w + 3 && b.x < a.x + a.w + 3 && a.y < b.y + b.h + 3 && b.y < a.y + a.h + 3; }
+function wkgGeom(cw) {
+  if (cw >= 640) { const LW = 228, pw = Math.max(cw - LW - 30, 540); return { wide: true, LW, pw, x0: 84, x1: pw - 14 }; }
+  return { wide: false, LW: 124, pw: 960, x0: 78, x1: 946 };
+}
+// 時刻の札を、線・点・ほかの札になるべくかぶらない位置に置く（8方向×3段階から選ぶ）
+function wkgPlace(rows, G) {
+  const RH = WKG.RH, FH = WKG.FH, n = rows.length;
+  const X = h => G.x0 + (G.x1 - G.x0) * (h - 3) / 24;
+  const Yc = i => RH * i + RH / 2;
+  const segs = rows.map(() => []), pts = rows.map(() => []), placed = rows.map(() => []);
+  WKG_SER.forEach(s => rows.forEach((r, i) => {
+    const h = r.v[s.id]; if (h === null) return;
+    pts[i].push([X(h), Yc(i)]);
+    const h2 = i + 1 < n ? rows[i + 1].v[s.id] : null;
+    if (h2 !== null) segs[i].push([X(h), Yc(i), X(h2), Yc(i + 1)]);
+  }));
+  const out = [];
+  WKG_SER.forEach(s => rows.forEach((r, i) => {
+    const h = r.v[s.id]; if (h === null) return;
+    const cx = X(h), cy = Yc(i), txt = wkgT(h), w = (txt.length - 1) * 12.4 + 24;
+    let best = null;
+    [10, 24, 40].forEach(d => {
+      const e = d * 0.72;
+      [[cx + d, cy - FH / 2], [cx - d - w, cy - FH / 2], [cx - w / 2, cy - d - FH], [cx - w / 2, cy + d], [cx + e, cy - e - FH], [cx - e - w, cy - e - FH], [cx + e, cy + e], [cx - e - w, cy + e]].forEach((c, ci) => {
+        const b = { x: c[0], y: c[1], w, h: FH };
+        let sc = d * 0.15;
+        for (let k = Math.max(0, i - 1); k <= Math.min(n - 1, i + 1); k++) {
+          sc += wkgHitSeg(segs[k], b) * 10 + wkgHitPts(pts[k], b) * 15;
+          placed[k].forEach(p => { if (wkgOv(b, p)) sc += 30; });
+        }
+        if (s.id === 'wake' && ci === 1) sc -= 8;      // 起床の札は、できるだけ点の左側に
+        if (b.x < 4 || b.x + b.w > G.pw - 4) sc += 40;
+        if (b.y < 2 || b.y + b.h > n * RH - 2) sc += 40;
+        if (!best || sc < best.sc) best = { sc, b };
+      });
+    });
+    placed[i].push(best.b);
+    out.push({ id: s.id, i, b: best.b, t: txt });
+  }));
+  return out;
+}
+function wkgSpan() { return Math.round((tlKeyToDate(window._wkTo) - tlKeyToDate(window._wkFrom)) / 86400000); }
+function wkgOnScroll(e) {
+  const sc = e.currentTarget;
+  window._wkSTop = sc.scrollTop; window._wkSLeft = sc.scrollLeft;
+  if (window._wkBusy) return;
+  const RH = WKG.RH;
+  if (sc.scrollTop < RH * 1.5 && wkgSpan() < 240) {
+    window._wkBusy = true; window._wkFrom = dkAdd(window._wkFrom, -14); window._wkAdjust = 14 * RH;
+    setTimeout(() => { render(); window._wkBusy = false; }, 0);
+  } else if (sc.scrollTop + sc.clientHeight > sc.scrollHeight - RH * 1.5 && wkgSpan() < 240) {
+    window._wkBusy = true; window._wkTo = dkAdd(window._wkTo, 14);
+    setTimeout(() => { render(); window._wkBusy = false; }, 0);
+  }
+}
+function wkgTap(key, id) {
+  window._wkFocus = key; selectedDate = key;
+  if (id === 'start' || id === 'end') { switchView('day'); return; }
+  wkChip(key, id);
+}
+function wkgOpenDay(key) { window._wkFocus = key; selectedDate = key; switchView('day'); }
+function wkgChipTap(key) { window._wkFocus = key; selectedDate = key; wkChip(key, 'sleep'); }
 function renderWeekTab() {
   const c = document.getElementById('viewContainer');
-  if (!window._wkStart) wkInit(selectedDate);
-  const todayKey = fmtDate(today);
-  const keys = [0, 1, 2, 3, 4].map(i => dkAdd(window._wkStart, i));
-  if (!window._wkFocus || keys.indexOf(window._wkFocus) < 0) window._wkFocus = window._wkFocus && window._wkFocus < keys[0] ? keys[0] : keys[4];
+  if (!window._wkFocus) window._wkFocus = selectedDate;
   const F = window._wkFocus;
-  const mts = keys.map(wkMetrics);
-
-  const durTxt = m => tlHMdur(m);
-  const head = `<div class="wk-row hd"><div class="wk-h">日付</div><div class="wk-h">勤務</div>
-    <div class="wk-h"><span class="full">勤務間時間</span><span class="abb">勤務間</span></div>
-    <div class="wk-h"><span class="full">睡眠間時間</span><span class="abb">睡眠間</span></div>
-    <div class="wk-h"><span class="full">就寝時間</span><span class="abb">就寝</span></div>
-    <div class="wk-h"><span class="full">睡眠時間</span><span class="abb">睡眠</span></div></div>`;
-  let rows = '';
-  keys.forEach((key, i) => {
-    const m = mts[i];
-    const dt = tlKeyToDate(key);
-    const hn = holidayName(key);
-    const dateCell = `<div class="wk-c wk-d${hn ? ' hol' : ''}${key === todayKey ? ' today' : ''}"><span class="n">${dt.getDate()}</span><small>${DOW[dt.getDay()]}${hn ? '祝' : ''}</small></div>`;
-    let wcell, c3, c4, c5, c6;
-    if (m.isWork) {
-      const need = wkMultiNeed(key);
-      const t = need ? '開始・終了が未入力' : ((m.info.start && m.info.end) ? `${tlHM(parseTime(m.info.start))}〜${tlHM(parseTime(m.info.end))}` : '時刻なし');
-      wcell = `<div class="wk-c wk-w${need ? ' wk-rd' : ''}"><span class="wk-n">${m.info.label}</span><span class="wk-t">${t}</span></div>`;
-      c3 = `<div class="wk-c ${wkIvCls(m.iv)}">${m.iv === null ? '—' : durTxt(m.iv)}</div>`;
-      const gv = m.gapNone ? 'なし' : (m.gap === null ? '—' : durTxt(m.gap));
-      c4 = `<div class="wk-c ${wkGapCls(m)}${m.provGap || (m.gapNone) ? ' wk-pv' : ''}">${gv}</div>`;
-      const L = m.L;
-      c5 = `<div class="wk-c wk-yl${L.chain && L.items.sleep.prov ? ' wk-pv' : ''}">${L.chain ? tlHM(L.items.sleep.abs) : '—'}</div>`;
-      c6 = `<div class="wk-c wk-yl${m.provSleep ? ' wk-pv' : ''}">${m.sleepDur !== null ? durTxt(m.sleepDur) : '—'}</div>`;
-    } else {
-      const lb = m.info ? m.info.label : '未設定';
-      wcell = `<div class="wk-c wk-off"><span class="wk-n">${lb}</span></div>`;
-      c3 = c4 = c5 = c6 = '<div class="wk-c wk-no">—</div>';
+  if (!window._wkFrom || !window._wkTo || F < window._wkFrom || F > window._wkTo) { window._wkFrom = dkAdd(F, -14); window._wkTo = dkAdd(F, 28); }
+  const cw = c.clientWidth || window.innerWidth;
+  window._wkCw = cw;
+  const G = wkgGeom(cw);
+  const keys = [];
+  for (let k = window._wkFrom; k <= window._wkTo && keys.length < 300; k = dkAdd(k, 1)) keys.push(k);
+  const rows = keys.map(wkgDay);
+  const n = rows.length, RH = WKG.RH, H = n * RH, HD = 48;
+  const todayKey = fmtDate(today);
+  const r1 = v => Math.round(v * 10) / 10;
+  const X = h => r1(G.x0 + (G.x1 - G.x0) * (h - 3) / 24);
+  const Yc = i => RH * i + RH / 2;
+  const labs = wkgPlace(rows, G);
+  const lw = G.wide ? 82 : 50;
+  let L = '', R = '';
+  rows.forEach((r, i) => {
+    const key = r.key, dt = tlKeyToDate(key), dow = dt.getDay(), ty = wkgType(key), col = WKG_TYPE[ty];
+    const y = RH * i, cy = Yc(i), hn = holidayName(key);
+    const mon = dow === 1;
+    const lineSt = `stroke="#1b2a38" stroke-opacity="${mon ? 0.5 : 0.15}" stroke-width="${mon ? 2 : 1}"`;
+    // ── 右（グラフ）
+    R += `<rect x="0" y="${y}" width="${G.pw}" height="${RH}" fill="${col.row}" fill-opacity="${col.op}"/>`;
+    R += `<line x1="0" x2="${G.pw}" y1="${y}" y2="${y}" ${lineSt}/>`;
+    if (!r.isWork) {
+      const lb = r.info ? String(r.info.label) : '未設定';
+      R += `<text x="${r1((G.x0 + G.x1) / 2)}" y="${cy + 7}" text-anchor="middle" font-size="20" fill="#8a96a2">${lb}</text>`;
     }
-    rows += `<div class="wk-row${key === F ? ' sel' : ''}" onclick="wkSelect('${key}')">${dateCell}${wcell}${c3}${c4}${c5}${c6}</div>`;
+    // ── 左（日付・勤務間・睡眠間）
+    L += `<rect x="0" y="${y}" width="${G.LW}" height="${RH}" fill="${col.row}" fill-opacity="${col.op}"/>`;
+    L += `<line x1="0" x2="${G.LW}" y1="${y}" y2="${y}" ${lineSt}/>`;
+    const dl = (dt.getDate() === 1 || i === 0) ? `${dt.getMonth() + 1}/${dt.getDate()}` : `${dt.getDate()}日`;
+    const mx = G.wide ? 6 : 4;
+    let sl = r.info ? String(r.info.label) : '';
+    if (sl.length > mx) sl = sl.slice(0, mx) + '…';
+    const cx0 = lw / 2;
+    L += `<g onclick="wkgOpenDay('${key}')" style="cursor:pointer"><rect x="0" y="${y}" width="${lw}" height="${RH}" fill="${col.cell}"/>`;
+    if (key === todayKey) L += `<rect x="1.5" y="${y + 1.5}" width="${lw - 3}" height="${RH - 3}" fill="none" stroke="#185FA5" stroke-width="3" rx="4"/>`;
+    L += `<text x="${cx0}" y="${cy - 12}" text-anchor="middle" font-size="${G.wide ? 24 : 22}" font-weight="500" fill="${col.fg}">${DOW[dow]}</text>`;
+    L += `<text x="${cx0}" y="${cy + 10}" text-anchor="middle" font-size="${G.wide ? 17 : 15}" fill="${col.fg}">${dl}</text>`;
+    if (sl) L += `<text x="${cx0}" y="${cy + 29}" text-anchor="middle" font-size="12" fill="${col.fg}" fill-opacity="0.85">${sl}</text>`;
+    if (hn) L += `<text x="${cx0}" y="${cy + 45}" text-anchor="middle" font-size="11" fill="#72243E">${String(hn).slice(0, G.wide ? 5 : 4)}</text>`;
+    L += `</g>`;
+    if (key === F) L += `<rect x="0" y="${y}" width="5" height="${RH}" fill="#185FA5"/>`;
+    // 勤務間・睡眠間の枠
+    const ck = wkgChipCol('k', r.iv), cm = wkgChipCol('m', r.gap);
+    const txK = r.iv === null ? '—' : tlHMdur(r.iv);
+    let txM = r.gap === null ? '—' : tlHMdur(r.gap);
+    const miss = r.isWork && r.sleepMissing && r.gap === null;
+    const mClick = r.isWork ? ` onclick="wkgChipTap('${key}')" style="cursor:pointer"` : '';
+    if (G.wide) {
+      L += `<g><rect x="88" y="${cy - 17}" width="62" height="34" rx="7" fill="${ck.bg}" stroke="${ck.bd}" stroke-width="1.5"/><text x="119" y="${cy + 7}" text-anchor="middle" font-size="18" font-weight="500" fill="${ck.fg}">${txK}</text></g>`;
+      L += `<g${mClick}><rect x="156" y="${cy - 17}" width="62" height="34" rx="7" fill="${cm.bg}" stroke="${cm.bd}" stroke-width="1.5"${miss ? ' stroke-dasharray="4 3"' : ''}/><text x="187" y="${cy + (miss ? 6 : 7)}" text-anchor="middle" font-size="${miss ? 14 : 18}" font-weight="500" fill="${cm.fg}">${miss ? '未確定' : txM}</text></g>`;
+    } else {
+      L += `<g><rect x="52" y="${cy - 36}" width="68" height="32" rx="7" fill="${ck.bg}" stroke="${ck.bd}" stroke-width="1.5"/><text x="57" y="${cy - 15}" font-size="13" fill="${ck.fg}">勤</text><text x="115" y="${cy - 14}" text-anchor="end" font-size="17" font-weight="500" fill="${ck.fg}">${txK}</text></g>`;
+      L += `<g${mClick}><rect x="52" y="${cy + 4}" width="68" height="32" rx="7" fill="${cm.bg}" stroke="${cm.bd}" stroke-width="1.5"${miss ? ' stroke-dasharray="4 3"' : ''}/><text x="57" y="${cy + 25}" font-size="13" fill="${cm.fg}">睡</text><text x="115" y="${cy + 26}" text-anchor="end" font-size="${miss ? 13 : 17}" font-weight="500" fill="${cm.fg}">${miss ? '未確定' : txM}</text></g>`;
+    }
   });
-
-  // 月ごとの累計日数（その月ぜんぶの日で数える）
-  const ymSeen = [];
-  keys.forEach(k => { const ym = k.slice(0, 7); if (ymSeen.indexOf(ym) < 0) ymSeen.push(ym); });
-  let anyProvCount = false;
-  const sumRows = ymSeen.map(ym => {
-    const y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1;
-    const r = wkMonthCount(y, mo);
-    if (r.prov) anyProvCount = true;
-    return `<div class="wk-sr"><span class="wk-sm">${y}年${mo + 1}月</span><span>勤務間10時間未満 <b class="${r.n1 ? 'red' : ''}">${r.n1}日</b></span><span>睡眠間2時間未満 <b class="${r.n2 ? 'red' : ''}">${r.n2}日</b></span></div>`;
-  }).join('');
-
-  // 選んだ日の詳細
-  const fm = mts[keys.indexOf(F)];
-  const fdt = tlKeyToDate(F);
-  const fhn = holidayName(F);
-  let det = '';
-  const dateBox = `<div class="wk-dtb${fhn ? ' hol' : ''}"><div class="d">${fdt.getDate()}</div><div class="y">${DOW[fdt.getDay()]}</div></div>`;
-  if (!fm.isWork) {
-    const lb = fm.info ? fm.info.label : '未設定';
-    det = `<div class="wk-top">${dateBox}<div class="wk-wkb off"><div class="a">${lb}</div><div class="b">${fhn || 'この日は勤務がありません'}</div></div></div>`;
-  } else {
-    const t = (fm.info.start && fm.info.end) ? `${tlHM(parseTime(fm.info.start))} – ${tlHM(parseTime(fm.info.end))}` : '時刻なし';
-    const L = fm.L;
-    const ivTxt = fm.iv === null ? '—' : durTxt(fm.iv);
-    const gTxt = fm.gapNone ? 'なし' : (fm.gap === null ? '—' : durTxt(fm.gap));
-    const gPv = (fm.provGap || fm.gapNone) ? ' wk-pv' : '';
-    let b3 = `<div class="wk-b3">
-      <div class="wk-bx wk-prev"><div class="l">前日勤務終了</div><div class="v">${fm.pv ? tlHM(fm.pv.pe) : '—'}</div><div class="k"></div></div>
-      <div class="wk-bx ${wkIvCls(fm.iv)}"><div class="l">勤務間時間</div><div class="v">${ivTxt}</div><div class="k"></div></div>
-      <div class="wk-bx ${wkGapCls(fm)}${gPv}"><div class="l">睡眠間時間</div><div class="v">${gTxt}</div><div class="k">${gPv ? '仮' : ''}</div></div></div>`;
-    let chips = '';
-    if (L.chain) {
-      const ITEMS = [
-        { id: 'sleep', n: '就寝時間', cls: 'y' }, { id: 'wake', n: '起床時間', cls: 'y' },
-        { id: 'ready', n: '準備開始', cls: 'g' }, { id: 'commute', n: '出社時間', cls: 'g' }, { id: 'arrive', n: '会社到着', cls: 'g' }
-      ];
-      // 並びは 就寝→起床→準備開始→出社→会社到着。「前の項目」は時間の流れで1つ前
-      const prevOf = { sleep: null, wake: 'sleep', ready: 'wake', commute: 'ready', arrive: 'commute' };
-      const gapFlow = id => {
-        if (id === 'sleep') { const g = fm.pv ? (L.items.sleep.abs - fm.pv.abs) : null; return (g !== null && g >= 0) ? g : null; }
-        return L.items[id].abs - L.items[prevOf[id]].abs;
-      };
-      chips = '<div class="wk-c5">' + ITEMS.map(it => {
-        const x = L.items[it.id];
-        const gv = gapFlow(it.id);
-        const g = (it.id === 'sleep' && fm.gapNone) ? 'なし' : (gv === null ? '—' : wkFmtDur(gv));
-        return `<div class="wk-ch ${x.prov ? 'pv' : 'sv'} ${it.cls}" onclick="wkChip('${F}','${it.id}')"><div class="n">${it.n}</div><div class="v">${tlHM(x.abs)}</div><div class="m">${g}</div><div class="k">${x.prov ? '仮' : ''}</div></div>`;
-      }).join('') + '</div><div class="wk-note">枠の下の数字は、前の項目からの時間（間時間）</div>';
-    } else {
-      chips = '<div class="wk-note">勤務の開始時刻が無いため、生活時間は計算できません</div>';
-    }
-    let foot = '';
-    if (L.chain && L.anyProv) foot = `<button class="wk-btn" onclick="wkConfirm('${F}')">この仮の値で確定</button>`;
-    else if (L.chain) foot = `<div class="wk-ok">${window._wkDone === F ? '✓ 確定しました　' : ''}枠をタップして直せます</div>`;
-    det = `<div class="wk-top">${dateBox}<div class="wk-wkb"><div class="a">${fm.info.label}</div><div class="b">${t}</div>${wkMultiNeed(F) ? '<div style="font-size:14px;color:#A32D2D;">勤務開始時間と勤務終了時間が未入力です</div>' : ''}</div></div>${b3}
-      <div class="wk-sub"><span class="a">生活時間${L.chain && L.anyProv ? '（初期値の逆算）' : ''}</span><span class="b">${L.chain && L.anyProv ? '枠をタップで分数を調整' : ''}</span></div>${chips}${foot}`;
+  L += `<line x1="0" x2="${G.LW}" y1="${H}" y2="${H}" stroke="#1b2a38" stroke-opacity="0.15"/><line x1="${G.LW - 1}" x2="${G.LW - 1}" y1="0" y2="${H}" stroke="#1b2a38" stroke-opacity="0.35" stroke-width="1.5"/>`;
+  R += `<line x1="0" x2="${G.pw}" y1="${H}" y2="${H}" stroke="#1b2a38" stroke-opacity="0.15"/>`;
+  // 時刻の縦線
+  let HR = '';
+  for (let t = 3; t <= 27; t += 2) {
+    const xx = X(t), major = (t % 6 === 3);
+    R += `<line x1="${xx}" x2="${xx}" y1="0" y2="${H}" stroke="#1b2a38" stroke-opacity="${major ? 0.25 : 0.1}"${major ? '' : ' stroke-dasharray="3 5"'}/>`;
+    if (major || (G.x1 - G.x0) / 24 >= 28) HR += `<text x="${t === 3 ? xx + 14 : xx}" y="36" text-anchor="middle" font-size="${major ? 16 : 13}" fill="#1b2a38" fill-opacity="${major ? 0.9 : 0.6}">${t % 24}:00</text>`;
   }
+  // 折れ線（連続する日だけつなぐ）
+  WKG_SER.forEach(s => {
+    let run = [];
+    const flush = () => {
+      if (run.length > 1) {
+        const d = 'M' + run.join(' L');
+        if (s.ring) R += `<path d="${d}" fill="none" stroke="#BA9A00" stroke-width="7" stroke-linejoin="round" stroke-opacity="0.55"/>`;
+        R += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="4" stroke-linejoin="round"/>`;
+      }
+      run = [];
+    };
+    rows.forEach((r, i) => { const h = r.v[s.id]; if (h === null) flush(); else run.push(`${X(h)},${Yc(i)}`); });
+    flush();
+  });
+  // 点と時刻の札
+  const serOf = {}; WKG_SER.forEach(s => serOf[s.id] = s);
+  labs.forEach(l => {
+    const r = rows[l.i], s = serOf[l.id], cx = X(r.v[l.id]), cy = Yc(l.i), b = l.b;
+    R += `<g onclick="wkgTap('${r.key}','${l.id}')" style="cursor:pointer">`;
+    if (s.ring) R += `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#BA9A00" fill-opacity="0.6"/>`;
+    R += `<circle cx="${cx}" cy="${cy}" r="6" fill="${s.c}"/>`;
+    R += `<rect x="${r1(b.x)}" y="${r1(b.y)}" width="${r1(b.w)}" height="${b.h}" rx="7" fill="#fff" fill-opacity="0.94" stroke="${s.bc}" stroke-width="2"/>`;
+    R += `<text x="${r1(b.x + b.w / 2)}" y="${r1(b.y + b.h - 7)}" text-anchor="middle" font-size="20" font-weight="500" fill="${s.t}">${l.t}</text></g>`;
+  });
+  // 見出し（上に固定）
+  let LH = '';
+  if (G.wide) LH = `<text x="119" y="40" text-anchor="middle" font-size="14" font-weight="500" fill="#1b2a38">勤務間</text><text x="187" y="40" text-anchor="middle" font-size="14" font-weight="500" fill="#1b2a38">睡眠間</text>`;
+  else LH = `<text x="86" y="26" text-anchor="middle" font-size="12" fill="#1b2a38">勤=勤務間</text><text x="86" y="42" text-anchor="middle" font-size="12" fill="#1b2a38">睡=睡眠間</text>`;
+  const hdLine = w => `<line x1="0" x2="${w}" y1="${HD - 1}" y2="${HD - 1}" stroke="#1b2a38" stroke-opacity="0.4" stroke-width="1.5"/>`;
 
-  const d0 = tlKeyToDate(keys[0]), d4 = tlKeyToDate(keys[4]);
-  const cap = d0.getMonth() === d4.getMonth() ? `${d0.getMonth() + 1}/${d0.getDate()}〜${d4.getDate()}` : `${d0.getMonth() + 1}/${d0.getDate()}〜${d4.getMonth() + 1}/${d4.getDate()}`;
-  c.innerHTML = `<div class="wk-wrap">
-    <div class="wk-cap">${cap}（5日分）　行をタップすると、その日の詳細が下に出ます</div>
-    ${head}${rows}
-    <div class="wk-cap" style="margin-top:6px;">点線の枠は仮（まだ保存していない）</div>
-    <div class="wk-sumbox"><div class="wk-sumt">月ごとの累計日数</div>${sumRows}${anyProvCount ? '<div class="wk-note" style="margin-top:4px;">睡眠間は、仮の値の日も数えています</div>' : ''}</div>
-    <div class="wk-det">${det}</div>
+  const legend = WKG_SER.map(s => `<span class="wkg-sw"><i style="background:${s.c};${s.ring ? 'outline:1px solid #BA9A00;' : ''}"></i>${s.n}</span>`).join('');
+  const chipLg = `<span class="wkg-sw"><b style="background:#FCEBEB;border-color:#A32D2D"></b>勤務間10時間未満／睡眠間1:30未満</span><span class="wkg-sw"><b style="background:#FAEEDA;border-color:#BA7517"></b>11時間未満／2:00未満</span><span class="wkg-sw"><b style="background:#DDF3E4;border-color:#2E8B57"></b>それ以上</span>`;
+
+  c.innerHTML = `<div class="wkg-wrap">
+    <div class="wkg-lg">${legend}</div>
+    <div class="wkg-lg wkg-lg2">${chipLg}</div>
+    <div class="wkg-scroll" id="wkgScroll"><div class="wkg-inner">
+      <div class="wkg-left" style="width:${G.LW}px">
+        <svg class="wkg-hd" width="${G.LW}" height="${HD}" viewBox="0 0 ${G.LW} ${HD}"><rect width="${G.LW}" height="${HD}" fill="#fff"/>${LH}${hdLine(G.LW)}</svg>
+        <svg class="wkg-bd" width="${G.LW}" height="${H}" viewBox="0 0 ${G.LW} ${H}">${L}</svg>
+      </div>
+      <div class="wkg-right" style="width:${G.pw}px">
+        <svg class="wkg-hd" width="${G.pw}" height="${HD}" viewBox="0 0 ${G.pw} ${HD}"><rect width="${G.pw}" height="${HD}" fill="#fff"/>${HR}${hdLine(G.pw)}</svg>
+        <svg class="wkg-bd" width="${G.pw}" height="${H}" viewBox="0 0 ${G.pw} ${H}">${R}</svg>
+      </div>
+    </div></div>
   </div>`;
+
+  const sc = document.getElementById('wkgScroll');
+  if (sc) {
+    const top = sc.getBoundingClientRect().top;
+    sc.style.height = Math.max(380, Math.min(H + HD, window.innerHeight - top - 50)) + 'px';
+    if (window._wkScrollTo) {
+      const idx = keys.indexOf(window._wkScrollTo);
+      sc.scrollTop = idx >= 0 ? Math.max(0, RH * idx - RH * 1.3) : 0;
+      sc.scrollLeft = 0;
+      window._wkScrollTo = null;
+    } else {
+      sc.scrollTop = (window._wkSTop || 0) + (window._wkAdjust || 0);
+      sc.scrollLeft = window._wkSLeft || 0;
+    }
+    window._wkAdjust = 0;
+    window._wkSTop = sc.scrollTop; window._wkSLeft = sc.scrollLeft;
+    sc.addEventListener('scroll', wkgOnScroll, { passive: true });
+  }
+  if (!window._wkgResizeBound) {
+    window._wkgResizeBound = true;
+    let tm = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        const cc = document.getElementById('viewContainer');
+        if (view === 'week' && cc && cc.clientWidth !== window._wkCw) render();
+      }, 250);
+    });
+  }
 }
 
 function renderCalCell(year, month, day, dateKey, other, todayKey) {
@@ -5508,7 +5659,7 @@ function confirmWorkEntry(key) {
   rec.workConfirmed = true;
   saveData(appData);
   window._dayInputOpen = null;
-  // MK-112：勤務入力確定 → 生活時間の入力画面（初期値入り）→ 確定 → 週間タブ
+  // MK-113：勤務入力確定 → 生活時間の入力画面（初期値入り）→ 確定 → 週間グラフページ
   selectedDate = key;
   wkInit(key);
   const L = wkLife(key);
@@ -5699,6 +5850,9 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-115：</b>週間ページの上のボタン行（「週間 12/21〜12/27」の表記と ◀ 今日 ▶）を削除し、その分グラフを縦に広げた。週間ページへは、月表示で日付をタップ→週間タブ、または勤務入力後の自動移動で、その日の行に移動。前後の日は上下スクロール<br>
+        <b>MK-114：</b>週間グラフページの整理。グラフの下の「月ごとの累計日数」と、操作説明の一文を削除（累計は統計で見られる）。その分グラフを縦に広げた。色・勤務間／睡眠間の凡例はグラフの上に2行のまま<br>
+        <b>MK-113：</b>「週間」タブを、縦＝日・横＝時刻（3:00〜翌3:00）のグラフページに差し替え。起床（ピンク）・出社（黄緑）・勤務開始（青）・勤務終了（紫）・就寝（黄）の5本の折れ線に、時刻を札で表示（線・点・ほかの札になるべくかぶらない位置に自動で置く。起床は点の左を優先）。日付の右に勤務間・睡眠間の枠（勤務間は10時間未満が赤・11時間未満が黄、睡眠間は1:30未満が赤・2:00未満が黄）。祝日はピンク・日曜は薄いピンク・土曜は薄い水色の行。上下にスクロールで前後の日を表示（端に近づくと2週間ぶんずつ追加）。iPhone幅は左の列（日付・勤務間・睡眠間）を固定してグラフを左右にスクロール。確定していない生活時刻は点を出さず（仮の表示はやめた）、睡眠間の枠が「未確定」になり、タップで逆算設定が開く。起床・出社・就寝の札をタップで生活時間の編集、日付と勤務開始・終了の札は勤務ページへ。流れは「月表示→勤務ページ→勤務入力確定→生活時間の入力画面→確定して週間へ→週間グラフページ」。「あとで直す」ボタンは廃止。ナビの◀▶は1週間ずつ。月ごとの累計日数は、グラフの下にそのまま残した<br>
         <b>MK-112：</b>「勤務入力確定」を押すと、生活時間の入力画面（逆算設定。初期値入り）が開く流れに変更。「確定して週間タブへ」で5つの時刻を確定して週間タブの5日表示へ移る。「あとで直す」を選ぶと、値は仮のまま週間タブへ移る。勤務間時間が出せない日（前日の勤務なしなど）は、入力画面を出さずに週間タブへ移る<br>
         <b>MK-111：</b>毎年12/29〜1/3を休日ダイヤに固定（12/29・12/30も日祝ダイヤ）。月表示のピンクと名前（年末休み・大晦日・正月休み）は初めから付いていて、月の下の「会社の休日」から日ごとに外せる（外してもダイヤは休日ダイヤのまま）<br>
         <b>MK-110：</b>①ダイヤ区分（平日・土曜・日祝）の判定を、曜日だけでなく祝日・大晦日・正月休み・追加した会社休日も日祝として扱うように変更（交番一部のTRIP一覧、交番通りの時刻、シフト詳細など全箇所共通）。②月表示の日曜を薄いピンクの背景にした（祝日・会社休日はこれまで通りの濃いピンクと名前表示）<br>
