@@ -5720,7 +5720,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-106<br>
+        <b>現バージョン：</b>MK-115<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -5755,6 +5755,12 @@ function renderSpec() {
         </div>
         <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border);">
           <span style="flex-shrink:0;">🐙</span><span>GitHub：納品ファイル名はバージョン付き（例：TIME_TABLE_MK-88.html）。アップロード時はTIME_TABLE_MK-49.htmlに改名して上書き</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border);">
+          <span style="flex-shrink:0;">🎯</span><span>システム（アプリ）を変更するときは、最初に変更の<b style="color:#C62828;">「狙い」</b>をまことさんに伝える</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border);">
+          <span style="flex-shrink:0;">🔴</span><span>文字のやり取りが続くと見落としやすいので、返信の<b style="color:#C62828;">重要な部分（確認してほしいこと・注意点・次にやること）は赤文字で目立たせる</b>。アプリのこの画面では実際に赤文字。チャットでは赤文字にできないため「🔴【重要】」＋太字の印をつける</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;">
           <span style="flex-shrink:0;">👤</span><span>ユーザー名はまことさん。AIの名前はジャービス</span>
@@ -5850,7 +5856,7 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
-        <b>MK-115：</b>週間ページの上のボタン行（「週間 12/21〜12/27」の表記と ◀ 今日 ▶）を削除し、その分グラフを縦に広げた。週間ページへは、月表示で日付をタップ→週間タブ、または勤務入力後の自動移動で、その日の行に移動。前後の日は上下スクロール<br>
+        <b>MK-115：</b>週間ページの上のボタン行（「週間 12/21〜12/27」の表記と ◀ 今日 ▶）を削除し、その分グラフを縦に広げた。仕様書のジャービスルールに「狙いを先に伝える」「重要な部分は赤文字」を追加（今回だけMK-115のまま上書き）。週間ページへは、月表示で日付をタップ→週間タブ、または勤務入力後の自動移動で、その日の行に移動。前後の日は上下スクロール<br>
         <b>MK-114：</b>週間グラフページの整理。グラフの下の「月ごとの累計日数」と、操作説明の一文を削除（累計は統計で見られる）。その分グラフを縦に広げた。色・勤務間／睡眠間の凡例はグラフの上に2行のまま<br>
         <b>MK-113：</b>「週間」タブを、縦＝日・横＝時刻（3:00〜翌3:00）のグラフページに差し替え。起床（ピンク）・出社（黄緑）・勤務開始（青）・勤務終了（紫）・就寝（黄）の5本の折れ線に、時刻を札で表示（線・点・ほかの札になるべくかぶらない位置に自動で置く。起床は点の左を優先）。日付の右に勤務間・睡眠間の枠（勤務間は10時間未満が赤・11時間未満が黄、睡眠間は1:30未満が赤・2:00未満が黄）。祝日はピンク・日曜は薄いピンク・土曜は薄い水色の行。上下にスクロールで前後の日を表示（端に近づくと2週間ぶんずつ追加）。iPhone幅は左の列（日付・勤務間・睡眠間）を固定してグラフを左右にスクロール。確定していない生活時刻は点を出さず（仮の表示はやめた）、睡眠間の枠が「未確定」になり、タップで逆算設定が開く。起床・出社・就寝の札をタップで生活時間の編集、日付と勤務開始・終了の札は勤務ページへ。流れは「月表示→勤務ページ→勤務入力確定→生活時間の入力画面→確定して週間へ→週間グラフページ」。「あとで直す」ボタンは廃止。ナビの◀▶は1週間ずつ。月ごとの累計日数は、グラフの下にそのまま残した<br>
         <b>MK-112：</b>「勤務入力確定」を押すと、生活時間の入力画面（逆算設定。初期値入り）が開く流れに変更。「確定して週間タブへ」で5つの時刻を確定して週間タブの5日表示へ移る。「あとで直す」を選ぶと、値は仮のまま週間タブへ移る。勤務間時間が出せない日（前日の勤務なしなど）は、入力画面を出さずに週間タブへ移る<br>
