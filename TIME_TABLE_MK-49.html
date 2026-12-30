@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-119</title>
+<title>TIME TABLE MK-120</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -394,7 +394,7 @@
   /* MK-119：月のリスト（生活時間の色分けチップ・勤務時間帯の青／紫） */
   .wvl-big .wvl-timerange { font-size: 19px; font-weight: 700; color: var(--text); }
   .wvl-big .wvl-ts { color: #185FA5; } .wvl-big .wvl-te { color: #534AB7; }
-  .wvl-big .wvl-badge { font-size: 17px; }
+  .wvl-big .wvl-badge { font-size: 26px; padding: 3px 16px; border-radius: 9px; }
   .wvl-big .wvl-lbl { font-size: 12px; }
   .wvl-big .wvl-metric { font-size: 15px; padding: 2px 6px; }
   .wvl-big .wvl-row1 { gap: 6px 8px; padding: 8px 10px; }
@@ -415,7 +415,7 @@
     .wvl-big .wvl-metric-group { gap: 5px; }
     .wvl-big .wvl-metric { padding: 3px 9px; }
     .wvl-big .wvl-timerange { font-size: 22px; }
-    .wvl-big .wvl-badge { font-size: 18px; }
+    .wvl-big .wvl-badge { font-size: 32px; padding: 4px 20px; }
     .wvl-big .wvl-lbl { font-size: 18px; }
     .wvl-big .wvl-metric { font-size: 20px; }
     .wvl-chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1222,7 +1222,7 @@
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-119</div>
+    <div class="auth-logo">MK-120</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1237,7 +1237,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-119 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-120 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -5357,7 +5357,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-119<br>
+        <b>現バージョン：</b>MK-120<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -5495,6 +5495,7 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-120：</b>月のリスト表示の交番（T1など）の文字を大きくした（iPhone＝26px、iPad・PC＝32px。枠も文字に合わせて拡大）。<br>
         <b>MK-119：</b>①月のリスト表示の生活時間を、就寝時間・起床時間・準備開始時間・出社時間・会社到着時間の5項目に変更。項目名と時間を同じ大きさ（スマホ20px・iPad22px）の色分けチップで表示（就寝＝黄、起床＝ピンク、準備開始＝青緑、出社・会社到着＝黄緑）。勤務時間帯は開始を青、終了を紫で表示。②勤務ページの生活時間の枠と生活時間の入力画面（逆算設定）も同じ色にそろえた（起床＝ピンク、準備開始＝青緑）。③「週間」タブと週間グラフをすべて廃止（タブは月・勤務・統計・実睡眠・仕様書の5つ）。勤務入力確定のあとも画面は移動しない。生活時間の入力画面の「確定して週間へ」は廃止し、「まとめて確定」に統一。④印刷は変更なし（従来のまま）。バックアップ：MK-118<br>
         <b>MK-118：</b>週間グラフに会社到着の時刻を追加。勤務開始の点の右に、出社・着（会社到着。「着4:45」のように着と時刻を続けて表示）・勤務開始の札を、同じ大きさで上から順に縦に並べる。出社の折れ線は今までどおり残す（着には線・点なし）。起床の札は点の左側、勤務終了・就寝の札は点の近くに、線や日付にかぶらないよう配置。会社到着が確定していない日は着の札を出さない（出社と同じ扱い）。札をタップすると逆算設定の一覧画面が開く<br>
         <b>MK-117：</b>勤務ページのサマリーの連勤表示を「今日時点」から「表示している日まで」に変更（過去・先の日でも、その日までの連勤が出る。連勤の1日目は「連勤なし」。今日を見ているときだけ「今 ◯日連勤中」）<br>
