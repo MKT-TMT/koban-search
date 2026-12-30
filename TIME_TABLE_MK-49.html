@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-118</title>
+<title>TIME TABLE MK-119</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -391,6 +391,36 @@
   .wvl-life { font-size: 15px; color: var(--text); white-space: nowrap; display: flex; align-items: center; gap: 3px; font-family: var(--mono); }
   .wvl-life-icon { font-size: 16px; }
   .wvl-irodori { font-size: 17px; }
+  /* MK-119：月のリスト（生活時間の色分けチップ・勤務時間帯の青／紫） */
+  .wvl-big .wvl-timerange { font-size: 19px; font-weight: 700; color: var(--text); }
+  .wvl-big .wvl-ts { color: #185FA5; } .wvl-big .wvl-te { color: #534AB7; }
+  .wvl-big .wvl-badge { font-size: 17px; }
+  .wvl-big .wvl-lbl { font-size: 12px; }
+  .wvl-big .wvl-metric { font-size: 15px; padding: 2px 6px; }
+  .wvl-big .wvl-row1 { gap: 6px 8px; padding: 8px 10px; }
+  .wvl-big .wvl-row1 .wvl-sep { display: none; }
+  .wvl-big .wvl-metric-group { gap: 3px; }
+  .wvl-big .wvl-row2 { display: block; padding: 8px 12px; }
+  .wvl-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wvl-lc { display: flex; flex-direction: column; padding: 5px 9px; border-radius: 9px; border-left: 5px solid; font-size: 20px; font-weight: 700; line-height: 1.2; font-family: var(--mono); white-space: nowrap; }
+  .wvl-lc.lc-sleep   { background: #FFF3B8; color: #8A6A00; border-left-color: #FFD60A; }
+  .wvl-lc.lc-wake    { background: #FBE3EE; color: #A8225A; border-left-color: #E8458B; }
+  .wvl-lc.lc-ready   { background: #DDF3EA; color: #0F6E56; border-left-color: #1D9E75; }
+  .wvl-lc.lc-commute { background: #EAF6CC; color: #4A6A00; border-left-color: #9BD21B; }
+  .wvl-lc.lc-arrive  { background: #F3FADF; color: #4A6A00; border-left-color: #9BD21B; }
+  .wvl-irow { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  @media (min-width: 600px) {
+    .wvl-big .wvl-row1 { gap: 10px; padding: 8px 12px; }
+    .wvl-big .wvl-row1 .wvl-sep { display: inline; }
+    .wvl-big .wvl-metric-group { gap: 5px; }
+    .wvl-big .wvl-metric { padding: 3px 9px; }
+    .wvl-big .wvl-timerange { font-size: 22px; }
+    .wvl-big .wvl-badge { font-size: 18px; }
+    .wvl-big .wvl-lbl { font-size: 18px; }
+    .wvl-big .wvl-metric { font-size: 20px; }
+    .wvl-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wvl-lc { font-size: 22px; padding: 7px 14px; line-height: 1.25; }
+  }
   .wvl-none { font-size: 14px; color: var(--muted); }
 
   /* ══════════════ DAY VIEW ══════════════ */
@@ -1186,103 +1216,13 @@
   .cal-cell.hol.selected { background: #F7D6E2; border-color: var(--accent2); }
   .cal-cell.sun:not(.hol):not(.selected) { background: #FEF6F9; border-color: #F4C0D1; }
   .cal-hol { font-size: clamp(10px, 1.5vw, 13px); font-weight: 700; color: #72243E; line-height: 1.2; margin: -2px 0 3px; word-break: break-all; }
-
-  .wk-wrap { background: #EAF3FA; padding: 8px 8px 16px; min-height: 70vh; color: #1b2a38; }
-  .wk-cap { font-size: clamp(13px, 1.9vw, 17px); color: #4a5a68; margin: 2px 4px 5px; }
-  .wk-row { display: grid; grid-template-columns: 40px minmax(84px, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 3px; padding: 2px; border: 2px solid transparent; border-radius: 8px; margin-bottom: 2px; cursor: pointer; }
-  .wk-row.sel { border-color: #185FA5; background: #fff; }
-  .wk-row.hd { cursor: default; }
-  .wk-h { font-size: clamp(12px, 1.9vw, 17px); color: #4a5a68; text-align: center; }
-  .wk-h .full { display: none; }
-  .wk-c { border-radius: 6px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(16px, 2.4vw, 26px); font-weight: 500; line-height: 1.2; border: 1.5px solid transparent; font-family: var(--sans); }
-  .wk-d { background: #fff; color: #1b2a38; }
-  .wk-d .n { font-size: clamp(20px, 3vw, 30px); font-weight: 500; line-height: 1.1; }
-  .wk-d small { font-size: clamp(11px, 1.6vw, 15px); font-weight: 400; }
-  .wk-d.hol { background: #FBEAF0; border-color: #ED93B1; color: #72243E; }
-  .wk-d.today { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .wk-w { background: #E6F1FB; color: #0C447C; }
-  .wk-w .wk-n { font-size: clamp(13px, 1.9vw, 19px); font-weight: 400; }
-  .wk-w .wk-t { font-size: clamp(14px, 2vw, 22px); }
-  .wk-off { background: #fff; color: #6a7a88; }
-  .wk-off .wk-n { font-size: clamp(14px, 2vw, 20px); font-weight: 400; }
-  .wk-gn { background: #EAF3DE; color: #27500A; }
-  .wk-sg { background: #DDF3E4; color: #0B4A2A; }
-  .wk-yl { background: #FFF8D6; color: #5A4A00; }
-  .wk-no { background: #f3f6f9; color: #9aa6b2; font-weight: 400; }
-  .wk-rd { background: #FCEBEB; border-color: #A32D2D; color: #791F1F; }
-  .wk-am { background: #FAC775; border-color: #BA7517; color: #412402; }
-  .wk-pv { border-style: dashed; border-width: 2px; }
-  .wk-prev { background: #EAF3FA; color: #444; }
-  .wk-sumbox { background: #fff; border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
-  .wk-sumt { font-size: clamp(14px, 2vw, 19px); color: #4a5a68; margin-bottom: 4px; }
-  .wk-sr { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: clamp(15px, 2.2vw, 22px); padding: 3px 0; border-top: 1px solid #e3ebf2; }
-  .wk-sr b { font-size: 1.25em; font-weight: 500; }
-  .wk-sr b.red { color: #A32D2D; }
-  .wk-sm { font-weight: 500; min-width: 4.8em; }
-  .wk-det { background: #fff; border: 1.5px solid #378ADD; border-radius: 12px; padding: 8px; margin-top: 8px; }
-  .wk-top { display: flex; gap: 5px; margin-bottom: 6px; }
-  .wk-dtb { width: 62px; border-radius: 8px; background: #EAF3FA; text-align: center; padding: 8px 0; color: #1b2a38; }
-  .wk-dtb.hol { background: #FBEAF0; color: #72243E; }
-  .wk-dtb .d { font-size: clamp(30px, 4.2vw, 44px); font-weight: 500; line-height: 1.1; }
-  .wk-dtb .y { font-size: clamp(16px, 2.2vw, 22px); }
-  .wk-wkb { flex: 1; border-radius: 8px; background: #E6F1FB; border: 1.5px solid #85B7EB; padding: 6px 10px; color: #0C447C; }
-  .wk-wkb.off { background: #f3f6f9; border-color: #cfd8e0; color: #4a5a68; }
-  .wk-wkb .a { font-size: clamp(24px, 3.6vw, 38px); font-weight: 500; line-height: 1.2; }
-  .wk-wkb .b { font-size: clamp(24px, 3.6vw, 38px); line-height: 1.2; }
-  .wk-wkb.off .b { font-size: clamp(15px, 2.2vw, 22px); }
-  .wk-b3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
-  .wk-bx { border-radius: 8px; padding: 8px 2px; text-align: center; border: 1.5px solid transparent; }
-  .wk-bx .l { font-size: clamp(14px, 2vw, 21px); white-space: nowrap; }
-  .wk-bx .v { font-size: clamp(30px, 4.4vw, 46px); font-weight: 500; line-height: 1.2; }
-  .wk-bx .k { font-size: 13px; height: 16px; }
-  .wk-bx.wk-pv { background: #fff; }
-  .wk-sub { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 2px 5px; }
-  .wk-sub .a { font-size: clamp(15px, 2.2vw, 22px); color: #4a5a68; }
-  .wk-sub .b { font-size: clamp(13px, 1.8vw, 17px); color: #185FA5; }
-  .wk-c5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .wk-ch { border-radius: 8px; padding: 6px 0 4px; text-align: center; border: 2px solid; cursor: pointer; min-width: 0; }
-  .wk-ch .n { font-size: clamp(14px, 2.2vw, 24px); white-space: nowrap; }
-  .wk-ch .v { font-size: clamp(23px, 4.2vw, 42px); font-weight: 500; line-height: 1.25; }
-  .wk-ch .m { font-size: clamp(13px, 2vw, 22px); white-space: nowrap; margin: 2px 1px 0; padding-top: 3px; border-top: 1px solid #c9d3dc; }
-  .wk-ch .k { font-size: clamp(13px, 1.8vw, 17px); height: 18px; }
-  .wk-ch.y { color: #5A4A00; } .wk-ch.g { color: #2F4A05; }
-  .wk-ch.pv { background: #fff; border-style: dashed; }
-
-  /* ══════════════ MK-113：週間グラフページ ══════════════ */
-  .wkg-wrap { background: #EAF3FA; padding: 8px 6px 14px; color: #1b2a38; min-height: 70vh; }
-  .wkg-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: clamp(14px, 1.9vw, 17px); margin: 0 4px 4px; }
-  .wkg-lg2 { font-size: clamp(12px, 1.6vw, 15px); }
-  .wkg-sw { display: inline-flex; align-items: center; gap: 6px; }
-  .wkg-sw i { display: inline-block; width: 22px; height: 7px; border-radius: 4px; }
-  .wkg-sw b { display: inline-block; width: 20px; height: 14px; border: 1.5px solid; border-radius: 3px; }
-  .wkg-cap { font-size: clamp(12px, 1.6vw, 15px); color: #4a5a68; margin: 0 4px 6px; }
-  .wkg-scroll { overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 10px; position: relative; }
-  .wkg-inner { display: flex; width: max-content; min-width: 100%; }
-  .wkg-left { position: sticky; left: 0; z-index: 3; flex: none; background: #fff; }
-  .wkg-right { flex: none; }
-  .wkg-hd { position: sticky; top: 0; z-index: 2; display: block; background: #fff; }
-  .wkg-bd { display: block; }
-  @media (max-width: 640px) { .wkg-cap { display: none; } }
-  .wk-ch.pv.y { border-color: #BA7517; } .wk-ch.pv.g { border-color: #639922; }
-  .wk-ch.sv.y { background: #FFF8D6; border-color: #FFF8D6; } .wk-ch.sv.g { background: #EEF8D0; border-color: #EEF8D0; }
-  .wk-ch.sv .m { border-top-color: #b9c28a; }
-  .wk-note { font-size: clamp(13px, 1.8vw, 17px); color: #4a5a68; margin: 5px 2px 0; }
-  .wk-btn { display: block; width: 100%; margin-top: 8px; background: #1a1a1a; color: #fff; font-size: clamp(22px, 3vw, 30px); font-weight: 500; text-align: center; padding: 14px; border-radius: 12px; border: none; cursor: pointer; font-family: var(--sans); }
-  .wk-ok { font-size: clamp(16px, 2.2vw, 22px); color: #2F4A05; text-align: center; margin-top: 8px; }
-  @media (min-width: 600px) {
-    .wk-row { grid-template-columns: 56px minmax(150px, 1.8fr) repeat(4, minmax(0, 1fr)); }
-    .wk-h .full { display: inline; } .wk-h .abb { display: none; }
-    .wk-w { flex-direction: row; gap: 8px; }
-    .wk-c { min-height: 60px; }
-    .wk-dtb { width: 84px; }
-  }
 </style>
 </head>
 <body>
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-118</div>
+    <div class="auth-logo">MK-119</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1297,7 +1237,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-118 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-119 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1305,7 +1245,6 @@
   <div class="tab-bar">
     <button class="tab active" onclick="switchView('month')">月</button>
     <button class="tab" onclick="switchView('day')">勤務</button>
-    <button class="tab" onclick="switchView('week')">週間</button>
     <button class="tab" onclick="switchView('stats')">統計</button>
     <button class="tab" onclick="switchView('sleep')">実睡眠</button>
     <button class="tab" onclick="switchView('spec')">仕様書</button>
@@ -1842,14 +1781,12 @@ function ssClear() {
 function switchView(v, keep) {
   view = v;
   document.querySelectorAll('.tab').forEach((t, i) => {
-    t.classList.toggle('active', ['month','day','week','stats','sleep','spec'][i] === v);
+    t.classList.toggle('active', ['month','day','stats','sleep','spec'][i] === v);
   });
   window._tlHasPos = false;
-  if (v === 'week' && !keep) wkInit(selectedDate);
   render();
 }
 function navPrev(opts) {
-  if (view === 'week') { wkShift(-1, opts); return; }
   if (view === 'timeline') { tlJumpDay(-1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()-7);
   else if (view === 'month' || view === 'sleep') cursor.setMonth(cursor.getMonth()-1);
@@ -1861,7 +1798,6 @@ function navPrev(opts) {
   if (opts && opts.slide) renderWithSlide('right'); else render();
 }
 function navNext(opts) {
-  if (view === 'week') { wkShift(1, opts); return; }
   if (view === 'timeline') { tlJumpDay(1); return; }
   if (view === 'month' && window._monthViewMode === 'week') weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()+7);
   else if (view === 'month' || view === 'sleep') cursor.setMonth(cursor.getMonth()+1);
@@ -1920,7 +1856,6 @@ function initSwipeNav() {
   c.addEventListener('pointercancel', () => { tracking = false; swiping = false; c.style.transform = 'translateX(0)'; });
 }
 function goToday() {
-  if (view === 'week') { selectedDate = fmtDate(today); wkInit(selectedDate); render(); return; }
   if (view === 'timeline') { tlGoToday(); return; }
   cursor = new Date(today.getFullYear(), today.getMonth(), 1);
   selectedDate = fmtDate(today);
@@ -1932,14 +1867,6 @@ function goToday() {
 function updateNavTitle() {
   const el = document.getElementById('navTitle');
   const nr = document.querySelector('.nav-row');
-  if (nr) nr.style.display = (view === 'week') ? 'none' : '';  // MK-115：週間ページはボタン行（日付・◀今日▶）なし
-  if (view === 'week') {
-    const wd = tlKeyToDate(window._wkFocus || selectedDate);
-    const mon = new Date(wd.getFullYear(), wd.getMonth(), wd.getDate() - ((wd.getDay() + 6) % 7));
-    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
-    el.textContent = `週間　${mon.getMonth()+1}/${mon.getDate()}〜${sun.getMonth()+1}/${sun.getDate()}`;
-    return;
-  }
   if (view === 'month' && window._monthViewMode === 'week') {
     const d0 = weekStart, d6 = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate()+6);
     el.textContent = `週間表示　${d0.getFullYear()}年${d0.getMonth()+1}月${d0.getDate()}日〜${d6.getMonth()+1}月${d6.getDate()}日`;
@@ -2351,11 +2278,12 @@ function tlDelete() {
 const TL_CALC = [
   { id:'arrive',  label:'会社到着時間', grp:'g' },
   { id:'commute', label:'出社時間',     grp:'g', def:'a2c' },
-  { id:'ready',   label:'準備開始時間', grp:'g', def:'c2r' },
-  { id:'wake',    label:'起床時間',     grp:'y', def:'r2w' },
+  { id:'ready',   label:'準備開始時間', grp:'t', def:'c2r' },
+  { id:'wake',    label:'起床時間',     grp:'p', def:'r2w' },
   { id:'sleep',   label:'就寝時間',     grp:'y', def:'sleep' }
 ];
-const TL_GRP = { g:{ bg:'#EEF8D0', bd:'#9CC83A', fg:'#2F4A05' }, y:{ bg:'#FFF8D6', bd:'#E0C040', fg:'#5A4A00' } };
+const TL_GRP = { g:{ bg:'#EEF8D0', bd:'#9CC83A', fg:'#2F4A05' }, y:{ bg:'#FFF8D6', bd:'#E0C040', fg:'#5A4A00' },
+  t:{ bg:'#DDF3EA', bd:'#1D9E75', fg:'#0F6E56' }, p:{ bg:'#FBE3EE', bd:'#E8458B', fg:'#A8225A' } };   // MK-119：準備開始＝青緑、起床＝ピンク
 function tlBackTxt(m) { const h = Math.floor(m / 60), mi = m % 60; return (h ? `${h}時間${mi ? mi + '分' : ''}` : `${mi}分`) + '前'; }
 function tlMod(m) { return ((m % 1440) + 1440) % 1440; }
 function tlCalcTimes(C) { const t = [C.A]; for (let i = 1; i < TL_CALC.length; i++) t.push(t[i-1] - C.backs[i]); return t; }   // 分（会社到着日の0:00基準。前日は負）
@@ -2415,11 +2343,7 @@ function tlCalcRender() {
     h += `<div class="tl-crow" style="background:${g.bg};border-color:${g.bd};color:${g.fg}" onclick="tlCalcTime(${i})"><span class="tl-cl">${st.label}</span><span class="tl-cv">${t[i] < 0 ? '<small>前日 </small>' : ''}${tlHM(t[i])}</span></div>`;
   });
   h += tlCalcInfoHtml(C, t);
-  if (window._wkFlow === C.key) {
-    h += `<button class="tl-b pri" onclick="tlCalcSave()">確定して週間へ</button>`;
-  } else {
     h += `<button class="tl-b pri" onclick="tlCalcSave()">まとめて確定</button><button class="tl-b" onclick="tlClose()">キャンセル</button><button class="tl-b del" onclick="tlCalcClearAsk()">この日の逆算をすべて消す</button>`;
-  }
   tlModal(h, false);
 }
 // スクロール式の「時間」「分」選択
@@ -2565,10 +2489,7 @@ function tlCalcSave() {
   if (!C) return;
   const t = tlCalcTimes(C);
   TL_CALC.forEach((st, i) => tlSetVal(C.key, st.id, tlHHMM(t[i])));
-  const flowKey = (window._wkFlow === C.key) ? C.key : null;   // MK-112：勤務入力確定からの流れ
-  window._wkFlow = null;
   tlClose();
-  if (flowKey && wkAfterEntry(flowKey)) return;
   tlRefresh();
 }
 function render() {
@@ -2576,7 +2497,6 @@ function render() {
   if (view === 'month')      renderMonth();
   else if (view === 'day')   renderDay();
   else if (view === 'timeline') renderTimeline();
-  else if (view === 'week')  renderWeekTab();
   else if (view === 'stats') renderStats();
   else if (view === 'sleep') renderSleepReal();
   else if (view === 'spec')  renderSpec();
@@ -2594,6 +2514,10 @@ function renderMonthList(c, year, month, todayKey, toggleBtn) {
   }
   function lifeHtml(icon, val) {
     return `<span class="wvl-life"><span class="wvl-life-icon">${icon}</span>${val || '—'}</span>`;
+  }
+  // MK-119：生活時間は、項目名と時間を同じ大きさ・色分けのチップで表示
+  function lifeChip(cls, label, val) {
+    return `<span class="wvl-lc ${cls}"><span>${label}</span><span>${val || '—'}</span></span>`;
   }
 
   let blocks = '';
@@ -2618,7 +2542,7 @@ function renderMonthList(c, year, month, todayKey, toggleBtn) {
     if (info) {
       const bc = info.type === 'work' ? 'b-work' : info.type === 'holiday' ? 'b-off' : info.type === 'paid' ? 'b-off' : info.type === 'plan' ? 'b-plan' : 'b-off';
       shiftBadge = `<span class="wvl-badge ${bc}">${info.label}</span>`;
-      if (info.start && info.end) timeRange = `<span class="wvl-sep">|</span><span class="wvl-timerange">${info.start}–${info.end}</span>`;
+      if (info.start && info.end) timeRange = `<span class="wvl-sep">|</span><span class="wvl-timerange"><span class="wvl-ts">${info.start}</span>–<span class="wvl-te">${info.end}</span></span>`;
     }
 
     // サマリー
@@ -2660,17 +2584,20 @@ function renderMonthList(c, year, month, todayKey, toggleBtn) {
           ${metricHtml('睡眠', sm === null ? '—' : fmtMin(sm), sleepCls)}
         </div>
         <div class="wvl-row2">
-          ${lifeHtml('💤', life.sleep)}
-          ${lifeHtml('☀️', life.wake)}
-          ${lifeHtml('🚿', life.ready)}
-          ${lifeHtml('🚃', life.commute)}
-          ${irodoriHtml}
+          <div class="wvl-chips">
+            ${lifeChip('lc-sleep', '就寝時間', life.sleep)}
+            ${lifeChip('lc-wake', '起床時間', life.wake)}
+            ${lifeChip('lc-ready', '準備開始時間', life.ready)}
+            ${lifeChip('lc-commute', '出社時間', life.commute)}
+            ${lifeChip('lc-arrive', '会社到着時間', (rec.calc || {}).arriveTime)}
+          </div>
+          <div class="wvl-irow">${irodoriHtml}</div>
         </div>
       </div>
     </div>`;
   }
 
-  c.innerHTML = `<div style="background:var(--bg);padding-bottom:24px;">${toggleBtn}<div style="padding:4px 10px 0;">${blocks}</div></div>`;
+  c.innerHTML = `<div class="wvl-big" style="background:var(--bg);padding-bottom:24px;">${toggleBtn}<div style="padding:4px 10px 0;">${blocks}</div></div>`;
 }
 
 // ══════════════════════════════════════════
@@ -2855,8 +2782,8 @@ function renderMonthWeek(c, toggleBtn) {
     { label: '睡眠間時間',     get: (m,k) => m.postWorkMin !== null ? fmtMin(m.postWorkMin) : (prevWorkOf(k) && !m.sleepTime ? NI : '-'), danger: m => m.postWorkMin !== null && m.postWorkMin < 90, bg:'#DDF3E4', fg:'#0B4A2A' },
     { label: '睡眠時間',       get: (m,k) => m.sleepMin !== null ? fmtMin(m.sleepMin) : niLife(k, ''), danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
     { label: '就寝時間',       get: (m,k) => niLife(k, m.sleepTime),   danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
-    { label: '起床時間',       get: (m,k) => niLife(k, m.wakeTime),    danger: () => false, bg:'#FFF8D6', fg:'#5A4A00' },
-    { label: '準備開始時間',   get: (m,k) => niLife(k, m.readyTime),   danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
+    { label: '起床時間',       get: (m,k) => niLife(k, m.wakeTime),    danger: () => false, bg:'#FBE3EE', fg:'#A8225A' },
+    { label: '準備開始時間',   get: (m,k) => niLife(k, m.readyTime),   danger: () => false, bg:'#DDF3EA', fg:'#0F6E56' },
     { label: '出社時間',       get: (m,k) => niLife(k, m.commuteTime), danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
     { label: '会社到着時間',   get: (m,k) => niLife(k, m.arriveTime),  danger: () => false, bg:'#EEF8D0', fg:'#2F4A05' },
   ];
@@ -3022,11 +2949,6 @@ function companyHolidayPanelHtml(year, month) {
 // 週間タブ（MK-107〜）：生活時刻・勤務間・睡眠間の計算（MK-113で表示は週間グラフページに差し替え）
 // ══════════════════════════════════════════
 var WK_ORDER = ['arrive', 'commute', 'ready', 'wake', 'sleep'];
-function wkFmtDur(m) {
-  if (m === null || m === undefined || isNaN(m)) return '—';
-  const h = Math.floor(m / 60), mi = m % 60;
-  return h ? `${h}時間${mi ? mi + '分' : ''}` : `${mi}分`;
-}
 // 生活時刻（保存済み＋仮）。abs＝その日の0:00を基準にした分（前日は負）
 function wkLife(key) {
   const rec = appData[key] || {};
@@ -3054,55 +2976,6 @@ function wkLife(key) {
   res.anyProv = WK_ORDER.some(id => res.items[id].prov);
   return res;
 }
-// 1日ぶんの数値
-function wkMetrics(key) {
-  const info = getShiftInfo(key);
-  const isWork = !!(info && info.type === 'work');
-  const m = { key, info, isWork, iv: null, gap: null, gapNone: false, sleepDur: null, provGap: false, provSleep: false, pv: null, L: null };
-  if (!isWork) return m;
-  m.iv = getIntervalHours(key);
-  const L = wkLife(key);
-  m.L = L;
-  m.pv = tlPrevEnd(key);
-  if (L.chain) {
-    const s = L.items.sleep, w = L.items.wake;
-    m.provSleep = s.prov || w.prov;
-    m.sleepDur = w.abs - s.abs;
-    if (m.pv) {
-      const g = s.abs - m.pv.abs;
-      m.provGap = s.prov;
-      if (g >= 0) m.gap = g;
-      else if (s.prov) m.gapNone = true;   // 仮の就寝が前日の勤務終了より前＝睡眠間時間がない
-    }
-  }
-  return m;
-}
-function wkIvCls(v) { return v === null ? 'wk-no' : v < 600 ? 'wk-rd' : v < 660 ? 'wk-am' : 'wk-gn'; }
-function wkGapCls(m) { return m.gapNone ? 'wk-rd' : m.gap === null ? 'wk-no' : m.gap < 90 ? 'wk-rd' : m.gap < 120 ? 'wk-am' : 'wk-sg'; }
-function wkInit(F) {
-  window._wkFocus = F;
-  window._wkFrom = dkAdd(F, -14);
-  window._wkTo = dkAdd(F, 28);
-  window._wkScrollTo = F;
-}
-// ナビの◀▶：1週間ずつ動く
-function wkShift(n, opts) {
-  const F = dkAdd(window._wkFocus || selectedDate, 7 * n);
-  selectedDate = F;
-  if (!window._wkFrom || F < window._wkFrom || F > window._wkTo) { window._wkFrom = dkAdd(F, -14); window._wkTo = dkAdd(F, 28); }
-  window._wkFocus = F;
-  window._wkScrollTo = F;
-  render();
-}
-// 勤務入力→生活時刻の確定のあと、週間グラフページのその日の行に自動で移る
-function wkAfterEntry(key) {
-  const i = getShiftInfo(key);
-  if (!i || i.type !== 'work') return false;
-  selectedDate = key;
-  wkInit(key);
-  switchView('week', true);
-  return true;
-}
 // 逆算設定の一覧画面を開く（保存済みの時刻はそのまま、無いところは初期値の仮の値で並べる）
 function tlCalcOpenFromLife(key) {
   const L = wkLife(key);
@@ -3124,319 +2997,6 @@ function wkChip(key, id) {
   if (info && info.type === 'work' && info.start) tlCalcOpenFromLife(key);
   else tlEdit(null, key, id);
 }
-function wkMonthCount(y, mo) {
-  const dim = new Date(y, mo + 1, 0).getDate();
-  let n1 = 0, n2 = 0, prov = 0;
-  for (let d = 1; d <= dim; d++) {
-    const mt = wkMetrics(fmtDate(new Date(y, mo, d)));
-    if (!mt.isWork) continue;
-    if (mt.iv !== null && mt.iv < 600) n1++;
-    if (mt.gapNone || (mt.gap !== null && mt.gap < 120)) { n2++; if (mt.provGap) prov++; }
-  }
-  return { n1, n2, prov };
-}
-// ══════════════════════════════════════════
-// 週間グラフページ（MK-113）：縦＝日、横＝時刻（3:00〜翌3:00）。5本の折れ線＋勤務間・睡眠間の枠。上下スクロールで前後の日を見る
-// ══════════════════════════════════════════
-var WKG = { RH: 116, FH: 28 };
-var WKG_SER = [
-  { id: 'wake',    n: '起床',     c: '#E8458B', t: '#A8225A', bc: '#E8458B' },
-  { id: 'commute', n: '出社',     c: '#9BD21B', t: '#4A6A00', bc: '#9BD21B' },
-  { id: 'start',   n: '勤務開始', c: '#378ADD', t: '#185FA5', bc: '#378ADD' },
-  { id: 'end',     n: '勤務終了', c: '#534AB7', t: '#3C3489', bc: '#534AB7' },
-  { id: 'sleep',   n: '就寝',     c: '#FFD60A', t: '#8A6A00', bc: '#BA9A00', ring: true }
-];
-var WKG_TYPE = {
-  h: { cell: '#FBEAF0', row: '#FBEAF0', op: 0.55, fg: '#72243E' },
-  u: { cell: '#FEF6F9', row: '#FEF6F9', op: 0.9,  fg: '#A32D2D' },
-  s: { cell: '#E3EFFB', row: '#EEF5FD', op: 0.9,  fg: '#185FA5' },
-  w: { cell: '#F4F6F8', row: '#FFFFFF', op: 0,    fg: '#1b2a38' }
-};
-function wkgHour(min) { let h = tlMod(Math.round(min)) / 60; if (h < 3) h += 24; return h; }
-function wkgT(h) { const m = Math.round(h * 60); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; }
-function wkgType(key) {
-  if (holidayName(key)) return 'h';
-  const dow = tlKeyToDate(key).getDay();
-  return dow === 0 ? 'u' : dow === 6 ? 's' : 'w';
-}
-// 1日ぶんの点の位置（時間。3〜27）。確定していない生活時刻は点を出さない
-function wkgDay(key) {
-  const info = getShiftInfo(key);
-  const d = { key, info, isWork: !!(info && info.type === 'work'), v: { wake: null, commute: null, start: null, end: null, sleep: null }, arr: null, iv: null, gap: null, sleepMissing: false };
-  if (!d.isWork) return d;
-  if (info.start) d.v.start = wkgHour(parseTime(info.start));
-  if (info.end) d.v.end = wkgHour(parseTime(info.end));
-  d.iv = getIntervalHours(key);
-  const L = wkLife(key);
-  if (L.chain) {
-    ['wake', 'commute', 'sleep'].forEach(id => { const it = L.items[id]; if (it && !it.prov) d.v[id] = wkgHour(it.abs); });
-    if (L.items.arrive && !L.items.arrive.prov) d.arr = wkgHour(L.items.arrive.abs);   // MK-118：会社到着（確定したものだけ）
-    const s = L.items.sleep, pv = tlPrevEnd(key);
-    if (s && !s.prov && pv) { const g = s.abs - pv.abs; if (g >= 0) d.gap = g; }
-  }
-  d.sleepMissing = d.v.sleep === null;
-  return d;
-}
-function wkgChipCol(kind, v) {
-  if (v === null || v === undefined) return { bg: '#F1EFE8', bd: '#B4B2A9', fg: '#5F5E5A' };
-  const r = kind === 'k' ? 600 : 90, y = kind === 'k' ? 660 : 120;
-  if (v < r) return { bg: '#FCEBEB', bd: '#A32D2D', fg: '#791F1F' };
-  if (v < y) return { bg: '#FAEEDA', bd: '#BA7517', fg: '#412402' };
-  return { bg: '#DDF3E4', bd: '#2E8B57', fg: '#0B4A2A' };
-}
-function wkgHitSeg(list, b) {
-  let c = 0;
-  list.forEach(g => {
-    const dx = g[2] - g[0], dy = g[3] - g[1], n = Math.ceil(Math.sqrt(dx * dx + dy * dy) / 3);
-    for (let k = 0; k <= n; k++) {
-      const px = g[0] + dx * k / n, py = g[1] + dy * k / n;
-      if (px > b.x - 2 && px < b.x + b.w + 2 && py > b.y - 2 && py < b.y + b.h + 2) { c++; break; }
-    }
-  });
-  return c;
-}
-function wkgHitPts(list, b) { let c = 0; list.forEach(p => { if (p[0] > b.x - 9 && p[0] < b.x + b.w + 9 && p[1] > b.y - 9 && p[1] < b.y + b.h + 9) c++; }); return c; }
-function wkgOv(a, b) { return a.x < b.x + b.w + 3 && b.x < a.x + a.w + 3 && a.y < b.y + b.h + 3 && b.y < a.y + a.h + 3; }
-function wkgGeom(cw) {
-  if (cw >= 640) { const LW = 228, pw = Math.max(cw - LW - 30, 540); return { wide: true, LW, pw, x0: 84, x1: pw - 14 }; }
-  return { wide: false, LW: 124, pw: 960, x0: 78, x1: 946 };
-}
-// 時刻の札を、線・点・ほかの札になるべくかぶらない位置に置く（8方向×3段階から選ぶ）
-function wkgPlace(rows, G) {
-  const RH = WKG.RH, FH = WKG.FH, n = rows.length;
-  const X = h => G.x0 + (G.x1 - G.x0) * (h - 3) / 24;
-  const Yc = i => RH * i + RH / 2;
-  const segs = rows.map(() => []), pts = rows.map(() => []), placed = rows.map(() => []);
-  WKG_SER.forEach(s => rows.forEach((r, i) => {
-    const h = r.v[s.id]; if (h === null) return;
-    pts[i].push([X(h), Yc(i)]);
-    const h2 = i + 1 < n ? rows[i + 1].v[s.id] : null;
-    if (h2 !== null) segs[i].push([X(h), Yc(i), X(h2), Yc(i + 1)]);
-  }));
-  const out = [];
-  // MK-118（案D）：勤務開始の点の右に、出社・着(会社到着)・勤務開始の札を同じ大きさで縦に並べる
-  const grouped = {};
-  rows.forEach((r, i) => {
-    if (r.v.start === null) return;
-    const cx = X(r.v.start), cy = Yc(i);
-    const items = [];
-    if (r.v.commute !== null) items.push({ id: 'commute', t: wkgT(r.v.commute) });
-    if (r.arr !== null) items.push({ id: 'arrive', t: '着' + wkgT(r.arr) });
-    items.push({ id: 'start', t: wkgT(r.v.start) });
-    const w = Math.max.apply(null, items.map(it => (it.t.length - 1) * 12.4 + 24));
-    const m = items.length, tot = m * FH + (m - 1) * 3, top = cy - tot / 2;
-    const mk = x => items.map((it, k) => ({ id: it.id, t: it.t, b: { x, y: top + k * (FH + 3), w, h: FH } }));
-    const score = list => {
-      let sc = 0;
-      list.forEach(o => {
-        for (let k = Math.max(0, i - 1); k <= Math.min(n - 1, i + 1); k++) sc += wkgHitSeg(segs[k], o.b) * 10 + wkgHitPts(pts[k], o.b) * 15;
-        if (o.b.x < 4 || o.b.x + o.b.w > G.pw - 4) sc += 40;
-      });
-      return sc;
-    };
-    const right = mk(cx + 12), left = mk(cx - 12 - w);
-    const pick = (score(right) - 25 <= score(left)) ? right : left;
-    pick.forEach(o => { placed[i].push(o.b); out.push({ id: o.id, i, b: o.b, t: o.t }); });
-    grouped[i] = true;
-  });
-  WKG_SER.forEach(s => rows.forEach((r, i) => {
-    if (grouped[i] && (s.id === 'commute' || s.id === 'start')) return;
-    const h = r.v[s.id]; if (h === null) return;
-    const cx = X(h), cy = Yc(i), txt = wkgT(h), w = (txt.length - 1) * 12.4 + 24;
-    let best = null;
-    [10, 24, 40].forEach(d => {
-      const e = d * 0.72;
-      [[cx + d, cy - FH / 2], [cx - d - w, cy - FH / 2], [cx - w / 2, cy - d - FH], [cx - w / 2, cy + d], [cx + e, cy - e - FH], [cx - e - w, cy - e - FH], [cx + e, cy + e], [cx - e - w, cy + e]].forEach((c, ci) => {
-        const b = { x: c[0], y: c[1], w, h: FH };
-        let sc = d * 0.15;
-        for (let k = Math.max(0, i - 1); k <= Math.min(n - 1, i + 1); k++) {
-          sc += wkgHitSeg(segs[k], b) * 10 + wkgHitPts(pts[k], b) * 15;
-          placed[k].forEach(p => { if (wkgOv(b, p)) sc += 30; });
-        }
-        if (s.id === 'wake' && ci === 1) sc -= 8;      // 起床の札は、できるだけ点の左側に
-        if (b.x < 4 || b.x + b.w > G.pw - 4) sc += 40;
-        if (b.y < 2 || b.y + b.h > n * RH - 2) sc += 40;
-        if (!best || sc < best.sc) best = { sc, b };
-      });
-    });
-    placed[i].push(best.b);
-    out.push({ id: s.id, i, b: best.b, t: txt });
-  }));
-  return out;
-}
-function wkgSpan() { return Math.round((tlKeyToDate(window._wkTo) - tlKeyToDate(window._wkFrom)) / 86400000); }
-function wkgOnScroll(e) {
-  const sc = e.currentTarget;
-  window._wkSTop = sc.scrollTop; window._wkSLeft = sc.scrollLeft;
-  if (window._wkBusy) return;
-  const RH = WKG.RH;
-  if (sc.scrollTop < RH * 1.5 && wkgSpan() < 240) {
-    window._wkBusy = true; window._wkFrom = dkAdd(window._wkFrom, -14); window._wkAdjust = 14 * RH;
-    setTimeout(() => { render(); window._wkBusy = false; }, 0);
-  } else if (sc.scrollTop + sc.clientHeight > sc.scrollHeight - RH * 1.5 && wkgSpan() < 240) {
-    window._wkBusy = true; window._wkTo = dkAdd(window._wkTo, 14);
-    setTimeout(() => { render(); window._wkBusy = false; }, 0);
-  }
-}
-function wkgTap(key, id) {
-  window._wkFocus = key; selectedDate = key;
-  if (id === 'start' || id === 'end') { switchView('day'); return; }
-  wkChip(key, id);
-}
-function wkgOpenDay(key) { window._wkFocus = key; selectedDate = key; switchView('day'); }
-function wkgChipTap(key) { window._wkFocus = key; selectedDate = key; wkChip(key, 'sleep'); }
-function renderWeekTab() {
-  const c = document.getElementById('viewContainer');
-  if (!window._wkFocus) window._wkFocus = selectedDate;
-  const F = window._wkFocus;
-  if (!window._wkFrom || !window._wkTo || F < window._wkFrom || F > window._wkTo) { window._wkFrom = dkAdd(F, -14); window._wkTo = dkAdd(F, 28); }
-  const cw = c.clientWidth || window.innerWidth;
-  window._wkCw = cw;
-  const G = wkgGeom(cw);
-  const keys = [];
-  for (let k = window._wkFrom; k <= window._wkTo && keys.length < 300; k = dkAdd(k, 1)) keys.push(k);
-  const rows = keys.map(wkgDay);
-  const n = rows.length, RH = WKG.RH, H = n * RH, HD = 48;
-  const todayKey = fmtDate(today);
-  const r1 = v => Math.round(v * 10) / 10;
-  const X = h => r1(G.x0 + (G.x1 - G.x0) * (h - 3) / 24);
-  const Yc = i => RH * i + RH / 2;
-  const labs = wkgPlace(rows, G);
-  const lw = G.wide ? 82 : 50;
-  let L = '', R = '';
-  rows.forEach((r, i) => {
-    const key = r.key, dt = tlKeyToDate(key), dow = dt.getDay(), ty = wkgType(key), col = WKG_TYPE[ty];
-    const y = RH * i, cy = Yc(i), hn = holidayName(key);
-    const mon = dow === 1;
-    const lineSt = `stroke="#1b2a38" stroke-opacity="${mon ? 0.5 : 0.15}" stroke-width="${mon ? 2 : 1}"`;
-    // ── 右（グラフ）
-    R += `<rect x="0" y="${y}" width="${G.pw}" height="${RH}" fill="${col.row}" fill-opacity="${col.op}"/>`;
-    R += `<line x1="0" x2="${G.pw}" y1="${y}" y2="${y}" ${lineSt}/>`;
-    if (!r.isWork) {
-      const lb = r.info ? String(r.info.label) : '未設定';
-      R += `<text x="${r1((G.x0 + G.x1) / 2)}" y="${cy + 7}" text-anchor="middle" font-size="20" fill="#8a96a2">${lb}</text>`;
-    }
-    // ── 左（日付・勤務間・睡眠間）
-    L += `<rect x="0" y="${y}" width="${G.LW}" height="${RH}" fill="${col.row}" fill-opacity="${col.op}"/>`;
-    L += `<line x1="0" x2="${G.LW}" y1="${y}" y2="${y}" ${lineSt}/>`;
-    const dl = (dt.getDate() === 1 || i === 0) ? `${dt.getMonth() + 1}/${dt.getDate()}` : `${dt.getDate()}日`;
-    const mx = G.wide ? 6 : 4;
-    let sl = r.info ? String(r.info.label) : '';
-    if (sl.length > mx) sl = sl.slice(0, mx) + '…';
-    const cx0 = lw / 2;
-    L += `<g onclick="wkgOpenDay('${key}')" style="cursor:pointer"><rect x="0" y="${y}" width="${lw}" height="${RH}" fill="${col.cell}"/>`;
-    if (key === todayKey) L += `<rect x="1.5" y="${y + 1.5}" width="${lw - 3}" height="${RH - 3}" fill="none" stroke="#185FA5" stroke-width="3" rx="4"/>`;
-    L += `<text x="${cx0}" y="${cy - 12}" text-anchor="middle" font-size="${G.wide ? 24 : 22}" font-weight="500" fill="${col.fg}">${DOW[dow]}</text>`;
-    L += `<text x="${cx0}" y="${cy + 10}" text-anchor="middle" font-size="${G.wide ? 17 : 15}" fill="${col.fg}">${dl}</text>`;
-    if (sl) L += `<text x="${cx0}" y="${cy + 29}" text-anchor="middle" font-size="12" fill="${col.fg}" fill-opacity="0.85">${sl}</text>`;
-    if (hn) L += `<text x="${cx0}" y="${cy + 45}" text-anchor="middle" font-size="11" fill="#72243E">${String(hn).slice(0, G.wide ? 5 : 4)}</text>`;
-    L += `</g>`;
-    if (key === F) L += `<rect x="0" y="${y}" width="5" height="${RH}" fill="#185FA5"/>`;
-    // 勤務間・睡眠間の枠
-    const ck = wkgChipCol('k', r.iv), cm = wkgChipCol('m', r.gap);
-    const txK = r.iv === null ? '—' : tlHMdur(r.iv);
-    let txM = r.gap === null ? '—' : tlHMdur(r.gap);
-    const miss = r.isWork && r.sleepMissing && r.gap === null;
-    const mClick = r.isWork ? ` onclick="wkgChipTap('${key}')" style="cursor:pointer"` : '';
-    if (G.wide) {
-      L += `<g><rect x="88" y="${cy - 17}" width="62" height="34" rx="7" fill="${ck.bg}" stroke="${ck.bd}" stroke-width="1.5"/><text x="119" y="${cy + 7}" text-anchor="middle" font-size="18" font-weight="500" fill="${ck.fg}">${txK}</text></g>`;
-      L += `<g${mClick}><rect x="156" y="${cy - 17}" width="62" height="34" rx="7" fill="${cm.bg}" stroke="${cm.bd}" stroke-width="1.5"${miss ? ' stroke-dasharray="4 3"' : ''}/><text x="187" y="${cy + (miss ? 6 : 7)}" text-anchor="middle" font-size="${miss ? 14 : 18}" font-weight="500" fill="${cm.fg}">${miss ? '未確定' : txM}</text></g>`;
-    } else {
-      L += `<g><rect x="52" y="${cy - 36}" width="68" height="32" rx="7" fill="${ck.bg}" stroke="${ck.bd}" stroke-width="1.5"/><text x="57" y="${cy - 15}" font-size="13" fill="${ck.fg}">勤</text><text x="115" y="${cy - 14}" text-anchor="end" font-size="17" font-weight="500" fill="${ck.fg}">${txK}</text></g>`;
-      L += `<g${mClick}><rect x="52" y="${cy + 4}" width="68" height="32" rx="7" fill="${cm.bg}" stroke="${cm.bd}" stroke-width="1.5"${miss ? ' stroke-dasharray="4 3"' : ''}/><text x="57" y="${cy + 25}" font-size="13" fill="${cm.fg}">睡</text><text x="115" y="${cy + 26}" text-anchor="end" font-size="${miss ? 13 : 17}" font-weight="500" fill="${cm.fg}">${miss ? '未確定' : txM}</text></g>`;
-    }
-  });
-  L += `<line x1="0" x2="${G.LW}" y1="${H}" y2="${H}" stroke="#1b2a38" stroke-opacity="0.15"/><line x1="${G.LW - 1}" x2="${G.LW - 1}" y1="0" y2="${H}" stroke="#1b2a38" stroke-opacity="0.35" stroke-width="1.5"/>`;
-  R += `<line x1="0" x2="${G.pw}" y1="${H}" y2="${H}" stroke="#1b2a38" stroke-opacity="0.15"/>`;
-  // 時刻の縦線
-  let HR = '';
-  for (let t = 3; t <= 27; t += 2) {
-    const xx = X(t), major = (t % 6 === 3);
-    R += `<line x1="${xx}" x2="${xx}" y1="0" y2="${H}" stroke="#1b2a38" stroke-opacity="${major ? 0.25 : 0.1}"${major ? '' : ' stroke-dasharray="3 5"'}/>`;
-    if (major || (G.x1 - G.x0) / 24 >= 28) HR += `<text x="${t === 3 ? xx + 14 : xx}" y="36" text-anchor="middle" font-size="${major ? 16 : 13}" fill="#1b2a38" fill-opacity="${major ? 0.9 : 0.6}">${t % 24}:00</text>`;
-  }
-  // 折れ線（連続する日だけつなぐ）
-  WKG_SER.forEach(s => {
-    let run = [];
-    const flush = () => {
-      if (run.length > 1) {
-        const d = 'M' + run.join(' L');
-        if (s.ring) R += `<path d="${d}" fill="none" stroke="#BA9A00" stroke-width="7" stroke-linejoin="round" stroke-opacity="0.55"/>`;
-        R += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="4" stroke-linejoin="round"/>`;
-      }
-      run = [];
-    };
-    rows.forEach((r, i) => { const h = r.v[s.id]; if (h === null) flush(); else run.push(`${X(h)},${Yc(i)}`); });
-    flush();
-  });
-  // 点と時刻の札
-  const serOf = {}; WKG_SER.forEach(s => serOf[s.id] = s);
-  const ARR_SER = { c: '#9BD21B', t: '#4A6A00', bc: '#9BD21B' };   // 会社到着の札（点・線はなし）
-  labs.forEach(l => {
-    const r = rows[l.i], isArr = l.id === 'arrive', s = isArr ? ARR_SER : serOf[l.id], cy = Yc(l.i), b = l.b;
-    R += `<g onclick="wkgTap('${r.key}','${l.id}')" style="cursor:pointer">`;
-    if (!isArr) {
-      const cx = X(r.v[l.id]);
-      if (s.ring) R += `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#BA9A00" fill-opacity="0.6"/>`;
-      R += `<circle cx="${cx}" cy="${cy}" r="6" fill="${s.c}"/>`;
-    }
-    R += `<rect x="${r1(b.x)}" y="${r1(b.y)}" width="${r1(b.w)}" height="${b.h}" rx="7" fill="#fff" fill-opacity="0.94" stroke="${s.bc}" stroke-width="2"/>`;
-    R += `<text x="${r1(b.x + b.w / 2)}" y="${r1(b.y + b.h - 7)}" text-anchor="middle" font-size="20" font-weight="500" fill="${s.t}">${l.t}</text></g>`;
-  });
-  // 見出し（上に固定）
-  let LH = '';
-  if (G.wide) LH = `<text x="119" y="40" text-anchor="middle" font-size="14" font-weight="500" fill="#1b2a38">勤務間</text><text x="187" y="40" text-anchor="middle" font-size="14" font-weight="500" fill="#1b2a38">睡眠間</text>`;
-  else LH = `<text x="86" y="26" text-anchor="middle" font-size="12" fill="#1b2a38">勤=勤務間</text><text x="86" y="42" text-anchor="middle" font-size="12" fill="#1b2a38">睡=睡眠間</text>`;
-  const hdLine = w => `<line x1="0" x2="${w}" y1="${HD - 1}" y2="${HD - 1}" stroke="#1b2a38" stroke-opacity="0.4" stroke-width="1.5"/>`;
-
-  const legend = WKG_SER.map(s => `<span class="wkg-sw"><i style="background:${s.c};${s.ring ? 'outline:1px solid #BA9A00;' : ''}"></i>${s.n}</span>`).join('');
-  const chipLg = `<span class="wkg-sw"><b style="background:#FCEBEB;border-color:#A32D2D"></b>勤務間10時間未満／睡眠間1:30未満</span><span class="wkg-sw"><b style="background:#FAEEDA;border-color:#BA7517"></b>11時間未満／2:00未満</span><span class="wkg-sw"><b style="background:#DDF3E4;border-color:#2E8B57"></b>それ以上</span>`;
-
-  c.innerHTML = `<div class="wkg-wrap">
-    <div class="wkg-lg">${legend}</div>
-    <div class="wkg-lg wkg-lg2">${chipLg}</div>
-    <div class="wkg-scroll" id="wkgScroll"><div class="wkg-inner">
-      <div class="wkg-left" style="width:${G.LW}px">
-        <svg class="wkg-hd" width="${G.LW}" height="${HD}" viewBox="0 0 ${G.LW} ${HD}"><rect width="${G.LW}" height="${HD}" fill="#fff"/>${LH}${hdLine(G.LW)}</svg>
-        <svg class="wkg-bd" width="${G.LW}" height="${H}" viewBox="0 0 ${G.LW} ${H}">${L}</svg>
-      </div>
-      <div class="wkg-right" style="width:${G.pw}px">
-        <svg class="wkg-hd" width="${G.pw}" height="${HD}" viewBox="0 0 ${G.pw} ${HD}"><rect width="${G.pw}" height="${HD}" fill="#fff"/>${HR}${hdLine(G.pw)}</svg>
-        <svg class="wkg-bd" width="${G.pw}" height="${H}" viewBox="0 0 ${G.pw} ${H}">${R}</svg>
-      </div>
-    </div></div>
-  </div>`;
-
-  const sc = document.getElementById('wkgScroll');
-  if (sc) {
-    const top = sc.getBoundingClientRect().top;
-    sc.style.height = Math.max(380, Math.min(H + HD, window.innerHeight - top - 50)) + 'px';
-    if (window._wkScrollTo) {
-      const idx = keys.indexOf(window._wkScrollTo);
-      sc.scrollTop = idx >= 0 ? Math.max(0, RH * idx - RH * 1.3) : 0;
-      sc.scrollLeft = 0;
-      window._wkScrollTo = null;
-    } else {
-      sc.scrollTop = (window._wkSTop || 0) + (window._wkAdjust || 0);
-      sc.scrollLeft = window._wkSLeft || 0;
-    }
-    window._wkAdjust = 0;
-    window._wkSTop = sc.scrollTop; window._wkSLeft = sc.scrollLeft;
-    sc.addEventListener('scroll', wkgOnScroll, { passive: true });
-  }
-  if (!window._wkgResizeBound) {
-    window._wkgResizeBound = true;
-    let tm = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(tm);
-      tm = setTimeout(() => {
-        const cc = document.getElementById('viewContainer');
-        if (view === 'week' && cc && cc.clientWidth !== window._wkCw) render();
-      }, 250);
-    });
-  }
-}
-
 function renderCalCell(year, month, day, dateKey, other, todayKey) {
   const dow = new Date(year, month, day).getDay();
   const isToday = dateKey === todayKey;
@@ -3745,8 +3305,8 @@ function renderDay() {
       <div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><span style="font-size:14px;color:#185FA5;font-weight:700;">就寝〜会社到着の5つの枠をタップして入力</span></div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
         ${_chip('就寝時間', _hm(life.sleep), '#FFF8D6', '#5A4A00', false, 'sleep')}
-        ${_chip('起床時間', _hm(life.wake), '#FFF8D6', '#5A4A00', false, 'wake')}
-        ${_chip('準備開始時間', _hm(life.ready), '#EEF8D0', '#2F4A05', false, 'ready')}
+        ${_chip('起床時間', _hm(life.wake), '#FBE3EE', '#A8225A', false, 'wake')}
+        ${_chip('準備開始時間', _hm(life.ready), '#DDF3EA', '#0F6E56', false, 'ready')}
         ${_chip('出社時間', _hm(life.commute), '#EEF8D0', '#2F4A05', false, 'commute')}
         ${_chip('会社到着時間', _hm((rec.calc || {}).arriveTime), '#EEF8D0', '#2F4A05', false, 'arrive')}
         ${_chip('睡眠間時間', _gapMin === null ? '—' : tlHMdur(_gapMin), '#DDF3E4', '#0B4A2A', _gapMin === null ? false : _gapMin < 90 ? true : _gapMin < 120 ? 'warn' : false)}
@@ -5740,15 +5300,11 @@ function confirmWorkEntry(key) {
   rec.workConfirmed = true;
   saveData(appData);
   window._dayInputOpen = null;
-  // MK-113：勤務入力確定 → 生活時間の入力画面（初期値入り）→ 確定 → 週間グラフページ
+  // MK-119：勤務入力確定 → 生活時間の入力画面（初期値入り）→ まとめて確定（画面の移動はしない）
   selectedDate = key;
-  wkInit(key);
   const L = wkLife(key);
-  if (L && L.chain) {
-    window._wkFlow = key;
-    render();
-    tlCalcOpenFromLife(key);
-  } else if (!wkAfterEntry(key)) render();
+  render();
+  if (L && L.chain) tlCalcOpenFromLife(key);
 }
 function editWorkEntry(key) {
   const rec = appData[key];
@@ -5801,7 +5357,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-118<br>
+        <b>現バージョン：</b>MK-119<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -5854,6 +5410,8 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">🗂️ タブ構成・使い方</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>月（月ビュー）：</b>月間カレンダー。各日にCODE・タスクを表示。タップで日ビューへ遷移<br>
+        <b>月のリスト表示（MK-119）：</b>1日ごとに、勤務・勤務時間・勤務間・睡眠と、生活時間5項目（就寝・起床・準備開始・出社・会社到着）を色分けして表示<br>
+        <b>週間タブ（MK-107〜MK-118）：</b>MK-119で廃止（週間グラフごとなくした）<br>
         <b>週（週ビュー）：</b>廃止。月タブのリスト表示に統合<br>
         <b>日（日ビュー）：</b>選択日の詳細。入力へのショートカットあり。TRIPカード表示<br>
         <b>入力：</b>現在は未使用（タブなし）。勤務の入力は日タブのシフト情報展開パネルから行う<br>
@@ -5937,6 +5495,7 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-119：</b>①月のリスト表示の生活時間を、就寝時間・起床時間・準備開始時間・出社時間・会社到着時間の5項目に変更。項目名と時間を同じ大きさ（スマホ20px・iPad22px）の色分けチップで表示（就寝＝黄、起床＝ピンク、準備開始＝青緑、出社・会社到着＝黄緑）。勤務時間帯は開始を青、終了を紫で表示。②勤務ページの生活時間の枠と生活時間の入力画面（逆算設定）も同じ色にそろえた（起床＝ピンク、準備開始＝青緑）。③「週間」タブと週間グラフをすべて廃止（タブは月・勤務・統計・実睡眠・仕様書の5つ）。勤務入力確定のあとも画面は移動しない。生活時間の入力画面の「確定して週間へ」は廃止し、「まとめて確定」に統一。④印刷は変更なし（従来のまま）。バックアップ：MK-118<br>
         <b>MK-118：</b>週間グラフに会社到着の時刻を追加。勤務開始の点の右に、出社・着（会社到着。「着4:45」のように着と時刻を続けて表示）・勤務開始の札を、同じ大きさで上から順に縦に並べる。出社の折れ線は今までどおり残す（着には線・点なし）。起床の札は点の左側、勤務終了・就寝の札は点の近くに、線や日付にかぶらないよう配置。会社到着が確定していない日は着の札を出さない（出社と同じ扱い）。札をタップすると逆算設定の一覧画面が開く<br>
         <b>MK-117：</b>勤務ページのサマリーの連勤表示を「今日時点」から「表示している日まで」に変更（過去・先の日でも、その日までの連勤が出る。連勤の1日目は「連勤なし」。今日を見ているときだけ「今 ◯日連勤中」）<br>
         <b>MK-116：</b>勤務間10時間未満の「連勤」の表示を追加。①統計ページの赤い警告枠に「10時間未満の連勤　最長◯日」と「◯日連勤　◯回」の内訳を追加（2日以上続いたものを連勤とし、休みやデータのない日で途切れる。月をまたぐ連勤は、終わった月に数える。連勤がない月は「連勤なし」）。②勤務ページのサマリーに、今日時点の連勤を表示（赤＝「今 ◯日連勤中」、連勤がなければ緑で「連勤なし」。どの日を見ていても今日時点の値）。月ごとのまとめに連勤の回数も保存するようにした（古い月は整理前のまとめに連勤情報がなければ数えられない）<br>
