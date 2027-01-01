@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>TIME TABLE MK-120</title>
+<title>TIME TABLE MK-122</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -1216,13 +1216,43 @@
   .cal-cell.hol.selected { background: #F7D6E2; border-color: var(--accent2); }
   .cal-cell.sun:not(.hol):not(.selected) { background: #FEF6F9; border-color: #F4C0D1; }
   .cal-hol { font-size: clamp(10px, 1.5vw, 13px); font-weight: 700; color: #72243E; line-height: 1.2; margin: -2px 0 3px; word-break: break-all; }
+  /* ══════════════ MK-121：勤務ページの生活時間・業務削除の確認 ══════════════ */
+  .lf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .lf-l { font-size: 20px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .lf-v { font-size: 32px; font-weight: 700; line-height: 1.25; font-family: var(--mono); }
+  @media (max-width: 600px) {
+    .lf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .lf-l { font-size: 15px; } .lf-v { font-size: 26px; }
+  }
+  .wi-del { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #f6fbfd; border: 1.5px solid #c5eaf5; border-radius: 12px; padding: 14px; margin: 4px 0 6px; }
+  .wi-del-n { font-size: 16px; font-weight: 800; color: #0a5e2a; background: #d4f5e5; border-radius: 6px; padding: 5px 10px; }
+  .wi-del-n.k { color: #0878a0; background: #c8eef8; }
+  .wi-del-t { font-size: 20px; font-weight: 700; color: #333; }
+  /* ══════════════ MK-122：勤務ページのプライベート予定（IRODORI） ══════════════ */
+  .day-card.pv { background: #FFF9E3; border: 1.5px solid #E0C040; overflow: hidden; }
+  .pv-h { display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; background: #FFF3CC; font-size: 15px; font-weight: 700; color: #5A4A00; }
+  .pv-s { font-size: 13px; font-weight: 400; }
+  .pv-r { display: flex; align-items: flex-start; gap: 12px; padding: 11px 16px; border-top: 1px solid #EBDDA0; }
+  .pv-i { display: flex; flex-wrap: wrap; gap: 4px; flex: 0 0 auto; max-width: 72px; min-width: 32px; font-size: 28px; line-height: 1.15; }
+  .pv-kj { font-weight: 900; color: #0a5e2a; }
+  .pv-b { flex: 1; min-width: 0; }
+  .pv-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .pv-t { font-size: 22px; font-weight: 700; color: #5A4A00; font-family: var(--mono); }
+  .pv-n { font-size: 22px; font-weight: 700; color: #222; overflow-wrap: anywhere; }
+  .pv-p { font-size: 16px; color: #555; overflow-wrap: anywhere; }
+  .pv-m { font-size: 17px; line-height: 1.5; color: #444; margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .pv-r { gap: 10px; padding: 10px 14px; }
+    .pv-i { max-width: 62px; }
+    .pv-t { font-size: 19px; flex-basis: 100%; } .pv-n { font-size: 19px; } .pv-p { font-size: 15px; } .pv-m { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
 
 <div id="authOverlay">
   <div class="auth-card">
-    <div class="auth-logo">MK-120</div>
+    <div class="auth-logo">MK-122</div>
     <div class="auth-title">🔒 パスワードを入力してください</div>
     <input type="password" id="authInput" class="auth-input" placeholder="••••••"
       onkeydown="if(event.key==='Enter') checkAuth()">
@@ -1237,7 +1267,7 @@
 
 
 <div class="header">
-  <div class="logo">MK-120 <span class="logo-sub">TIME TABLE</span></div>
+  <div class="logo">MK-122 <span class="logo-sub">TIME TABLE</span></div>
   <div id="syncStatus" style="font-size:10px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px;">
     <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;"></span>
     <span id="syncText">接続中…</span>
@@ -1448,6 +1478,40 @@ function loadIrodoriData() {
   if (window._irodoriCloudData && Object.keys(window._irodoriCloudData).length > 0) return window._irodoriCloudData;
   try { return JSON.parse(localStorage.getItem(IRODORI_STORAGE_KEY) || '{}'); } catch { return {}; }
 }
+// IRODORIの漢字アイコンは「KANJI:薬」の形で保存されているため、文字だけにする
+function irodoriIconText(icon) { return escHtml(String(icon).replace(/^KANJI:/, '')); }
+function escHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch])); }
+// MK-122：勤務ページに出すプライベート予定（見るだけ）。時間順に並べ、時間未定は最後
+function irodoriPlanHtml(dateKey) {
+  const rec = loadIrodoriData()[dateKey];
+  const evs = (rec && Array.isArray(rec.events)) ? rec.events.filter(Boolean) : [];
+  if (!evs.length) return '';   // 予定がない日は枠を出さない
+  const md = k => { const p = k.split('-').map(Number); return p[1] + '/' + p[2]; };
+  const rows = evs.map(e => {
+    const ds = e.dateStart || dateKey, de = e.dateEnd || ds, multi = ds !== de;
+    const ts = e.timeStart || '', te = e.timeEnd || '';
+    let time, order;
+    if (multi) {
+      time = `${md(ds)}${ts ? ' ' + ts : ''} 〜 ${md(de)}${te ? ' ' + te : ''}`;
+      order = dateKey > ds ? '00:00' : (ts || '99:99');
+    } else {
+      time = ts ? (te ? `${ts} 〜 ${te}` : `${ts} 〜`) : te ? `〜 ${te}` : '時間未定';
+      order = ts || te || '99:99';
+    }
+    const ics = (Array.isArray(e.icons) && e.icons.length) ? e.icons : (e.icon ? [{ icon: e.icon, label: e.label || '' }] : []);
+    const icon = ics.filter(x => x && x.icon).map(x => {
+      const t = irodoriIconText(x.icon);
+      return /^[\u3040-\u30ff\u4e00-\u9faf]+$/.test(t) ? `<span class="pv-kj">${t}</span>` : `<span>${t}</span>`;
+    }).join('');
+    const name = ics.map(x => x && x.label).filter(Boolean).join('・') || '予定';
+    const memo = String(e.memo || '').trim();
+    return { order, html: `<div class="pv-r"><div class="pv-i">${icon}</div><div class="pv-b">
+      <div class="pv-l"><span class="pv-t">${escHtml(time)}</span><span class="pv-n">${escHtml(name)}</span>${e.place ? `<span class="pv-p">📍${escHtml(e.place)}</span>` : ''}</div>
+      ${memo ? `<div class="pv-m">📝 ${escHtml(memo)}</div>` : ''}</div></div>` };
+  }).sort((a, b) => a.order.localeCompare(b.order));
+  return `<div class="section-label">プライベート予定</div>
+    <div class="day-card pv"><div class="pv-h"><span>IRODORIの予定　${rows.length}件</span><span class="pv-s">見るだけ</span></div>${rows.map(x => x.html).join('')}</div>`;
+}
 function getIrodoriIcons(dateKey) {
   const d = loadIrodoriData();
   const rec = d[dateKey];
@@ -1455,11 +1519,11 @@ function getIrodoriIcons(dateKey) {
   const icons = [];
   // プライベート予定のアイコン
   if (rec.events && rec.events.length) {
-    rec.events.forEach(e => { if (e.icon) icons.push(e.icon); });
+    rec.events.forEach(e => { if (e.icon) icons.push(irodoriIconText(e.icon)); });
   }
   // 日記のアイコン
   if (rec.diary && rec.diary.icons && rec.diary.icons.length) {
-    rec.diary.icons.forEach(d => { if (d.icon) icons.push(d.icon); });
+    rec.diary.icons.forEach(d => { if (d.icon) icons.push(irodoriIconText(d.icon)); });
   }
   return icons;
 }
@@ -3298,12 +3362,12 @@ function renderDay() {
   // ── 生活時間（MK-107）：表示は従来のまま。5つの枠をタップして入力（逆算設定の一覧画面が開く）──
   const _gapMin = getSleepGapMin(key);
   const _hm = v => v ? tlHM(parseTime(v)) : '—';
-  const _chip = (label, val, bg, fg, danger, tapId) => `<div ${tapId ? `onclick="wkChip('${key}','${tapId}')"` : ''} style="background:${bg};border:2px solid ${danger === 'warn' ? '#BA7517' : danger ? '#E24B4A' : 'transparent'};border-radius:6px;padding:4px 2px;color:${danger === 'warn' ? '#412402' : danger ? '#A32D2D' : fg};text-align:center;${tapId ? 'cursor:pointer;' : ''}"><div style="font-size:11px;">${label}</div><div style="font-size:16px;font-weight:700;font-family:var(--mono);">${val}</div></div>`;
+  const _chip = (label, val, bg, fg, danger, tapId) => `<div ${tapId ? `onclick="wkChip('${key}','${tapId}')"` : ''} style="background:${bg};border:2px solid ${danger === 'warn' ? '#BA7517' : danger ? '#E24B4A' : 'transparent'};border-radius:9px;padding:8px 2px;color:${danger === 'warn' ? '#412402' : danger ? '#A32D2D' : fg};text-align:center;${tapId ? 'cursor:pointer;' : ''}"><div class="lf-l">${label}</div><div class="lf-v">${val}</div></div>`;
   const lifeSummaryHtml = `
     <div class="section-label">生活時間</div>
     <div class="day-card"><div class="day-card-body" style="padding:10px 12px;">
       <div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><span style="font-size:14px;color:#185FA5;font-weight:700;">就寝〜会社到着の5つの枠をタップして入力</span></div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+      <div class="lf-grid">
         ${_chip('就寝時間', _hm(life.sleep), '#FFF8D6', '#5A4A00', false, 'sleep')}
         ${_chip('起床時間', _hm(life.wake), '#FBE3EE', '#A8225A', false, 'wake')}
         ${_chip('準備開始時間', _hm(life.ready), '#DDF3EA', '#0F6E56', false, 'ready')}
@@ -3406,12 +3470,14 @@ function renderDay() {
 
   const confirmBarHtml = hasWork ? (dayLocked
     ? `<div style="margin-top:10px;text-align:center;font-size:19px;font-weight:700;padding:13px;border-radius:12px;background:#DDF3E4;color:#0B4A2A;">✓ 確定済み</div><div style="font-size:13px;color:#4a5a68;text-align:center;margin-top:5px;">直すときは「勤務編集」を押します</div>`
-    : `<button ${multiNeed ? 'disabled' : ''} onclick="confirmWorkEntry('${key}')" style="display:block;width:100%;margin-top:10px;font-size:19px;font-weight:700;padding:13px;border-radius:12px;border:none;cursor:${multiNeed ? 'not-allowed' : 'pointer'};touch-action:manipulation;background:${multiNeed ? '#dfe5ea' : '#185FA5'};color:${multiNeed ? '#8a97a3' : '#fff'};">勤務入力確定</button><div style="font-size:13px;color:#4a5a68;text-align:center;margin-top:5px;">${multiNeed ? '勤務開始時間と勤務終了時間を入れると押せます' : '押すと、週間タブの5日表示に移ります'}</div>`) : '';
+    : `<button ${multiNeed ? 'disabled' : ''} onclick="confirmWorkEntry('${key}')" style="display:block;width:100%;margin-top:10px;font-size:19px;font-weight:700;padding:13px;border-radius:12px;border:none;cursor:${multiNeed ? 'not-allowed' : 'pointer'};touch-action:manipulation;background:${multiNeed ? '#dfe5ea' : '#185FA5'};color:${multiNeed ? '#8a97a3' : '#fff'};">勤務入力確定</button><div style="font-size:13px;color:#4a5a68;text-align:center;margin-top:5px;">${multiNeed ? '勤務開始時間と勤務終了時間を入れると押せます' : '押すと、生活時間の入力画面が開きます'}</div>`) : '';
 
   c.innerHTML = `
   <div class="day-view">
 
     ${lifeSummaryHtml}
+
+    ${irodoriPlanHtml(key)}
 
     <div class="section-label">シフト情報</div>
     <div class="day-card" style="cursor:pointer;" onclick="toggleDayInput('${key}')">
@@ -3436,8 +3502,9 @@ function renderDay() {
         ${(() => {
           const wi = rec.workItems || [];
           if (wi.length > 0) {
-            const sorted = [...wi].sort((a,b)=>(a.startTime||'99:99').localeCompare(b.startTime||'99:99'));
-            const itemsHtml = sorted.map((item,i) => {
+            // MK-121：並べ替える前の番号(i)を持たせ、✏️✕が必ず押した行の業務に効くようにする
+            const sorted = wi.map((item,i) => ({item,i})).sort((a,b)=>(a.item.startTime||'99:99').localeCompare(b.item.startTime||'99:99'));
+            const itemsHtml = sorted.map(({item,i}) => {
               const isWork = item.type==='all'||item.type==='part';
               const badge = isWork
                 ? `<span style="font-family:var(--mono);font-size:15px;font-weight:900;color:#0878a0;background:#c8eef8;border-radius:6px;padding:3px 10px;">${item.code}</span>`
@@ -3452,7 +3519,7 @@ function renderDay() {
                   <div style="font-size:13px;font-weight:700;color:#333;">${timeStr}</div>
                 </div>
                 <button style="font-size:17px;background:none;border:none;cursor:pointer;touch-action:manipulation;${lockSt}" onclick="editWorkItem('${key}',${i})">✏️</button>
-                <button style="font-size:13px;color:var(--red);background:none;border:none;cursor:pointer;font-weight:700;touch-action:manipulation;${lockSt}" onclick="deleteWorkItem('${key}',${i})">✕</button>
+                <button style="font-size:13px;color:var(--red);background:none;border:none;cursor:pointer;font-weight:700;touch-action:manipulation;${lockSt}" onclick="askDeleteWorkItem('${key}',${i})">✕</button>
               </div>`;
             }).join('');
             const isMulti = wi.length >= 2;
@@ -4870,6 +4937,29 @@ function confirmWorkModeTask(dateKey, taskType) {
   render();
 }
 
+// MK-121：✕を押したら、消す業務の名前と時間を見せて確認する
+function askDeleteWorkItem(dateKey, idx) {
+  const item = appData[dateKey]?.workItems?.[idx];
+  if (!item) return;
+  window._wiDel = { dateKey, sig: stableStr(item) };
+  const isWork = item.type === 'all' || item.type === 'part';
+  const name = isWork ? `${item.code} ${item.type === 'all' ? '交番通り' : '交番一部'}` : (item.label || '');
+  const time = item.startTime && item.endTime ? `${item.startTime} 〜 ${item.endTime}` : (item.startTime || '');
+  tlModal(`<div class="tl-ct">この業務を消しますか</div><div class="tl-cs">${tlDayLabel(dateKey)} の登録済み業務から消します。</div>
+    <div class="wi-del"><span class="wi-del-n${isWork ? ' k' : ''}">${name}</span><span class="wi-del-t">${time}</span></div>
+    <button class="tl-b del" onclick="runDeleteWorkItem()">この業務を消す</button><button class="tl-b" onclick="window._wiDel=null;tlClose()">キャンセル</button>`, false);
+}
+function runDeleteWorkItem() {
+  const D = window._wiDel;
+  window._wiDel = null;
+  tlClose();
+  if (!D) return;
+  // 確認中に他の端末から更新されても、見せた業務だけを消す
+  const idx = (appData[D.dateKey]?.workItems || []).findIndex(x => stableStr(x) === D.sig);
+  if (idx < 0) { showToast('業務の内容が変わったため、消していません'); render(); return; }
+  deleteWorkItem(D.dateKey, idx);
+}
+
 // 業務項目削除
 function deleteWorkItem(dateKey, idx) {
   if (!appData[dateKey]?.workItems) return;
@@ -5357,7 +5447,7 @@ function renderSpec() {
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📱 アプリ基本情報</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
         <b>アプリ名：</b>TIME TABLE<br>
-        <b>現バージョン：</b>MK-120<br>
+        <b>現バージョン：</b>MK-122<br>
         <b>用途：</b>バス運転士の勤務スケジュール管理アプリ<br>
         <b>データ同期：</b>Firebase Firestore（リアルタイム・クラウド同期）<br>
         <b>運用：</b>GitHub Pages にて公開（固定URL運用）<br>
@@ -5398,6 +5488,9 @@ function renderSpec() {
         </div>
         <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border);">
           <span style="flex-shrink:0;">🔴</span><span>文字のやり取りが続くと見落としやすいので、返信の<b style="color:#C62828;">重要な部分（確認してほしいこと・注意点・次にやること）は赤文字で目立たせる</b>。アプリのこの画面では実際に赤文字。チャットでは赤文字にできないため「🔴【重要】」＋太字の印をつける</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border);">
+          <span style="flex-shrink:0;">📝</span><span>仕様を変更する時は、実装前に「変更点」と「変更の理由」を見せ、仕様書に残す項目をまことさんに選んでもらう（選択画面を出す。全アプリ共通）<br><b>理由：</b>変更の理由を後から分かるようにし、残す内容をまことさんが決めるため。2027年1月1日に決定</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;">
           <span style="flex-shrink:0;">👤</span><span>ユーザー名はまことさん。AIの名前はジャービス</span>
@@ -5495,6 +5588,8 @@ function renderSpec() {
     <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--border);">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.5px;">📝 変更履歴</div>
       <div style="font-size:12px;color:var(--text);line-height:2;">
+        <b>MK-122：</b>①勤務ページの「生活時間」と「シフト情報」の間に、IRODORIの予定（時間・予定名・場所）を表示（見るだけ。入力・変更はIRODORIで行う。時間順に並べ、時間未定は最後）。<b>理由：</b>アイコンだけでは、何時に何の予定かが分からず不便だったため。②予定の下にメモも表示。<b>理由：</b>持ち物や待ち合わせなどを、IRODORIを開かずに見られるようにするため。③予定がない日は枠を出さない（読み込めなかった時も何も出ない）。<b>理由：</b>画面をすっきりさせるため。バックアップ：MK-121<br>
+        <b>MK-121：</b>①勤務ページの登録済み業務の✏️✕が、必ず押した行の業務に効くように修正。<b>理由：</b>登録した順番と画面の並び（時間の早い順）が違うと、別の業務が消える不具合があったため。②✕を押すと、消す業務の名前と時間を見せる確認画面を出すようにした。<b>理由：</b>押し間違いで業務が消えるのを防ぐため。バックアップ：MK-120<br>
         <b>MK-120：</b>月のリスト表示の交番（T1など）の文字を大きくした（iPhone＝26px、iPad・PC＝32px。枠も文字に合わせて拡大）。<br>
         <b>MK-119：</b>①月のリスト表示の生活時間を、就寝時間・起床時間・準備開始時間・出社時間・会社到着時間の5項目に変更。項目名と時間を同じ大きさ（スマホ20px・iPad22px）の色分けチップで表示（就寝＝黄、起床＝ピンク、準備開始＝青緑、出社・会社到着＝黄緑）。勤務時間帯は開始を青、終了を紫で表示。②勤務ページの生活時間の枠と生活時間の入力画面（逆算設定）も同じ色にそろえた（起床＝ピンク、準備開始＝青緑）。③「週間」タブと週間グラフをすべて廃止（タブは月・勤務・統計・実睡眠・仕様書の5つ）。勤務入力確定のあとも画面は移動しない。生活時間の入力画面の「確定して週間へ」は廃止し、「まとめて確定」に統一。④印刷は変更なし（従来のまま）。バックアップ：MK-118<br>
         <b>MK-118：</b>週間グラフに会社到着の時刻を追加。勤務開始の点の右に、出社・着（会社到着。「着4:45」のように着と時刻を続けて表示）・勤務開始の札を、同じ大きさで上から順に縦に並べる。出社の折れ線は今までどおり残す（着には線・点なし）。起床の札は点の左側、勤務終了・就寝の札は点の近くに、線や日付にかぶらないよう配置。会社到着が確定していない日は着の札を出さない（出社と同じ扱い）。札をタップすると逆算設定の一覧画面が開く<br>
